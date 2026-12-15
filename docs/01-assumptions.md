@@ -22,6 +22,7 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | A7 | Scope | Confirmed | **All cyber security functions** in the SOC, i.e. all of MITRE Table 1 including VM, pen test and insider threat | Full function set |
 | A7a | GRC, IAM administration, firewall rule operations | Confirmed | **Inside** the organisation (about +100 FTE at the sufficient tier) | Separation of duties needed (see [roles](04-roles-and-levels.md)) |
 | A10 | Classification | Confirmed (aspiration) | Top-level US government work: a **path to TS/SCI and SAP**; no existing SCIFs assumed | Phased SCIF and clearance plan ([design](09-government-and-ot.md)) |
+| A11 | Engineering and BU partnering | Confirmed scope; reading assumed | The organisation builds and runs its own SOC environment, deploys sensors and EDR, and runs ingestion pipelines. "Steward projects of a non-cyber nature from the BUs" is read as **embedded BU security partners (BISO pattern) and project security engineers** who give security-by-design and assurance on BU-led IT, OT, construction and R&D projects | +~50 FTE at the sufficient tier |
 | A8 | Budget | Confirmed | Cost each model at **poor / sufficient / platinum** tiers | [Budget tiers](06-budget-tiers.md) |
 | A9 | US-listed public company | Assumed | SEC 8-K Item 1.05 applies | Disclosure process |
 
@@ -43,6 +44,7 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 
 ## What the v0.3 answers changed
 
+0. **Security Engineering split into three teams** (SOC platform; sensor and EDR deployment; data ingestion and pipelines), plus **BU security partners** embedded in BU projects.
 1. **Scope now includes GRC, IAM operations and network security operations:** about +100 FTE and +$8M/yr tooling at the sufficient tier. The organisation is now a cyber security operations function with the SOC at its core.
 2. **Classified path to TS/SCI and SAP** in four gated phases. The cleared premium rises to 30% at the platinum tier.
 3. **OT sized:** ~200 monitored sites; isolated utility sites need store-and-forward monitoring and trained local responders.

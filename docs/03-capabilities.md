@@ -44,7 +44,7 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | C28 | Cloud security capability engineering | DE.CM | A | CNAPP; cloud-native logs |
 | C29 | Mobile security capability engineering | DE.CM | I | MDM/MTD telemetry |
 | C30 | OT security capability engineering | DE.CM | A | Passive OT monitoring for BMS, fuel and site control systems; no active scanning without the asset owner |
-| C31 | SOC infrastructure O&M | PR.PS | A | SIEM, SOAR and data platform SRE |
+| C31 | SOC infrastructure O&M | PR.PS | A | Build and run the SOC environment: SIEM, SOAR, data platform SRE. Separate teams for sensor/EDR deployment and ingestion pipelines |
 | C32 | Custom tool development | — | I | Automation engineering |
 | **Situational awareness, communications, training** |||||
 | C33 | Situational awareness and communications | GV.RR, RS.CO | A | Daily summary; BU dashboards; board reporting (MITRE S9) |
@@ -55,6 +55,7 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 **Scope extensions (outside MITRE Table 1, confirmed in v0.3)** |||||
 | C37 | Governance, risk and compliance | GV.OC, GV.RM, GV.PO | A | CMMC, NISPOM, FedRAMP/agency ATOs; ISSM/ISSO for classified systems; audit evidence |
 | C38 | IAM operations | PR.AA | A | Joiner-mover-leaver, IGA, PAM and access reviews for 100k+ users and 20k+ cloud accounts |
+| C40 | BU security partnering and project assurance | GV.RR, GV.SC, PR.PS | I | BISO per BU; security-by-design reviews and assurance on BU-led IT, OT, construction and R&D projects; security requirements in project gates |
 | C39 | Network security operations | PR.IR, PR.PS | A | Firewall, proxy and WAF rule operations, including OT firewalls at sites |
 
 ATT&CK coverage is measured against the Enterprise and ICS matrices. Coverage priorities are set by CTI, not by matrix completeness.

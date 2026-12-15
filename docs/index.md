@@ -5,11 +5,11 @@ nav_order: 1
 
 # Greenfield SOC operating model
 
-Draft v0.3, 15 December 2026. Updated with Andrew's answers on scale, IT estate, government work up to TS/SCI, OT and utility sites, US locations, full cyber scope, and budget tiers. Remaining guesses are in [open questions](08-open-questions.md).
+Draft v0.3, 15 December 2026. Includes the engineering and BU-partnering scope. Updated with Andrew's answers on scale, IT estate, government work up to TS/SCI, OT and utility sites, US locations, full cyber scope, and budget tiers. Remaining guesses are in [open questions](08-open-questions.md).
 
 ## Bottom line
 
-- **Recommended: Model B, hierarchical, at the sufficient tier.** That is about 537 FTE and about $190M/yr run cost, including GRC, IAM ops and network security ops. It has a Global SOC over the shared enterprise estate and two subordinate SOCs. The **Government SOC** is cleared and SCIF-based, with separate CUI and classified watch pools. The **OT/Construction SOC** covers ~200 sites, including isolated sites with their own power and water treatment.
+- **Recommended: Model B, hierarchical, at the sufficient tier.** That is about 589 FTE and about $205M/yr run cost, including GRC, IAM ops, network security ops, security engineering and BU security partners. It has a Global SOC over the shared enterprise estate and two subordinate SOCs. The **Government SOC** is cleared and SCIF-based, with separate CUI and classified watch pools. The **OT/Construction SOC** covers ~200 sites, including isolated sites with their own power and water treatment.
 - **Fallback at a poor budget: Model A, centralised.** Highest coverage per dollar; it can grow into B later.
 - **Model C, federated, is not recommended.** All IT is shared, so federating SOCs over it splits ownership of one estate (MITRE §3.3.8). It is also the most expensive.
 - **The SOC is US-only.** ITAR data across the BUs rules out offshore follow-the-sun. 24x7 runs from Texas, NoVA and the West Coast.
@@ -18,9 +18,9 @@ Draft v0.3, 15 December 2026. Updated with Andrew's answers on scale, IT estate,
 <!-- BEGIN:summary -->
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 369 | 114 | 524 | 185 | 704 | 280 |
-| B: Hierarchical hub and spoke | 375 | 118 | 537 | 192 | 724 | 292 |
-| C: Coordinating + federated BU SOCs | 411 | 134 | 582 | 215 | 783 | 326 |
+| A: Centralised, US multi-site | 400 | 120 | 578 | 197 | 781 | 300 |
+| B: Hierarchical hub and spoke | 405 | 124 | 589 | 204 | 799 | 312 |
+| C: Coordinating + federated BU SOCs | 441 | 140 | 636 | 228 | 861 | 347 |
 <!-- END:summary -->
 
 All figures are estimates from the parametric model in `model/soc_model.py`. See [budget tiers](06-budget-tiers.md) for what each tier buys.

@@ -49,6 +49,10 @@ MITRE §4.1–4.2 advises hiring for aptitude and growing staff internally. L1 i
 | ISSM / ISSO | GRC (Government) | Systems Security Management | L3–L4 | DCSA DAAPM, ICD 503, JSIG | CGRC, Security+ (DoD 8140) |
 | IAM engineer / administrator | IAM ops | Identity and Access Management | L1–L4 | IGA, PAM, directory, federation | Vendor certifications |
 | Network security engineer | Network security ops | Network Operations; Cybersecurity Architecture | L2–L4 | Firewall, proxy, WAF, segmentation, OT firewalls | Vendor certifications, GICSP |
+| Sensor / EDR deployment engineer | Security Engineering | Infrastructure Support | L1–L3 | EDR rollout at scale, network and OT sensor installation, health monitoring | Vendor certifications |
+| Data pipeline engineer | Security Engineering | Data Analysis; Software Development | L2–L4 | Log routing, parsing, schema (OCSF/ECS), streaming, cost control | — |
+| BU security partner (BISO) | BU partnering | Cybersecurity Policy and Planning; Executive Cybersecurity Leadership | L4–L5 | Business translation, risk, programme governance | CISSP, CISM |
+| Project security engineer | BU partnering | Secure Project Management; Cybersecurity Architecture | L2–L4 | Security-by-design, requirements, assurance in project gates | — |
 | SOC governance / metrics analyst | Governance | Program Management | L2–L3 | Metrics, reporting, audit evidence | — |
 | SOC trainer / exercise lead | Governance | Cybersecurity Curriculum Development / Instruction | L3 | Cyber range, tabletops | — |
 | BU liaison | Governance | Cybersecurity Policy and Planning | L3–L4 | Business context, risk translation | — |

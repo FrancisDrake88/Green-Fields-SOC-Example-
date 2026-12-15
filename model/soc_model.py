@@ -24,11 +24,14 @@ FUNCS = [  # key, label, poor multiplier, platinum multiplier
     ("ins", "Insider threat", 0.7, 1.3),
     ("dec", "Deception", 0.0, 2.0),
     ("vm", "Vulnerability, exposure and asset discovery", 0.7, 1.3),
-    ("plat", "Platform engineering", 0.8, 1.25),
+    ("plat", "Platform engineering (SOC environment and tooling)", 0.8, 1.25),
+    ("sens", "Sensor and EDR deployment engineering", 0.7, 1.3),
+    ("pipe", "Data ingestion and pipeline engineering", 0.8, 1.3),
     ("ot", "OT engineering and site support", 0.6, 1.6),
     ("grc", "GRC, compliance and ISSM/ISSO", 0.7, 1.3),
     ("iam", "IAM operations (IGA, PAM, access reviews)", 0.8, 1.2),
     ("net", "Network security operations (firewall, proxy, WAF)", 0.8, 1.2),
+    ("bisp", "BU security partners and project security engineers", 0.5, 1.5),
 ]
 
 # Sufficient-tier FTE by unit, in FUNCS order.
@@ -36,9 +39,9 @@ MODELS = {
     "A": {
         "name": "Centralised, US multi-site",
         "units": {
-            "Core": [13, 11, 40, 30, 6, 11, 13, 13, 24, 19, 8, 3, 31, 44, 0, 30, 35, 25],
-            "Government cell": [2, 2, 20, 12, 2, 3, 4, 3, 3, 3, 3, 1, 4, 6, 0, 10, 4, 3],
-            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 28, 3, 2, 6],
+            "Core": [13, 11, 40, 30, 6, 11, 13, 13, 24, 19, 8, 3, 31, 24, 18, 14, 0, 30, 35, 25, 20],
+            "Government cell": [2, 2, 20, 12, 2, 3, 4, 3, 3, 3, 3, 1, 4, 4, 3, 3, 0, 10, 4, 3, 4],
+            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 6, 2, 28, 3, 2, 6, 6],
         },
         "cleared": ["Government cell"],
         "tech_factor": 1.00, "floors_sites": 3,
@@ -46,9 +49,9 @@ MODELS = {
     "B": {
         "name": "Hierarchical hub and spoke",
         "units": {
-            "Global SOC": [12, 10, 40, 30, 6, 10, 12, 12, 22, 18, 8, 3, 30, 40, 0, 30, 35, 25],
-            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 8, 0, 10, 4, 3],
-            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 6, 30, 3, 2, 6],
+            "Global SOC": [12, 10, 40, 30, 6, 10, 12, 12, 22, 18, 8, 3, 30, 22, 18, 14, 0, 30, 35, 25, 20],
+            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 5, 3, 3, 0, 10, 4, 3, 4],
+            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 3, 6, 2, 30, 3, 2, 6, 6],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.05, "floors_sites": 4,
@@ -56,11 +59,11 @@ MODELS = {
     "C": {
         "name": "Coordinating + federated BU SOCs",
         "units": {
-            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 8, 6, 4, 10, 3, 2, 4, 8, 0, 14, 20, 10],
-            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 6, 8, 14, 3, 5, 1, 18, 22, 0, 8, 15, 10],
-            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 8, 0, 10, 4, 3],
-            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 12, 32, 4, 3, 8],
-            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 6, 0, 3, 3, 3],
+            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 8, 6, 4, 10, 3, 2, 4, 6, 2, 4, 0, 14, 20, 10, 4],
+            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 6, 8, 14, 3, 5, 1, 18, 12, 12, 8, 0, 8, 15, 10, 10],
+            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 5, 3, 3, 0, 10, 4, 3, 4],
+            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 6, 8, 3, 32, 4, 3, 8, 8],
+            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 3, 3, 2, 0, 3, 3, 3, 4],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.25, "floors_sites": 6,
