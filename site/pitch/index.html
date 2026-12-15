@@ -101,6 +101,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
   <div class="card" style="border-color:var(--warn)"><span class="tag" style="background:transparent;border:1px solid var(--warn);color:var(--warn)">Reuters, 1 Dec 2026</span><h3>A retainer is a place in the queue, not a responder</h3><p>In October 2026, AI-enabled attacks overwhelmed the incident response market. Reuters surveyed 16 firms, and most reported breaches up 30–100%. GuidePoint took five times the usual calls from its regular customers. Sygnia turned away as many victims in one day (29 Oct) as it had in the previous six months. Palo Alto Networks reported "an acute capacity crunch across the broader industry".</p></div>
   <p class="callout" style="border-color:var(--acc)"><b>The lesson:</b> when many companies are hit at once, providers serve their top clients first. If we aren't top of their list, our retainer gets us nothing at the moment we need it most. Our own SOC can't be overbooked by someone else's breach.</p>
   <div class="card"><span class="tag">Agentic attackers</span><h3>Every exposed system now gets close attention</h3><p>Agentic offensive frameworks such as ARTEX probe custom apps, old APIs, forgotten staging systems and build logs on many targets at once (Microsoft, FBI, Nov 2026). What we expose decides what they can do. Our answer is a standing attack surface reduction programme (LASR) inside the SOC: it removes paths before they are used.</p></div>
+  <div class="card"><span class="tag">Pre-positioning</span><h3>State actors are already inside critical infrastructure</h3><p>Volt Typhoon and peers pre-position in OT to disrupt it in a crisis (CISA AA24-038A; ASD CI Fortify). We run our own power, water and fuel at isolated sites. We must be able to cut vital OT off for 3 months and rebuild it from offline backups.</p></div>
   <div class="card"><span class="tag">72 hours</span><h3>DoD cyber incident reporting</h3><p>DFARS 252.204-7012 sets a 72-hour deadline for reporting incidents involving covered defence information.</p></div>
   <div class="card"><span class="tag">4 business days</span><h3>SEC material incident disclosure</h3><p>Form 8-K Item 1.05 must be filed within 4 business days of deciding an incident is material.</p></div>
   <div class="card"><span class="tag">Contract eligibility</span><h3>CMMC Phase 2 from 10 Nov 2026</h3><p>A Level 2 third-party assessment is now a condition of winning DoD contracts that involve CUI. Incident response and audit controls are assessed.</p></div>
@@ -127,18 +128,18 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
 <section id="cost">
   <div class="num">4 · COST</div>
   <h2>What it costs</h2>
-  <p class="claim">About $237–245M a year at the sufficient tier. The funding tier moves the cost far more than the choice of model does.</p>
-  <div class="bars" role="img" aria-label="Annual run cost by tier: Model A 144, 237, 357 million; Model B 148, 245, 370 million">
-    <div class="row"><div class="k">Poor</div><div><div class="bar" style="width:39%"></div><div class="bar b" style="width:40%"></div><div class="bv">A $144M · B $148M</div></div></div>
-    <div class="row"><div class="k">Sufficient</div><div><div class="bar" style="width:64%"></div><div class="bar b" style="width:66%"></div><div class="bv">A $237M · B $245M</div></div></div>
-    <div class="row"><div class="k">Platinum</div><div><div class="bar" style="width:97%"></div><div class="bar b" style="width:100%"></div><div class="bv">A $357M · B $370M</div></div></div>
+  <p class="claim">About $240–248M a year at the sufficient tier. The funding tier moves the cost far more than the choice of model does.</p>
+  <div class="bars" role="img" aria-label="Annual run cost by tier: Model A 145, 240, 362 million; Model B 150, 248, 375 million">
+    <div class="row"><div class="k">Poor</div><div><div class="bar" style="width:39%"></div><div class="bar b" style="width:40%"></div><div class="bv">A $145M · B $150M</div></div></div>
+    <div class="row"><div class="k">Sufficient</div><div><div class="bar" style="width:64%"></div><div class="bar b" style="width:66%"></div><div class="bv">A $240M · B $248M</div></div></div>
+    <div class="row"><div class="k">Platinum</div><div><div class="bar" style="width:97%"></div><div class="bar b" style="width:100%"></div><div class="bv">A $362M · B $375M</div></div></div>
     <div class="legend"><span><i></i>Model A</span><span><i class="b"></i>Model B</span></div>
   </div>
   <table>
     <thead><tr><th>Annual, sufficient tier</th><th>Model A</th><th>Model B</th></tr></thead>
     <tbody>
-      <tr><td>Staff (FTE)</td><td>666</td><td>677</td></tr>
-      <tr><td>Total run cost</td><td>$237M</td><td>$245M</td></tr>
+      <tr><td>Staff (FTE)</td><td>672</td><td>683</td></tr>
+      <tr><td>Total run cost</td><td>$240M</td><td>$248M</td></tr>
       <tr><td>Of which: 3-site on-prem infrastructure</td><td colspan="2" style="text-align:right">~$11M</td></tr>
       <tr><td>Offset: BU project chargeback (option)</td><td colspan="2" style="text-align:right">~$22M</td></tr>
     </tbody>
@@ -155,7 +156,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
     <li><b>Mandate attack surface reduction</b>Owners act on LASR shortlists within agreed dates; removing an attack path is never charged back to a BU.</li>
     <li><b>Choose Model A or B</b>Both are fully designed; the decision turns on how separate we want classified operations to be.</li>
     <li><b>Choose the funding tier</b>We advise the sufficient tier as the minimum that meets the 72-hour, 4-business-day and CMMC obligations.</li>
-    <li><b>Give the SOC containment authority</b>Pre-approve the SOC to isolate hosts and accounts and to cut network links without waiting for the business.</li>
+    <li><b>Give the SOC containment authority</b>Pre-approve the SOC to isolate hosts and accounts and to cut network links without waiting for the business, and the CISO with the site operator to isolate vital OT for up to 3 months under the CI Fortify plan.</li>
     <li><b>Set the risk appetite</b>Define the "acceptable" level that incident response works down to, and who accepts the remaining risk.</li>
     <li><b>Approve phasing and funding</b>Foundation in months 0–12, full 24x7 and Government in months 12–24, and all OT sites and maturity in months 24–36. Decide central funding versus chargeback.</li>
   </ol>
@@ -169,6 +170,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
     <li><a href="https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.">DFARS 252.204-7012</a>: 72-hour reporting.</li>
     <li><a href="https://www.sec.gov/files/form8-k.pdf">SEC Form 8-K</a>, Item 1.05.</li>
     <li><a href="https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170">32 CFR Part 170</a>: CMMC programme.</li>
+    <li>ASD, <a href="https://www.cyber.gov.au/publication/ci-fortify-guidance-for-australian-critical-infrastructure-service-continuity-and-resilience">CI Fortify</a>, Oct 2025; CISA, <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a">AA24-038A</a>.</li>
     <li>Nextron Labs, <a href="https://nextron-labs.github.io/LASR/">LASR: Layered Attack Surface Reduction</a>, working draft, Dec 2026.</li>
     <li>Microsoft Threat Intelligence, <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">What defenders need to know about ARTEX</a>, Nov 2026.</li>
     <li>Full design, cost model and assumptions: <a href="https://github.com/FrancisDrake88/Green-Fields-SOC-Example-">project repository</a>.</li>

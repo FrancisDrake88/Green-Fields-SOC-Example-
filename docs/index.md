@@ -9,10 +9,11 @@ Draft v0.5, 15 December 2026. Assumes 50 existing SCIFs across the full classifi
 
 ## Bottom line
 
+- **Vital OT can be cut off and rebuilt.** Following ASD's [CI Fortify](41-ot-continuity-ci-fortify.md), about 25 vital sites can be isolated for 3 months and rebuilt from offline backups; +6 OT resilience FTE and ~$1.4M a year.
 - **Attack surface reduction is built in.** A standing [LASR programme](40-attack-surface-reduction.md) removes attack paths before agentic attackers find them; the exposure function grows by about 10 FTE.
 - **Two models, each developed in full at three cost tiers** (poor, sufficient, platinum):
-  - **[Model A, centralised](10-model-a-centralised.md):** one SOC organisation with cleared Government and OT cells. 462 / 666 / 892 FTE.
-  - **[Model B, hierarchical](11-model-b-hierarchical.md):** a Global SOC with a cleared Government SOC (across 50 existing SCIFs) and an OT/Construction SOC under it. 468 / 677 / 909 FTE.
+  - **[Model A, centralised](10-model-a-centralised.md):** one SOC organisation with cleared Government and OT cells. 465 / 672 / 901 FTE.
+  - **[Model B, hierarchical](11-model-b-hierarchical.md):** a Global SOC with a cleared Government SOC (across 50 existing SCIFs) and an OT/Construction SOC under it. 472 / 683 / 919 FTE.
 - **Tier drives cost far more than model.** Within a tier, A and B differ by about 3%. See the table below and [how they differ](20-comparison.md).
 - **Model C, federated, is rejected.** IT is shared, it costs the most, and it has the weakest authority.
 - **US-only SOC** because of ITAR across the BUs. 24x7 from Texas, NoVA and the West Coast.
@@ -22,9 +23,9 @@ Draft v0.5, 15 December 2026. Assumes 50 existing SCIFs across the full classifi
 <!-- BEGIN:summary -->
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 462 | 144 | 666 | 237 | 892 | 357 |
-| B: Hierarchical hub and spoke | 468 | 148 | 677 | 245 | 909 | 370 |
-| C: Coordinating + federated BU SOCs | 503 | 166 | 722 | 272 | 968 | 409 |
+| A: Centralised, US multi-site | 465 | 145 | 672 | 240 | 901 | 362 |
+| B: Hierarchical hub and spoke | 472 | 150 | 683 | 248 | 919 | 375 |
+| C: Coordinating + federated BU SOCs | 507 | 167 | 728 | 275 | 978 | 415 |
 <!-- END:summary -->
 
 All figures are estimates from the parametric model in `model/soc_model.py`. See [budget tiers](06-budget-tiers.md) for what each tier buys.

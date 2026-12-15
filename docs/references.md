@@ -32,3 +32,8 @@ nav_order: 40
 25. Microsoft Threat Intelligence. *What defenders need to know about ARTEX*, 25 Nov 2026. <https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/>
 26. FBI. *Threat Overview of ARTEX*, CSA, Nov 2026. <https://www.ic3.gov/CSA/2026/261113.pdf>
 27. R. Satter. *Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge*, Reuters, 1 Dec 2026. <https://www.hawaiitribune-herald.com/2026/12/01/nation-world-news/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/>
+28. ASD. *CI Fortify: Guidance for Australian critical infrastructure service continuity and resilience*, Oct 2025 (CC BY 4.0). <https://www.cyber.gov.au/publication/ci-fortify-guidance-for-australian-critical-infrastructure-service-continuity-and-resilience>
+29. CISA, ASD's ACSC, FBI and partners. *CI Fortify: Advice for isolating vital systems*, 2026 (reported by BleepingComputer, 28 Jul 2026). <https://bleepingcomputer.com/news/security/cisa-shares-advice-on-isolating-vital-systems-during-cyberattacks>
+30. CISA. *Primary Mitigations to Reduce Cyber Threats to Operational Technology*, May 2025. <https://www.cisa.gov/resources-tools/resources/primary-mitigations-reduce-cyber-threats-operational-technology>
+31. CISA. *PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure* (Volt Typhoon), AA24-038A, Feb 2024. <https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a>
+32. Cyber and Infrastructure Security Centre. *Mandatory cyber incident reporting guidance* (SOCI Act). <https://www.cisc.gov.au/resources-subsite/Documents/mcir-guidance.pdf>

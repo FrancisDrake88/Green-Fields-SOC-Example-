@@ -84,10 +84,10 @@ F = {
    "Owns a layer (compute, storage, WAN) including DR tests between sites.",
    "Infrastructure architect for the 3-site SOC estate."), "Security Engineering"),
  "ot": ("OT security engineer", (.10, .35, .35, .20), (
-   "Maintains OT sensors and asset inventory at sites; site-safety inducted.",
-   "Investigates OT alerts with site operators; supports isolated-site visits.",
-   "Owns OT security for a site class (utilities, BMS, fuel, construction).",
-   "OT security architect: ISA/IEC 62443 zones, safety interface, OT IR playbooks."), "Cyber Defence"),
+   "Maintains OT sensors, asset inventory and offline gold backups at sites; site-safety inducted.",
+   "Investigates OT alerts with site operators; runs isolation and rebuild drills; supports isolated-site visits.",
+   "Owns OT security and the CI Fortify isolation and rebuild plan for a site class (utilities, BMS, fuel, construction).",
+   "OT security architect: ISA/IEC 62443 zones, isolation points, safety interface, OT IR playbooks."), "Cyber Defence"),
  "grc": ("GRC analyst / ISSO", (.10, .35, .35, .20), (
    "Collects control evidence and maintains the control library.",
    "Runs control testing and compliance reporting (800-171, CMMC, SOX ITGC).",
@@ -146,6 +146,12 @@ EXEC["B"] = EXEC["A"][:5] + [
 assert sum(n for _, n, _ in EXEC["A"]) == 16 and sum(n for _, n, _ in EXEC["B"]) == 19
 
 KEYS = [f[0] for f in m.FUNCS]
+
+
+def lc(s):
+    """Lower-case a function name but keep acronyms (OT, LASR, IAM, CI) intact."""
+    s = s.split(' (')[0]
+    return " ".join(w if w.isupper() and len(w) > 1 else w.lower() for w in s.split())
 NAMES = {f[0]: f[1] for f in m.FUNCS}
 
 
@@ -227,7 +233,7 @@ def block_detail():
             first = True
             for l in ["M2", "M1", "L4", "L3", "L2", "L1"]:
                 if not (la[l] or lb[l]): continue
-                if l == "M2": title, line = f"Senior manager, {NAMES[k].split(' (')[0].lower()}", f"Owns {NAMES[k].split(' (')[0].lower()} end to end: budget, hiring, metrics, escalations."
+                if l == "M2": title, line = f"Senior manager, {lc(NAMES[k])}", f"Owns {lc(NAMES[k])} end to end: budget, hiring, metrics, escalations."
                 elif l == "M1": title, line = f"Manager, {noun.lower()}s", f"Leads a team of about {SPAN} {noun.lower()}s: rota, quality, coaching, SLAs."
                 else:
                     i = int(l[1]) - 1

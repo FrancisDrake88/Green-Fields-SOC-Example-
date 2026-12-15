@@ -34,6 +34,8 @@ Applies to all models. In Model B it is delivered by the Government SOC and the 
 
 ## OT and utility sites
 
+Isolation and rebuild for vital sites follow ASD's CI Fortify: see [OT continuity](41-ot-continuity-ci-fortify.md).
+
 Scope (confirmed): **50–100 major OT sites** and **about 100 BMS-only sites**. Some major sites are **isolated** and run their own **power generation and water treatment**.
 
 ### Site classes

@@ -67,7 +67,7 @@ flowchart TB
 | 3 | Preserve evidence: memory, disk, logs; chain of custody. CUI images kept ≥ 90 days (DFARS 7012(e)) | Forensics | Before eradication |
 | 4 | Contain via urgent queues | IR + F15/F16/F10 | Account disable < 15 min; block < 30 min; host isolate < 5 min |
 | 5 | Scope: affected assets, identities, data classes (CUI, ITAR, classified, personal data) | IR | Sev1 initial scope < 24 h |
-| 6 | Regulatory assessment | Legal + F14/F13 | DFARS report < 72 h from discovery; materiality determination "without unreasonable delay", then 8-K < 4 business days |
+| 6 | Regulatory assessment (plus SOCI 12 h / 72 h if an Australian CI asset is affected). OT Sev1: decide the CI Fortify isolation level with the site operator ([OT continuity](41-ot-continuity-ci-fortify.md)) | Legal + F14/F13; CISO + site operator for isolation | DFARS report < 72 h from discovery; materiality determination "without unreasonable delay", then 8-K < 4 business days |
 | 7 | Eradicate and recover | IT ops / BU with IR | Per plan |
 | 8 | Post-incident review (blameless) | Commander + F19 | Sev1/2 < 10 business days after closure |
 | 9 | Actions into backlogs; track to closure. Re-walk the LASR layers from the attacker's actual starting point and add the shortlist ([ASR](40-attack-surface-reduction.md)) | F05, F08, F14 | Per action; LASR re-walk in the review |

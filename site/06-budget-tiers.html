@@ -63,6 +63,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 <a href="09-government-and-ot.html">Classified and OT design</a>
 <a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
 <a href="40-attack-surface-reduction.html">Attack surface reduction (LASR)</a>
+<a href="41-ot-continuity-ci-fortify.html">OT continuity (CI Fortify)</a>
 <h4>Models</h4>
 <a href="10-model-a-centralised.html">Model A: Centralised</a>
 <a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
@@ -100,6 +101,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 <a href="09-government-and-ot.html">Classified and OT design</a>
 <a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
 <a href="40-attack-surface-reduction.html">Attack surface reduction (LASR)</a>
+<a href="41-ot-continuity-ci-fortify.html">OT continuity (CI Fortify)</a>
 <h4>Models</h4>
 <a href="10-model-a-centralised.html">Model A: Centralised</a>
 <a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
@@ -237,30 +239,30 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 <tbody>
 <tr>
 <td>A: Centralised, US multi-site</td>
-<td>462</td>
-<td>144</td>
-<td>666</td>
-<td>237</td>
-<td>892</td>
-<td>357</td>
+<td>465</td>
+<td>145</td>
+<td>672</td>
+<td>240</td>
+<td>901</td>
+<td>362</td>
 </tr>
 <tr>
 <td>B: Hierarchical hub and spoke</td>
-<td>468</td>
-<td>148</td>
-<td>677</td>
-<td>245</td>
-<td>909</td>
-<td>370</td>
+<td>472</td>
+<td>150</td>
+<td>683</td>
+<td>248</td>
+<td>919</td>
+<td>375</td>
 </tr>
 <tr>
 <td>C: Coordinating + federated BU SOCs</td>
-<td>503</td>
-<td>166</td>
-<td>722</td>
-<td>272</td>
-<td>968</td>
-<td>409</td>
+<td>507</td>
+<td>167</td>
+<td>728</td>
+<td>275</td>
+<td>978</td>
+<td>415</td>
 </tr>
 </tbody>
 </table></div>
@@ -283,101 +285,101 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 <tr>
 <td>A</td>
 <td>Poor</td>
-<td>462</td>
+<td>465</td>
 <td>101</td>
-<td>90</td>
+<td>91</td>
 <td>2.8</td>
-<td>48</td>
+<td>49</td>
 <td>2.4</td>
-<td><strong>144</strong></td>
+<td><strong>145</strong></td>
 </tr>
 <tr>
 <td>A</td>
 <td>Sufficient</td>
-<td>666</td>
+<td>672</td>
 <td>143</td>
-<td>149</td>
-<td>8.0</td>
-<td>76</td>
+<td>150</td>
+<td>8.1</td>
+<td>78</td>
 <td>3.6</td>
-<td><strong>237</strong></td>
+<td><strong>240</strong></td>
 </tr>
 <tr>
 <td>A</td>
 <td>Platinum</td>
-<td>892</td>
+<td>901</td>
 <td>188</td>
-<td>225</td>
-<td>16.1</td>
-<td>111</td>
+<td>227</td>
+<td>16.2</td>
+<td>114</td>
 <td>5.1</td>
-<td><strong>357</strong></td>
+<td><strong>362</strong></td>
 </tr>
 <tr>
 <td>B</td>
 <td>Poor</td>
-<td>468</td>
+<td>472</td>
 <td>106</td>
-<td>91</td>
+<td>92</td>
 <td>2.8</td>
-<td>51</td>
+<td>52</td>
 <td>3.0</td>
-<td><strong>148</strong></td>
+<td><strong>150</strong></td>
 </tr>
 <tr>
 <td>B</td>
 <td>Sufficient</td>
-<td>677</td>
+<td>683</td>
 <td>154</td>
-<td>152</td>
-<td>8.1</td>
-<td>80</td>
+<td>153</td>
+<td>8.2</td>
+<td>82</td>
 <td>4.4</td>
-<td><strong>245</strong></td>
+<td><strong>248</strong></td>
 </tr>
 <tr>
 <td>B</td>
 <td>Platinum</td>
-<td>909</td>
+<td>919</td>
 <td>205</td>
-<td>230</td>
-<td>16.4</td>
-<td>117</td>
+<td>233</td>
+<td>16.5</td>
+<td>119</td>
 <td>6.2</td>
-<td><strong>370</strong></td>
+<td><strong>375</strong></td>
 </tr>
 <tr>
 <td>C</td>
 <td>Poor</td>
-<td>503</td>
+<td>507</td>
 <td>106</td>
-<td>98</td>
+<td>99</td>
 <td>3.0</td>
 <td>61</td>
 <td>4.2</td>
-<td><strong>166</strong></td>
+<td><strong>167</strong></td>
 </tr>
 <tr>
 <td>C</td>
 <td>Sufficient</td>
-<td>722</td>
+<td>728</td>
 <td>154</td>
-<td>161</td>
+<td>163</td>
 <td>8.7</td>
-<td>96</td>
+<td>97</td>
 <td>6.0</td>
-<td><strong>272</strong></td>
+<td><strong>275</strong></td>
 </tr>
 <tr>
 <td>C</td>
 <td>Platinum</td>
-<td>968</td>
+<td>978</td>
 <td>205</td>
-<td>244</td>
-<td>17.4</td>
-<td>139</td>
+<td>247</td>
+<td>17.6</td>
+<td>142</td>
 <td>8.4</td>
-<td><strong>409</strong></td>
+<td><strong>415</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -461,6 +463,13 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
 <td>2.0</td>
 <td>4.0</td>
 <td>6.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>OT resilience (CI Fortify): offline gold backups, pre-positioned spares, site-local monitoring kits ($M/yr)</td>
+<td>0.6</td>
+<td>1.4</td>
+<td>2.5</td>
 <td>See comment in script</td>
 </tr>
 <tr>

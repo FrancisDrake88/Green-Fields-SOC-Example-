@@ -58,6 +58,7 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | C40 | BU security partnering and project assurance | GV.RR, GV.SC, PR.PS | I | BISO per BU; security-by-design reviews and assurance on BU-led IT, OT, construction and R&D projects; security requirements in project gates |
 | C41 | Security accreditation (ATO/ATC) | GV.RM, ID.RA, GV.OV | A | Independent assessment; internal AO sign-off; packages for DCSA, agency and IC AOs ([details](13-accreditation.md)) |
 | C42 | Attack surface reduction (LASR) | ID.AM, ID.RA, PR.PS, PR.AA | A | Standing programme that walks the nine LASR layers from defined attacker starting points and removes paths via owners ([details](40-attack-surface-reduction.md)) |
+| C43 | OT isolation and rebuild (CI Fortify) | PR.IR, RC.RP, ID.AM | A | Graduated plan to isolate vital OT for 3 months with manual operations; offline gold backups, spares and tested rebuilds ([details](41-ot-continuity-ci-fortify.md)) |
 | C39 | Network security operations | PR.IR, PR.PS | A | Firewall, proxy and WAF rule operations, including OT firewalls at sites |
 
 ATT&CK coverage is measured against the Enterprise and ICS matrices. Coverage priorities are set by CTI, not by matrix completeness.

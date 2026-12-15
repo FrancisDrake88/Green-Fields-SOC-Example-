@@ -13,7 +13,7 @@ DOCS, OUT = ROOT / "docs", ROOT / "site"
 GROUPS = [
     ("Start", ["index.md", "01-assumptions.md", "02-model-selection.md", "08-open-questions.md"]),
     ("Design", ["03-capabilities.md", "04-roles-and-levels.md", "39-headcount-by-level.md", "05-technology.md", "06-budget-tiers.md",
-                "09-government-and-ot.md", "13-accreditation.md", "40-attack-surface-reduction.md"]),
+                "09-government-and-ot.md", "13-accreditation.md", "40-attack-surface-reduction.md", "41-ot-continuity-ci-fortify.md"]),
     ("Models", ["10-model-a-centralised.md", "11-model-b-hierarchical.md", "12-model-c-federated.md", "20-comparison.md"]),
     ("Operating detail", ["30-functional-view.md", "31-workflow-ingestion.md", "32-workflow-monitoring.md",
                           "33-workflow-incident-response.md", "34-workflow-bu-project.md", "35-tech-map.md",

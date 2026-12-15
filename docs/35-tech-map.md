@@ -108,6 +108,7 @@ flowchart TB
 | Cloud org-level logging, CNAPP | F10 / F08 | F01, F05, F08 | Ingestion, Monitoring, BU project |
 | NDR | F10 | F01, F02, F04 | Ingestion, Monitoring, IR |
 | Passive OT sensors, one-way gateway, store-and-forward | F12 / F10 | F12, F02 | Ingestion, Monitoring, IR, BU project (sites) |
+| OT resilience kit (CI Fortify): offline gold backups, pre-positioned spares, site-local monitoring for isolated running | F12 | F02, site operators | IR, OT continuity |
 | Pipeline (routing, OCSF, enrichment) | F11 | F05, F09 | Ingestion |
 | SIEM / data lake (on-prem, 3 DCs, 3 workload domains) | F09 | F01–F07 | All |
 | SOAR | F09 | F01, F02 | Monitoring, IR |

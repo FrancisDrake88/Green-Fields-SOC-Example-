@@ -59,4 +59,5 @@ Unknown quantities are estimated from the enterprise's size and logged in [`docs
 - `docs/pitch/index.html`: five Cs executive pitch (Context, Challenge, Choices, Cost, Commitment).
 - `docs/39-headcount-by-level.md`: headcount for every function at every level, associate to CISO, with one-line role descriptions (`model/levels.py`).
 - `docs/40-attack-surface-reduction.md`: LASR attack surface reduction programme (layers to owners, starting points, cadence, people, metrics).
+- `docs/41-ot-continuity-ci-fortify.md`: ASD CI Fortify applied to vital OT sites: 3-month isolation, rebuild, US and Australian cross-references.
 - `model/project_demand.py`: FTE needed for new BU projects by volume, tier and complexity; writes into the chargeback page.

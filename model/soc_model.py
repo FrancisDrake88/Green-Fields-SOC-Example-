@@ -27,7 +27,7 @@ FUNCS = [  # key, label, poor multiplier, platinum multiplier
     ("plat", "Platform engineering (SOC environment and tooling)", 0.8, 1.25),
     ("sens", "Sensor and EDR deployment engineering", 0.7, 1.3),
     ("pipe", "Data ingestion and pipeline engineering", 0.8, 1.3),
-    ("ot", "OT engineering and site support", 0.6, 1.6),
+    ("ot", "OT engineering, site support and resilience (CI Fortify)", 0.6, 1.6),
     ("grc", "GRC, compliance and ISSM/ISSO", 0.7, 1.3),
     ("iam", "IAM operations (IGA, PAM, access reviews)", 0.8, 1.2),
     ("net", "Network security operations (firewall, proxy, WAF)", 0.8, 1.2),
@@ -43,7 +43,7 @@ MODELS = {
         "units": {
             "Core": [13, 11, 40, 30, 6, 11, 8, 15, 24, 19, 8, 3, 39, 24, 18, 14, 0, 30, 35, 25, 20, 12, 18],
             "Government cell": [2, 2, 25, 16, 2, 3, 3, 3, 3, 3, 5, 1, 5, 4, 3, 3, 0, 25, 4, 3, 4, 20, 4],
-            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 6, 3, 6, 2, 28, 3, 2, 6, 6, 2, 0],
+            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 6, 3, 6, 2, 34, 3, 2, 6, 6, 2, 0],
         },
         "cleared": ["Government cell"],
         "tech_factor": 1.00, "floors_sites": 3,
@@ -53,7 +53,7 @@ MODELS = {
         "units": {
             "Global SOC": [12, 10, 40, 30, 6, 10, 7, 14, 22, 18, 8, 3, 38, 22, 18, 14, 0, 30, 35, 25, 20, 12, 18],
             "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 6, 5, 3, 3, 0, 25, 4, 3, 4, 20, 4],
-            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 7, 3, 6, 2, 30, 3, 2, 6, 6, 2, 0],
+            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 7, 3, 6, 2, 36, 3, 2, 6, 6, 2, 0],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.05, "floors_sites": 4,
@@ -64,7 +64,7 @@ MODELS = {
             "Coordinating SOC": [10, 8, 6, 8, 4, 6, 4, 6, 4, 10, 3, 2, 8, 6, 2, 4, 0, 14, 20, 10, 4, 6, 6],
             "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 4, 8, 14, 3, 5, 1, 21, 12, 12, 8, 0, 8, 15, 10, 10, 6, 8],
             "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 6, 5, 3, 3, 0, 25, 4, 3, 4, 20, 4],
-            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 14, 6, 8, 3, 32, 4, 3, 8, 8, 3, 3],
+            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 14, 6, 8, 3, 38, 4, 3, 8, 8, 3, 3],
             "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 3, 3, 2, 0, 3, 3, 3, 4, 1, 0],
         },
         "cleared": ["Government SOC"],
@@ -95,6 +95,7 @@ TECH = {
     "IAM, GRC and network security management tooling": (5.0, 8.0, 12.0),
     "Outsourced CTI: Mandiant intelligence subscription + analyst services (estimate, not a quote)": (2.0, 3.5, 5.0),
     "Classified enclave monitoring tooling (~150 systems in 50 SCIFs)": (2.0, 4.0, 6.0),  # IGA, PAM, GRC platform, firewall policy mgmt; excludes firewall hardware
+    "OT resilience (CI Fortify): offline gold backups, pre-positioned spares, site-local monitoring kits": (0.6, 1.4, 2.5),  # 10 / 25 / 75 vital sites; ~$250k kit per site amortised 5 yrs + upkeep
     "Other tooling (SOAR, TIP, CNAPP, ITDR, VM, EASM, BAS, UEBA, deception)": (8.0, 14.0, 22.0),
 }
 SCIFS = {"Poor": 1, "Sufficient": 2, "Platinum": 3}

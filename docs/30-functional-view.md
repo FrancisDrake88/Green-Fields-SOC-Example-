@@ -22,7 +22,7 @@ Applies to both models. Model A runs these functions as teams inside one SOC. Mo
 | F09 | Security engineering: platform | Engineering | Build and run the SOC environment, SIEM, SOAR, case system | ENG-PLAT |
 | F10 | Security engineering: sensors and EDR | Engineering | Deploy and maintain agents and sensors (IT and OT) | ENG-SENS |
 | F11 | Security engineering: data pipelines | Engineering | Onboard sources, parse, normalise, route, monitor health | ING-REQ, ING-BUILD, ING-HLTH |
-| F12 | OT security unit | Detect and respond (OT) | OT watch, OT IR, site teams | MON-OT, IR-OT |
+| F12 | OT security unit | Detect and respond (OT) | OT watch, OT IR, site teams; CI Fortify isolation plans, offline gold backups, rebuild drills | MON-OT, IR-OT, OT-ISO |
 | F13 | Government unit (classified watch) | Detect and respond (Gov) | CUI and classified watch, cleared IR | MON-GOV, MON-CLS |
 | F14 | GRC (incl. ISSM/ISSO) | Govern | Policy, control baselines, compliance evidence | GRC-EXC, POAM |
 | F15 | IAM operations | Protect | Joiner-mover-leaver, PAM, access reviews, emergency disable | IAM-REQ, IAM-URG |
@@ -94,6 +94,7 @@ flowchart LR
   F03 -- "PIRs and RFIs" --> VEND
   F08 -- "new assets found" --> F10
   F08 -- "remediation tickets" --> ITOPS
+  F12 -- "isolation level advice" --> EXEC
   F08 -- "LASR shortlists" --> F15
   F08 -- "LASR shortlists" --> F16
   F02 -- "attacker starting point" --> F08

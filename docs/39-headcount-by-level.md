@@ -35,13 +35,13 @@ Every function, every level, with a one-line description of each role. Both mode
 | CISO | 1 | 1 | 1 | 1 | 1 | 1 |
 | Executive Director | 4 | 4 | 4 | 4 | 4 | 4 |
 | Director (incl. deputy, chief of staff) | 8 | 11 | 14 | 10 | 14 | 18 |
-| M2 Senior manager | 5 | 10 | 17 | 5 | 12 | 17 |
-| M1 Manager | 47 | 63 | 84 | 48 | 64 | 85 |
-| L4 Lead / principal | 71 | 109 | 153 | 70 | 110 | 156 |
-| L3 Senior | 121 | 187 | 252 | 122 | 187 | 258 |
-| L2 Analyst / engineer | 140 | 198 | 262 | 143 | 201 | 265 |
-| L1 Associate | 65 | 83 | 105 | 65 | 84 | 105 |
-| **Total** | 462 | 666 | 892 | 468 | 677 | 909 |
+| M2 Senior manager | 5 | 11 | 17 | 5 | 12 | 17 |
+| M1 Manager | 47 | 63 | 85 | 48 | 65 | 86 |
+| L4 Lead / principal | 72 | 110 | 154 | 71 | 111 | 158 |
+| L3 Senior | 122 | 188 | 255 | 124 | 189 | 261 |
+| L2 Analyst / engineer | 141 | 200 | 265 | 144 | 203 | 268 |
+| L1 Associate | 65 | 84 | 106 | 65 | 84 | 106 |
+| **Total** | 465 | 672 | 901 | 472 | 683 | 919 |
 <!-- END:lvsum -->
 
 ## Executive layer (sufficient tier)
@@ -131,12 +131,12 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 |  | L3 | Senior exposure and asr analyst | 11 | 11 | Facilitates LASR workshops from attacker starting points; owns exposure for a domain (external, cloud, OT, shadow IT). |
 |  | L2 | Exposure and ASR analyst | 18 | 18 | Prioritises findings (CVSS, EPSS, KEV); tracks LASR shortlist items to closure with owners. |
 |  | L1 | Associate exposure and asr analyst | 11 | 11 | Runs scans and asset discovery; raises tickets to owners. |
-| **OT engineering and site support** (28 / 30) | M2 | Senior manager, ot engineering and site support | 0 | 1 | Owns ot engineering and site support end to end: budget, hiring, metrics, escalations. |
-|  | M1 | Manager, ot security engineers | 3 | 3 | Leads a team of about 9 ot security engineers: rota, quality, coaching, SLAs. |
-|  | L4 | Lead ot security engineer | 5 | 5 | OT security architect: ISA/IEC 62443 zones, safety interface, OT IR playbooks. |
-|  | L3 | Senior ot security engineer | 9 | 9 | Owns OT security for a site class (utilities, BMS, fuel, construction). |
-|  | L2 | OT security engineer | 9 | 9 | Investigates OT alerts with site operators; supports isolated-site visits. |
-|  | L1 | Associate ot security engineer | 2 | 3 | Maintains OT sensors and asset inventory at sites; site-safety inducted. |
+| **OT engineering, site support and resilience (CI Fortify)** (34 / 36) | M2 | Senior manager, OT engineering, site support and resilience | 1 | 1 | Owns OT engineering, site support and resilience end to end: budget, hiring, metrics, escalations. |
+|  | M1 | Manager, ot security engineers | 3 | 4 | Leads a team of about 9 ot security engineers: rota, quality, coaching, SLAs. |
+|  | L4 | Lead ot security engineer | 6 | 6 | OT security architect: ISA/IEC 62443 zones, isolation points, safety interface, OT IR playbooks. |
+|  | L3 | Senior ot security engineer | 10 | 11 | Owns OT security and the CI Fortify isolation and rebuild plan for a site class (utilities, BMS, fuel, construction). |
+|  | L2 | OT security engineer | 11 | 11 | Investigates OT alerts with site operators; runs isolation and rebuild drills; supports isolated-site visits. |
+|  | L1 | Associate ot security engineer | 3 | 3 | Maintains OT sensors, asset inventory and offline gold backups at sites; site-safety inducted. |
 
 ### Security Engineering
 
@@ -168,7 +168,7 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 
 | Function | Level | Title | A | B | One-liner |
 |---|---|---|---|---|---|
-| **GRC, compliance and ISSM/ISSO** (58 / 58) | M2 | Senior manager, grc, compliance and issm/isso | 1 | 1 | Owns grc, compliance and issm/isso end to end: budget, hiring, metrics, escalations. |
+| **GRC, compliance and ISSM/ISSO** (58 / 58) | M2 | Senior manager, GRC, compliance and ISSM/ISSO | 1 | 1 | Owns GRC, compliance and ISSM/ISSO end to end: budget, hiring, metrics, escalations. |
 |  | M1 | Manager, grc analyst / issos | 6 | 6 | Leads a team of about 9 grc analyst / issos: rota, quality, coaching, SLAs. |
 |  | L4 | Lead grc analyst / isso | 10 | 10 | Compliance lead for a regime (CMMC, NISPOM, SEC, ITAR) and audit interface. |
 |  | L3 | Senior grc analyst / isso | 18 | 18 | ISSO/ISSM for a portfolio of systems; owns POA&Ms and continuous monitoring. |
@@ -189,7 +189,7 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 
 | Function | Level | Title | A | B | One-liner |
 |---|---|---|---|---|---|
-| **IAM operations (IGA, PAM, access reviews)** (41 / 41) | M2 | Senior manager, iam operations | 1 | 1 | Owns iam operations end to end: budget, hiring, metrics, escalations. |
+| **IAM operations (IGA, PAM, access reviews)** (41 / 41) | M2 | Senior manager, IAM operations | 1 | 1 | Owns IAM operations end to end: budget, hiring, metrics, escalations. |
 |  | M1 | Manager, iam engineers | 4 | 4 | Leads a team of about 9 iam engineers: rota, quality, coaching, SLAs. |
 |  | L4 | Lead iam engineer | 4 | 4 | Identity architect: zero-trust identity roadmap. |
 |  | L3 | Senior iam engineer | 9 | 9 | Owns an identity service (PAM, federation, privileged access) end to end. |
@@ -201,7 +201,7 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 |  | L3 | Senior network security engineer | 9 | 9 | Owns a network security domain (data centre, cloud, OT boundary). |
 |  | L2 | Network security engineer | 12 | 12 | Runs firewalls, proxies, WAF and segmentation; reviews rule hygiene. |
 |  | L1 | Associate network security engineer | 5 | 5 | Implements firewall rule changes and proxy policy from approved tickets. |
-| **BU security partners and project security engineers** (30 / 30) | M2 | Senior manager, bu security partners and project security engineers | 1 | 1 | Owns bu security partners and project security engineers end to end: budget, hiring, metrics, escalations. |
+| **BU security partners and project security engineers** (30 / 30) | M2 | Senior manager, BU security partners and project security engineers | 1 | 1 | Owns BU security partners and project security engineers end to end: budget, hiring, metrics, escalations. |
 |  | M1 | Manager, bu security partners | 3 | 3 | Leads a team of about 9 bu security partners: rota, quality, coaching, SLAs. |
 |  | L4 | Lead bu security partner | 13 | 13 | BISO: senior partner to a BU executive; owns the BU's security risk and roadmap. |
 |  | L3 | Senior bu security partner | 10 | 10 | Senior project security architect for Standard and Full-tier projects. |
@@ -231,7 +231,7 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 | Sensor and EDR deployment engineering | 5/7/3/2/2/0 (= 19) | 7/10/5/2/3/0 (= 27) | 9/13/6/3/3/1 (= 35) |
 | Data ingestion and pipeline engineering | 1/5/4/3/2/0 (= 15) | 2/7/5/3/2/0 (= 19) | 2/9/7/5/2/0 (= 25) |
 | SOC infrastructure (virtualisation, storage, network, 3 data centres) | 2/7/4/2/2/0 (= 17) | 2/9/6/3/2/0 (= 22) | 2/11/7/4/3/0 (= 27) |
-| OT engineering and site support | 2/5/5/3/2/0 (= 17) | 2/9/9/5/3/0 (= 28) | 4/14/14/8/4/1 (= 45) |
+| OT engineering, site support and resilience (CI Fortify) | 2/6/6/4/2/0 (= 20) | 3/11/10/6/3/1 (= 34) | 5/17/17/9/5/1 (= 54) |
 | GRC, compliance and ISSM/ISSO | 4/13/12/7/4/1 (= 41) | 5/18/18/10/6/1 (= 58) | 7/23/23/13/7/2 (= 75) |
 | Security accreditation (ATO/ATC assessment and sign-off) | 1/7/9/4/2/0 (= 23) | 2/10/12/6/3/1 (= 34) | 2/14/16/8/4/1 (= 45) |
 | Governance, metrics, training, comms, liaison | 0/3/3/2/1/0 (= 9) | 0/5/5/3/1/0 (= 14) | 0/7/7/3/2/0 (= 19) |
@@ -259,7 +259,7 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 | Sensor and EDR deployment engineering | 5/7/3/2/2/0 (= 19) | 7/10/5/2/3/0 (= 27) | 9/13/6/3/3/1 (= 35) |
 | Data ingestion and pipeline engineering | 1/5/4/3/2/0 (= 15) | 2/7/5/3/2/0 (= 19) | 2/9/7/5/2/0 (= 25) |
 | SOC infrastructure (virtualisation, storage, network, 3 data centres) | 2/7/4/2/2/0 (= 17) | 2/9/6/3/2/0 (= 22) | 2/11/7/4/3/0 (= 27) |
-| OT engineering and site support | 2/6/5/3/2/0 (= 18) | 3/9/9/5/3/1 (= 30) | 4/15/15/8/5/1 (= 48) |
+| OT engineering, site support and resilience (CI Fortify) | 2/7/7/4/2/0 (= 22) | 3/11/11/6/4/1 (= 36) | 5/18/18/10/6/1 (= 58) |
 | GRC, compliance and ISSM/ISSO | 4/13/12/7/4/1 (= 41) | 5/18/18/10/6/1 (= 58) | 7/23/23/13/7/2 (= 75) |
 | Security accreditation (ATO/ATC assessment and sign-off) | 1/7/9/4/2/0 (= 23) | 2/10/12/6/3/1 (= 34) | 2/14/16/8/4/1 (= 45) |
 | Governance, metrics, training, comms, liaison | 0/3/3/2/1/0 (= 9) | 0/6/5/3/2/0 (= 16) | 0/9/8/4/2/0 (= 23) |

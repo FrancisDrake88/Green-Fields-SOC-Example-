@@ -28,6 +28,7 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | A14 | Options | Confirmed | Develop A and B; C rejected | [Comparison](20-comparison.md) |
 | A15 | CTI sourcing | Confirmed | **CTI collection and finished intelligence outsourced to Mandiant.** Internal CTI (PIRs, contextualisation, fusion with internal telemetry, sharing) and threat hunting stay in-house | Internal CTI ~40% smaller; hunting +2; ~$3.5M/yr subscription (estimate) |
 | A16 | Attack surface reduction | Confirmed (Andrew, 15 Dec: "roll LASR in") | Standing LASR programme in the exposure function; workshops ~60/yr; post-incident re-walks; Full-tier project gate | +~10 FTE at sufficient tier (estimate); [ASR](40-attack-surface-reduction.md) |
+| A17 | OT continuity | Confirmed (Andrew, 16 Dec: "roll CI Fortify in") | ASD CI Fortify used as good practice: 3-month isolation and rapid rebuild for ~25 vital sites (estimate); no SOCI-registered Australian assets (estimate, confirm with Legal) | +6 FTE, ~$1.4M/yr kit ([OT continuity](41-ot-continuity-ci-fortify.md)) |
 | A8 | Budget | Confirmed | Cost each model at **poor / sufficient / platinum** tiers | [Budget tiers](06-budget-tiers.md) |
 | A9 | US-listed public company | Assumed | SEC 8-K Item 1.05 applies | Disclosure process |
 
@@ -44,6 +45,8 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | SDWA §1433 (AWIA 2018) | Risk and resilience assessment if a site is a community water system (likely not; confirm) | 42 U.S.C. 300i-2 |
 | ITAR | Only US persons may access export-controlled technical data | 22 CFR 120–130 |
 | SEC | Form 8-K Item 1.05 within 4 business days of a materiality determination; 10-K Item 1C | 17 CFR 229.106; Release 33-11216 |
+| ASD CI Fortify; CISA/ASD/FBI isolation advice | Good practice (not mandatory in the US): isolate vital OT for 3 months, rebuild from offline backups | ASD, Oct 2025; joint advice 2026 |
+| SOCI Act (Australia) | Only if an Australian BU is the responsible entity for a CI asset: 12 h / 72 h reports to ASD's ACSC; risk management programme. Defence industry assets excluded from mandatory reporting | Security of Critical Infrastructure Act 2018 |
 | CIRCIA | 72-hour incident and 24-hour ransom-payment reporting for covered entities; final rule pending | 6 U.S.C. 681b |
 | FedRAMP | Cloud services holding CUI need FedRAMP Moderate or an equivalent authorisation | DFARS 7012(b)(2)(ii)(D) |
 
