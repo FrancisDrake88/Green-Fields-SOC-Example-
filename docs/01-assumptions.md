@@ -27,6 +27,7 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | A13 | Accreditation | Confirmed | Internal ATO/ATC sign-off (RMF); package preparation for government AOs | ~25 FTE ([accreditation](13-accreditation.md)) |
 | A14 | Options | Confirmed | Develop A and B; C rejected | [Comparison](20-comparison.md) |
 | A15 | CTI sourcing | Confirmed | **CTI collection and finished intelligence outsourced to Mandiant.** Internal CTI (PIRs, contextualisation, fusion with internal telemetry, sharing) and threat hunting stay in-house | Internal CTI ~40% smaller; hunting +2; ~$3.5M/yr subscription (estimate) |
+| A16 | Attack surface reduction | Confirmed (Andrew, 15 Dec: "roll LASR in") | Standing LASR programme in the exposure function; workshops ~60/yr; post-incident re-walks; Full-tier project gate | +~10 FTE at sufficient tier (estimate); [ASR](40-attack-surface-reduction.md) |
 | A8 | Budget | Confirmed | Cost each model at **poor / sufficient / platinum** tiers | [Budget tiers](06-budget-tiers.md) |
 | A9 | US-listed public company | Assumed | SEC 8-K Item 1.05 applies | Disclosure process |
 

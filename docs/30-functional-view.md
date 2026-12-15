@@ -18,7 +18,7 @@ Applies to both models. Model A runs these functions as teams inside one SOC. Mo
 | F05 | Detection engineering and data science | Intelligence and assurance | Build, test and tune detections | DET-BKLG, DET-TUNE |
 | F06 | Offensive and assurance | Intelligence and assurance | Red, purple, BAS; validate detections | OFF-REQ |
 | F07 | Insider threat | Intelligence and assurance | UEBA cases, with HR, Legal and the ITPSO | INS-CASE |
-| F08 | Vulnerability, exposure and discovery | Expose | Asset discovery, scanning, risk-based remediation | VM-REM, DISC-NEW |
+| F08 | Vulnerability, exposure and attack surface reduction | Expose | Asset discovery, scanning, risk-based remediation; LASR workshops and shortlists | VM-REM, DISC-NEW, ASR-SHORT |
 | F09 | Security engineering: platform | Engineering | Build and run the SOC environment, SIEM, SOAR, case system | ENG-PLAT |
 | F10 | Security engineering: sensors and EDR | Engineering | Deploy and maintain agents and sensors (IT and OT) | ENG-SENS |
 | F11 | Security engineering: data pipelines | Engineering | Onboard sources, parse, normalise, route, monitor health | ING-REQ, ING-BUILD, ING-HLTH |
@@ -64,7 +64,7 @@ flowchart LR
     F11["F11 Data pipelines"]
   end
   subgraph PG["Protect and govern"]
-    F08["F08 Vuln and discovery"]
+    F08["F08 Exposure and ASR (LASR)"]
     F14["F14 GRC"]
     F15["F15 IAM ops"]
     F16["F16 Network sec ops"]
@@ -94,6 +94,9 @@ flowchart LR
   F03 -- "PIRs and RFIs" --> VEND
   F08 -- "new assets found" --> F10
   F08 -- "remediation tickets" --> ITOPS
+  F08 -- "LASR shortlists" --> F15
+  F08 -- "LASR shortlists" --> F16
+  F02 -- "attacker starting point" --> F08
   F10 -- "new sources" --> F11
   F09 -- "platform capacity" --> F11
   BU -- "projects" --> F17
@@ -125,6 +128,7 @@ The main handoffs between functions. Each one has a named queue, so work is neve
 | F04 Hunting | F02 IR | Hunt finding (true positive) | Malicious activity found | IR-CASE | Immediately |
 | F06 Offensive | F05 Detection | Missed technique list | Exercise report | DET-BKLG | Report < 10 days after exercise |
 | F08 Vuln/discovery | F10 Sensors | Unmanaged asset | Discovery finds an asset without EDR or sensor | DISC-NEW | Triage < 2 days |
+| F08 Exposure/ASR | F15, F16, F10, F17 owners | LASR shortlist item | Workshop or post-incident re-walk | ASR-SHORT | Owner target date; median < 90 days to effect |
 | F08 Vuln/discovery | IT ops / BU | Remediation ticket | Risk score above threshold; KEV | VM-REM | KEV per CISA dates; critical 15 days |
 | F10 Sensors | F11 Pipelines | New source request | New sensor or agent class | ING-REQ | Standard source 10 days |
 | BU / project | F17 Partners | Project intake | Project at first gate | BU-INT | Acknowledge < 5 days |

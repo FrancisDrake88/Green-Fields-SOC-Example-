@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SOC investment pitch</title>
+<meta name="claude:search" content="A phone-first executive pitch for building an in-house security operations centre, structured as context, challenge, choices, cost and commitment. Readers scroll through stat tiles, evidence cards, a cost bar chart and a numbered list of decisions. White page with teal accents and serif headings; a board paper or investment case.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -99,6 +100,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
   <p class="claim">Outsourced responders run out of capacity at exactly the moment we would need them. Meanwhile, regulators and customers set fixed reporting deadlines that we can't meet without our own team watching and responding around the clock.</p>
   <div class="card" style="border-color:var(--warn)"><span class="tag" style="background:transparent;border:1px solid var(--warn);color:var(--warn)">Reuters, 1 Dec 2026</span><h3>A retainer is a place in the queue, not a responder</h3><p>In October 2026, AI-enabled attacks overwhelmed the incident response market. Reuters surveyed 16 firms, and most reported breaches up 30–100%. GuidePoint took five times the usual calls from its regular customers. Sygnia turned away as many victims in one day (29 Oct) as it had in the previous six months. Palo Alto Networks reported "an acute capacity crunch across the broader industry".</p></div>
   <p class="callout" style="border-color:var(--acc)"><b>The lesson:</b> when many companies are hit at once, providers serve their top clients first. If we aren't top of their list, our retainer gets us nothing at the moment we need it most. Our own SOC can't be overbooked by someone else's breach.</p>
+  <div class="card"><span class="tag">Agentic attackers</span><h3>Every exposed system now gets close attention</h3><p>Agentic offensive frameworks such as ARTEX probe custom apps, old APIs, forgotten staging systems and build logs on many targets at once (Microsoft, FBI, Nov 2026). What we expose decides what they can do. Our answer is a standing attack surface reduction programme (LASR) inside the SOC: it removes paths before they are used.</p></div>
   <div class="card"><span class="tag">72 hours</span><h3>DoD cyber incident reporting</h3><p>DFARS 252.204-7012 sets a 72-hour deadline for reporting incidents involving covered defence information.</p></div>
   <div class="card"><span class="tag">4 business days</span><h3>SEC material incident disclosure</h3><p>Form 8-K Item 1.05 must be filed within 4 business days of deciding an incident is material.</p></div>
   <div class="card"><span class="tag">Contract eligibility</span><h3>CMMC Phase 2 from 10 Nov 2026</h3><p>A Level 2 third-party assessment is now a condition of winning DoD contracts that involve CUI. Incident response and audit controls are assessed.</p></div>
@@ -113,6 +115,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
   <div class="card"><span class="tag">Model A</span><h3>Centralised</h3><p>One SOC with a primary and a secondary operations floor. Government and OT are specialist teams inside it. Simplest command, lowest cost, one data platform.</p></div>
   <div class="card"><span class="tag">Model B</span><h3>Hierarchical</h3><p>A central SOC sets direction and runs the platform. Subordinate SOCs for Government (cleared) and OT sit under it. Clearer separation for classified work, at slightly higher cost.</p></div>
   <div class="card"><span class="tag no">Rejected</span><h3>Model C: federated BU SOCs</h3><p>About $35M a year more than A. With shared IT, it blurs who owns each asset (MITRE §3.3.8).</p></div>
+  <p>Both include a standing attack surface reduction programme using LASR (Layered Attack Surface Reduction): workshops walk nine layers from real attacker starting points, and owners remove the paths found.</p>
   <p>Each model is priced at three funding tiers:</p>
   <ul>
     <li><b>Poor:</b> follow-the-sun cover with gaps, top-secret only, priority OT sites.</li>
@@ -124,18 +127,18 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
 <section id="cost">
   <div class="num">4 · COST</div>
   <h2>What it costs</h2>
-  <p class="claim">About $235–242M a year at the sufficient tier. The funding tier moves the cost far more than the choice of model does.</p>
-  <div class="bars" role="img" aria-label="Annual run cost by tier: Model A 143, 235, 354 million; Model B 147, 242, 366 million">
-    <div class="row"><div class="k">Poor</div><div><div class="bar" style="width:39%"></div><div class="bar b" style="width:40%"></div><div class="bv">A $143M · B $147M</div></div></div>
-    <div class="row"><div class="k">Sufficient</div><div><div class="bar" style="width:64%"></div><div class="bar b" style="width:66%"></div><div class="bv">A $235M · B $242M</div></div></div>
-    <div class="row"><div class="k">Platinum</div><div><div class="bar" style="width:97%"></div><div class="bar b" style="width:100%"></div><div class="bv">A $354M · B $366M</div></div></div>
+  <p class="claim">About $237–245M a year at the sufficient tier. The funding tier moves the cost far more than the choice of model does.</p>
+  <div class="bars" role="img" aria-label="Annual run cost by tier: Model A 144, 237, 357 million; Model B 148, 245, 370 million">
+    <div class="row"><div class="k">Poor</div><div><div class="bar" style="width:39%"></div><div class="bar b" style="width:40%"></div><div class="bv">A $144M · B $148M</div></div></div>
+    <div class="row"><div class="k">Sufficient</div><div><div class="bar" style="width:64%"></div><div class="bar b" style="width:66%"></div><div class="bv">A $237M · B $245M</div></div></div>
+    <div class="row"><div class="k">Platinum</div><div><div class="bar" style="width:97%"></div><div class="bar b" style="width:100%"></div><div class="bv">A $357M · B $370M</div></div></div>
     <div class="legend"><span><i></i>Model A</span><span><i class="b"></i>Model B</span></div>
   </div>
   <table>
     <thead><tr><th>Annual, sufficient tier</th><th>Model A</th><th>Model B</th></tr></thead>
     <tbody>
-      <tr><td>Staff (FTE)</td><td>656</td><td>667</td></tr>
-      <tr><td>Total run cost</td><td>$235M</td><td>$242M</td></tr>
+      <tr><td>Staff (FTE)</td><td>666</td><td>677</td></tr>
+      <tr><td>Total run cost</td><td>$237M</td><td>$245M</td></tr>
       <tr><td>Of which: 3-site on-prem infrastructure</td><td colspan="2" style="text-align:right">~$11M</td></tr>
       <tr><td>Offset: BU project chargeback (option)</td><td colspan="2" style="text-align:right">~$22M</td></tr>
     </tbody>
@@ -146,9 +149,10 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
 <section id="commitment">
   <div class="num">5 · COMMITMENT</div>
   <h2>What we need from you</h2>
-  <p class="claim">Six decisions, so that hiring and building can start next quarter.</p>
+  <p class="claim">Seven decisions, so that hiring and building can start next quarter.</p>
   <ol class="ask">
     <li><b>Bring response in-house</b>Treat any external retainer as surge support only, never as our first line.</li>
+    <li><b>Mandate attack surface reduction</b>Owners act on LASR shortlists within agreed dates; removing an attack path is never charged back to a BU.</li>
     <li><b>Choose Model A or B</b>Both are fully designed; the decision turns on how separate we want classified operations to be.</li>
     <li><b>Choose the funding tier</b>We advise the sufficient tier as the minimum that meets the 72-hour, 4-business-day and CMMC obligations.</li>
     <li><b>Give the SOC containment authority</b>Pre-approve the SOC to isolate hosts and accounts and to cut network links without waiting for the business.</li>
@@ -165,6 +169,8 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
     <li><a href="https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.">DFARS 252.204-7012</a>: 72-hour reporting.</li>
     <li><a href="https://www.sec.gov/files/form8-k.pdf">SEC Form 8-K</a>, Item 1.05.</li>
     <li><a href="https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170">32 CFR Part 170</a>: CMMC programme.</li>
+    <li>Nextron Labs, <a href="https://nextron-labs.github.io/LASR/">LASR: Layered Attack Surface Reduction</a>, working draft, Dec 2026.</li>
+    <li>Microsoft Threat Intelligence, <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">What defenders need to know about ARTEX</a>, Nov 2026.</li>
     <li>Full design, cost model and assumptions: <a href="https://github.com/FrancisDrake88/Green-Fields-SOC-Example-">project repository</a>.</li>
   </ul>
 </section>

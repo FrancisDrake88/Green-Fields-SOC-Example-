@@ -31,23 +31,23 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 456 | 143 | 656 | 235 | 878 | 354 |
-| B: Hierarchical hub and spoke | 461 | 147 | 667 | 242 | 896 | 366 |
-| C: Coordinating + federated BU SOCs | 496 | 164 | 712 | 269 | 955 | 405 |
+| A: Centralised, US multi-site | 462 | 144 | 666 | 237 | 892 | 357 |
+| B: Hierarchical hub and spoke | 468 | 148 | 677 | 245 | 909 | 370 |
+| C: Coordinating + federated BU SOCs | 503 | 166 | 722 | 272 | 968 | 409 |
 
 ## Breakdown by model and tier
 
 | Model | Tier | FTE | Cleared | People | Training | Technology | Facilities and SCIF | Total |
 |---|---|---|---|---|---|---|---|---|
-| A | Poor | 456 | 100 | 89 | 2.7 | 48 | 2.4 | **143** |
-| A | Sufficient | 656 | 142 | 147 | 7.9 | 76 | 3.6 | **235** |
-| A | Platinum | 878 | 187 | 222 | 15.8 | 111 | 5.1 | **354** |
-| B | Poor | 461 | 106 | 90 | 2.8 | 51 | 3.0 | **147** |
-| B | Sufficient | 667 | 153 | 150 | 8.0 | 80 | 4.4 | **242** |
-| B | Platinum | 896 | 203 | 227 | 16.1 | 117 | 6.2 | **366** |
-| C | Poor | 496 | 106 | 97 | 3.0 | 61 | 4.2 | **164** |
-| C | Sufficient | 712 | 153 | 159 | 8.5 | 96 | 6.0 | **269** |
-| C | Platinum | 955 | 203 | 241 | 17.2 | 139 | 8.4 | **405** |
+| A | Poor | 462 | 101 | 90 | 2.8 | 48 | 2.4 | **144** |
+| A | Sufficient | 666 | 143 | 149 | 8.0 | 76 | 3.6 | **237** |
+| A | Platinum | 892 | 188 | 225 | 16.1 | 111 | 5.1 | **357** |
+| B | Poor | 468 | 106 | 91 | 2.8 | 51 | 3.0 | **148** |
+| B | Sufficient | 677 | 154 | 152 | 8.1 | 80 | 4.4 | **245** |
+| B | Platinum | 909 | 205 | 230 | 16.4 | 117 | 6.2 | **370** |
+| C | Poor | 503 | 106 | 98 | 3.0 | 61 | 4.2 | **166** |
+| C | Sufficient | 722 | 154 | 161 | 8.7 | 96 | 6.0 | **272** |
+| C | Platinum | 968 | 205 | 244 | 17.4 | 139 | 8.4 | **409** |
 
 ## Key parameters
 

@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attack surface reduction (LASR) · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="39-headcount-by-level.html">Headcount by level</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<a href="40-attack-surface-reduction.html" class="on">Attack surface reduction (LASR)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="39-headcount-by-level.html">Headcount by level</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<a href="40-attack-surface-reduction.html" class="on">Attack surface reduction (LASR)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="attack-surface-reduction-with-lasr">Attack surface reduction with LASR</h1>
+<p><strong>Decision embedded:</strong> the SOC does not just detect and respond. It runs a standing programme that <strong>removes attack paths</strong> before they are used, using <strong>LASR (Layered Attack Surface Reduction)</strong> from Nextron Labs (<a href="https://nextron-labs.github.io/LASR/">map</a>, <a href="https://github.com/Nextron-Labs/LASR">repository</a>, MIT licence, working draft Dec 2026).</p>
+<h2 id="why-it-belongs-in-the-soc-design">Why it belongs in the SOC design</h2>
+<ul>
+<li><strong>Agentic offensive frameworks change the economics.</strong> Tools such as ARTEX give every exposed system the close attention that used to be reserved for a few targets: custom apps, old APIs, forgotten staging systems, build logs and repository history (<a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">Microsoft Threat Intelligence, Nov 2026</a>; <a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI ARTEX overview, Nov 2026</a>).</li>
+<li><strong>What we expose decides what an agent can do.</strong> Investigations of these attacks find that the techniques reflect the victim's environment more than the attacker's tradecraft (LASR README, citing <a href="https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents">Gambit Security, Dec 2026</a>).</li>
+<li><strong>Scale makes hardening everything impossible.</strong> 350k endpoints, 50k servers, 20k cloud accounts and unknown shadow IT/OT can't all be hardened in time. LASR targets the changes that remove many ways in, quickly, with moderate effort.</li>
+<li><strong>It complements, not replaces, the basics.</strong> Patching, configuration baselines (CIS), detection, response and backups remain. LASR adds the questions that find structural reductions.</li>
+<li><strong>It lowers the starting point of the IR risk curve.</strong> Every removed path is one fewer incident the watch has to catch (<a href="https://claude.ai/artifact/YYfXfs3YxMdGdJMaMuWbwj">IR risk explainer</a>).</li>
+</ul>
+<h2 id="the-model-in-one-table">The model in one table</h2>
+<p>Nine layers (a map, not an attack sequence) × six strategies: <strong>Eliminate, Restrict, Isolate, Choke Points, Substitute, Limit Time</strong>. The table maps each layer to the team in this design that usually does the work, so a workshop shortlist goes straight to an owner.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>LASR layer</th>
+<th>Question</th>
+<th>Owner in this design</th>
+<th>SOC input</th>
+<th>Examples for this enterprise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge</td>
+<td>What can I learn?</td>
+<td>Data owners via BU partners (F17); GRC (F14)</td>
+<td>CTI (F03) finds public and archived leaks</td>
+<td>Remove obsolete runbooks and network diagrams from shares; need-to-know on programme wikis; expire guest access for JV partners</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>What data can I read, change or export?</td>
+<td>Data owners; GRC (F14)</td>
+<td>Insider threat (F07) flags bulk exports</td>
+<td>Limit bulk exports of CUI and ITAR data; keep backups off file shares; shorten retention</td>
+</tr>
+<tr>
+<td>Management &amp; Control</td>
+<td>What systems can I control?</td>
+<td>IAM ops (F15); Platform and infrastructure (F09)</td>
+<td>Hunting (F04) looks for console abuse</td>
+<td>One PAM gateway for hypervisors, MDM, RMM and cloud control planes; just-in-time admin; remove unused consoles</td>
+</tr>
+<tr>
+<td>Trust &amp; Dependencies</td>
+<td>Who or what can affect this system?</td>
+<td>BU partners (F17); Platform engineering (F09)</td>
+<td>CTI (F03) on supply-chain campaigns</td>
+<td>Narrow CI and integration token scopes; package proxy; isolate build runners; short-lived credentials for OT vendor access</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>What code can run?</td>
+<td>Sensors and EDR (F10)</td>
+<td>Detection (F05)</td>
+<td>Application allow-listing on admin and engineering workstations; remove interpreters from servers that don't need them; browser-only endpoints for kiosk and training users</td>
+</tr>
+<tr>
+<td>Operating System</td>
+<td>What can running code reach on its host?</td>
+<td>Sensors and EDR (F10) with IT ops</td>
+<td>Detection (F05)</td>
+<td>Minimal OS images; isolate credential stores; expire local admin rights</td>
+</tr>
+<tr>
+<td>Identity &amp; Session</td>
+<td>Who gets access, from where and for how long?</td>
+<td>IAM ops (F15)</td>
+<td>Watch (F01) on identity alerts</td>
+<td>Remove stale and orphaned accounts across 20k cloud accounts; separate admin identities; FIDO2; shorter sessions</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>What functions can I use?</td>
+<td>BU partners (F17); Offensive (F06) tests</td>
+<td>Pen test findings</td>
+<td>Remove unused features from external portals; auth proxy in front of legacy apps; enable admin functions on demand</td>
+</tr>
+<tr>
+<td>Network &amp; Service</td>
+<td>What can I reach, and what answers?</td>
+<td>Network security ops (F16); OT (F12) at sites</td>
+<td>Exposure (F08) EASM findings</td>
+<td>Disable unused services; egress gateway; expire firewall rules; OT conduits per IEC 62443</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="starting-points-we-walk-from">Starting points we walk from</h2>
+<p>LASR starts from an attacker's position. These are the defaults for this enterprise; each workshop picks one or two.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Starting point</th>
+<th>Why it matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anonymous internet user (with an agentic framework)</td>
+<td>20k cloud accounts, external portals, archived pages and shadow IT</td>
+</tr>
+<tr>
+<td>Compromised employee account</td>
+<td>100k+ users; phishing and token theft remain the main initial access</td>
+</tr>
+<tr>
+<td>Compromised build runner or CI token</td>
+<td>R&amp;D and software delivery; supply-chain route into customers</td>
+</tr>
+<tr>
+<td>Compromised OT vendor remote session</td>
+<td>BMS, fuel and utilities at 175 sites; isolated sites with their own power and water</td>
+</tr>
+<tr>
+<td>Foreign-person or JV partner access</td>
+<td>ITAR exposure across all BUs</td>
+</tr>
+<tr>
+<td>Cleared insider</td>
+<td>Classified programmes across 50 SCIFs (NISPOM insider threat programme)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-it-runs-in-the-operating-model">How it runs in the operating model</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>What happens</th>
+<th>Owner</th>
+<th>Cadence or SLA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planned programme</td>
+<td>LASR workshop per BU and per crown-jewel system, from 1–2 starting points; shortlist goes to owners</td>
+<td>Exposure and ASR team (F08) facilitates</td>
+<td>Each BU twice a year; crown jewels quarterly (~60 workshops a year)</td>
+</tr>
+<tr>
+<td>After a Sev1/Sev2 incident</td>
+<td>Re-walk the layers from the attacker's <strong>actual</strong> starting point; the shortlist joins the post-incident actions</td>
+<td>IR commander + F08</td>
+<td>In the post-incident review, &lt; 10 business days</td>
+</tr>
+<tr>
+<td>Full-tier BU project</td>
+<td>LASR walk at the design review (gate 3), so reductions are designed in, not bolted on</td>
+<td>F17 with F08</td>
+<td>Within the design review SLA</td>
+</tr>
+<tr>
+<td>Hunting and CTI</td>
+<td>New campaigns (e.g. ARTEX techniques) trigger a targeted walk of the layers they abuse</td>
+<td>F03/F04 with F08</td>
+<td>Within 30 days of a relevant advisory</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Re-test from the same starting point after changes land; offensive team or breach-and-attack simulation</td>
+<td>F06</td>
+<td>Per shortlist item</td>
+</tr>
+<tr>
+<td>Government and OT</td>
+<td>Separate cleared and OT-safe workshops; OT changes go through site safety review</td>
+<td>Government unit / OT unit</td>
+<td>Annually per enclave and per major site class</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Funding rule:</strong> LASR workshops and verification are centrally funded and never charged back. A price on removing attack paths would discourage exactly the behaviour we want (<a href="38-chargeback.html">chargeback principle</a>).</p>
+<h2 id="people">People</h2>
+<p>The exposure function (F08) is renamed <strong>Vulnerability, exposure and attack surface reduction</strong> and grows by about 10 FTE at the sufficient tier (estimate):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Level</th>
+<th>Global / Core</th>
+<th>Government</th>
+<th>OT</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASR programme lead</td>
+<td>L4</td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>Owns the LASR programme, starting-point library, high-leverage picks and the board metric.</td>
+</tr>
+<tr>
+<td>ASR analyst / workshop facilitator</td>
+<td>L3</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>Runs workshops, builds shortlists, estimates routes removed, cost and time to effect.</td>
+</tr>
+<tr>
+<td>ASR analyst, owner tracking</td>
+<td>L2</td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>Tracks shortlist items to closure with owners and records verification.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cleared and OT analysts sit in the Government and OT units. Full counts at every level are on <a href="39-headcount-by-level.html">headcount by level</a>.</p>
+<p>Cost impact: about +$2–3M a year per model at the sufficient tier, mostly people. The LASR material and workshop template are free (MIT).</p>
+<h2 id="metrics">Metrics</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target (sufficient tier)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reachable routes per starting point, before and after (re-tested)</td>
+<td>Falling quarter on quarter for each crown jewel</td>
+</tr>
+<tr>
+<td>Shortlist items delivered by owner within target date</td>
+<td>≥ 70%</td>
+</tr>
+<tr>
+<td>Share of high-leverage measures delivered (LASR's "removes a class" or "holds against persistence")</td>
+<td>≥ 50% of the shortlist</td>
+</tr>
+<tr>
+<td>Median time to effect</td>
+<td>&lt; 90 days</td>
+</tr>
+<tr>
+<td>Stale accounts, unused consoles, expired-but-open firewall rules</td>
+<td>Trending to zero</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li>LASR is a <strong>working draft</strong>. Names, layers and boundaries may change; the measures were drafted with AI help and must be checked against our environment (LASR README).</li>
+<li>It is <strong>a map, not a standard</strong>. It doesn't replace NIST SP 800-53, CMMC or CIS; findings that are compliance gaps still go through GRC (F14).</li>
+<li>OT changes need site safety sign-off before anything is removed or isolated (NIST SP 800-82r3).</li>
+</ul><div class="pager"><a href="13-accreditation.html"><small>Previous</small>Accreditation (ATO/ATC)</a><a href="10-model-a-centralised.html" style="text-align:right"><small>Next</small>Model A: Centralised</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

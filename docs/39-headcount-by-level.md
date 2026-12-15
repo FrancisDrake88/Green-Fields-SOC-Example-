@@ -35,13 +35,13 @@ Every function, every level, with a one-line description of each role. Both mode
 | CISO | 1 | 1 | 1 | 1 | 1 | 1 |
 | Executive Director | 4 | 4 | 4 | 4 | 4 | 4 |
 | Director (incl. deputy, chief of staff) | 8 | 11 | 14 | 10 | 14 | 18 |
-| M2 Senior manager | 4 | 10 | 17 | 4 | 12 | 17 |
-| M1 Manager | 47 | 62 | 83 | 47 | 63 | 84 |
-| L4 Lead / principal | 71 | 108 | 151 | 70 | 109 | 155 |
-| L3 Senior | 118 | 183 | 247 | 119 | 183 | 252 |
-| L2 Analyst / engineer | 138 | 194 | 257 | 141 | 197 | 261 |
-| L1 Associate | 65 | 83 | 104 | 65 | 84 | 104 |
-| **Total** | 456 | 656 | 878 | 461 | 667 | 896 |
+| M2 Senior manager | 5 | 10 | 17 | 5 | 12 | 17 |
+| M1 Manager | 47 | 63 | 84 | 48 | 64 | 85 |
+| L4 Lead / principal | 71 | 109 | 153 | 70 | 110 | 156 |
+| L3 Senior | 121 | 187 | 252 | 122 | 187 | 258 |
+| L2 Analyst / engineer | 140 | 198 | 262 | 143 | 201 | 265 |
+| L1 Associate | 65 | 83 | 105 | 65 | 84 | 105 |
+| **Total** | 462 | 666 | 892 | 468 | 677 | 909 |
 <!-- END:lvsum -->
 
 ## Executive layer (sufficient tier)
@@ -56,7 +56,7 @@ Every function, every level, with a one-line description of each role. Both mode
 | Executive Director, Security Services | 1 | 1 | Runs IAM, network security operations and the BU partner network. |
 | Director, SOC Operations | 1 | — | 24x7 watch, IR, major incidents and forensics across all three cells. |
 | Director, Threat and Detection | 1 | 1 | CTI, hunting, detection engineering, insider threat and deception. |
-| Director, Offensive and Exposure | 1 | 1 | Red team, pen testing and vulnerability and exposure management. |
+| Director, Offensive and Exposure | 1 | 1 | Red team, pen testing, exposure management and the LASR attack surface reduction programme. |
 | Director, Platform and Data | 1 | 1 | SOC tooling, SOAR and data pipelines. |
 | Director, Sensors and Infrastructure | 1 | 1 | EDR/sensor coverage and the 3-DC SOC estate. |
 | Director, GRC and Compliance | 1 | 1 | Controls, ISSOs, CMMC/NISPOM/SEC compliance. |
@@ -125,12 +125,12 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 |  | L2 | Insider threat analyst | 4 | 4 | Reviews UEBA and DLP alerts within privacy rules and escalates cases. |
 | **Deception** (4 / 4) | L4 | Lead deception engineer | 1 | 1 | Designs the deception strategy and links alerts to the watch. |
 |  | L3 | Senior deception engineer | 3 | 3 | Builds and maintains decoys, honeytokens and canary accounts. |
-| **Vulnerability, exposure and asset discovery** (40 / 41) | M2 | Senior manager, vulnerability, exposure and asset discovery | 1 | 1 | Owns vulnerability, exposure and asset discovery end to end: budget, hiring, metrics, escalations. |
-|  | M1 | Manager, vulnerability and exposure analysts | 4 | 4 | Leads a team of about 9 vulnerability and exposure analysts: rota, quality, coaching, SLAs. |
-|  | L4 | Lead vulnerability and exposure analyst | 3 | 4 | Exposure management lead: attack surface strategy and exception governance. |
-|  | L3 | Senior vulnerability and exposure analyst | 7 | 7 | Owns exposure for a domain (external, cloud, OT, shadow IT) and its metrics. |
-|  | L2 | Vulnerability and exposure analyst | 14 | 14 | Prioritises findings (CVSS, EPSS, KEV) and chases remediation with IT and BUs. |
-|  | L1 | Associate vulnerability and exposure analyst | 11 | 11 | Runs scans and asset discovery; raises tickets to owners. |
+| **Vulnerability, exposure and attack surface reduction (LASR)** (50 / 51) | M2 | Senior manager, vulnerability, exposure and attack surface reduction | 1 | 1 | Owns vulnerability, exposure and attack surface reduction end to end: budget, hiring, metrics, escalations. |
+|  | M1 | Manager, exposure and asr analysts | 5 | 5 | Leads a team of about 9 exposure and asr analysts: rota, quality, coaching, SLAs. |
+|  | L4 | Lead exposure and asr analyst | 4 | 5 | ASR programme lead: LASR starting-point library, high-leverage picks, exception governance. |
+|  | L3 | Senior exposure and asr analyst | 11 | 11 | Facilitates LASR workshops from attacker starting points; owns exposure for a domain (external, cloud, OT, shadow IT). |
+|  | L2 | Exposure and ASR analyst | 18 | 18 | Prioritises findings (CVSS, EPSS, KEV); tracks LASR shortlist items to closure with owners. |
+|  | L1 | Associate exposure and asr analyst | 11 | 11 | Runs scans and asset discovery; raises tickets to owners. |
 | **OT engineering and site support** (28 / 30) | M2 | Senior manager, ot engineering and site support | 0 | 1 | Owns ot engineering and site support end to end: budget, hiring, metrics, escalations. |
 |  | M1 | Manager, ot security engineers | 3 | 3 | Leads a team of about 9 ot security engineers: rota, quality, coaching, SLAs. |
 |  | L4 | Lead ot security engineer | 5 | 5 | OT security architect: ISA/IEC 62443 zones, safety interface, OT IR playbooks. |
@@ -226,7 +226,7 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 | Offensive and assurance (red, purple, BAS) | 0/2/4/3/1/0 (= 10) | 0/5/10/7/2/0 (= 24) | 0/8/15/10/4/1 (= 38) |
 | Insider threat | 0/3/4/2/1/0 (= 10) | 0/4/6/2/1/0 (= 13) | 0/5/6/3/2/0 (= 16) |
 | Deception | 0/0/0/0/0/0 (= 0) | 0/0/3/1/0/0 (= 4) | 0/0/5/2/1/0 (= 8) |
-| Vulnerability, exposure and asset discovery | 8/10/5/3/3/0 (= 29) | 11/14/7/3/4/1 (= 40) | 14/18/9/4/5/1 (= 51) |
+| Vulnerability, exposure and attack surface reduction (LASR) | 8/12/8/3/3/1 (= 35) | 11/18/11/4/5/1 (= 50) | 15/23/14/6/6/1 (= 65) |
 | Platform engineering (SOC environment and tooling) | 2/9/7/4/2/0 (= 24) | 3/11/8/5/3/1 (= 31) | 3/14/10/7/4/1 (= 39) |
 | Sensor and EDR deployment engineering | 5/7/3/2/2/0 (= 19) | 7/10/5/2/3/0 (= 27) | 9/13/6/3/3/1 (= 35) |
 | Data ingestion and pipeline engineering | 1/5/4/3/2/0 (= 15) | 2/7/5/3/2/0 (= 19) | 2/9/7/5/2/0 (= 25) |
@@ -254,7 +254,7 @@ Each function shows its total in brackets as Model A / Model B. A and B are the 
 | Offensive and assurance (red, purple, BAS) | 0/2/4/3/1/0 (= 10) | 0/6/10/7/2/0 (= 25) | 0/9/16/10/4/1 (= 40) |
 | Insider threat | 0/3/4/2/1/0 (= 10) | 0/4/6/2/1/0 (= 13) | 0/5/6/3/2/0 (= 16) |
 | Deception | 0/0/0/0/0/0 (= 0) | 0/0/3/1/0/0 (= 4) | 0/0/5/2/1/0 (= 8) |
-| Vulnerability, exposure and asset discovery | 8/10/5/3/3/0 (= 29) | 11/14/7/4/4/1 (= 41) | 14/19/9/5/5/1 (= 53) |
+| Vulnerability, exposure and attack surface reduction (LASR) | 8/12/8/3/4/1 (= 36) | 11/18/11/5/5/1 (= 51) | 15/23/15/6/6/1 (= 66) |
 | Platform engineering (SOC environment and tooling) | 2/9/7/4/2/0 (= 24) | 3/10/8/5/3/1 (= 30) | 3/13/10/7/4/1 (= 38) |
 | Sensor and EDR deployment engineering | 5/7/3/2/2/0 (= 19) | 7/10/5/2/3/0 (= 27) | 9/13/6/3/3/1 (= 35) |
 | Data ingestion and pipeline engineering | 1/5/4/3/2/0 (= 15) | 2/7/5/3/2/0 (= 19) | 2/9/7/5/2/0 (= 25) |

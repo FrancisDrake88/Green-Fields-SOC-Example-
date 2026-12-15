@@ -30,7 +30,8 @@ Option 3, hybrid:
 1. **Central:** 24x7 watch, IR, CTI, hunting, platform, GRC, IAM and network security operations for the existing estate. These are enterprise risk and regulatory baseline costs.
 2. **Charged to the project:** security design and engineering, accreditation (ATO/ATC), pen tests, monitoring onboarding, OT site kits, and the recurring monitoring of scope the project adds.
 3. **Free:** project registration and the Light tier, so there is no reason to skip the gate.
-4. **Showback** of all central costs to BUs quarterly, so they can see the full picture.
+4. **Never charged:** LASR attack surface reduction workshops and verification ([ASR](40-attack-surface-reduction.md)).
+5. **Showback** of all central costs to BUs quarterly, so they can see the full picture.
 
 ## Rate card
 

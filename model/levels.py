@@ -58,11 +58,11 @@ F = {
  "dec": ("Deception engineer", (0, 0, .75, .25), (
    "", "", "Builds and maintains decoys, honeytokens and canary accounts.",
    "Designs the deception strategy and links alerts to the watch."), "Cyber Defence"),
- "vm": ("Vulnerability and exposure analyst", (.30, .40, .20, .10), (
+ "vm": ("Exposure and ASR analyst", (.25, .40, .25, .10), (
    "Runs scans and asset discovery; raises tickets to owners.",
-   "Prioritises findings (CVSS, EPSS, KEV) and chases remediation with IT and BUs.",
-   "Owns exposure for a domain (external, cloud, OT, shadow IT) and its metrics.",
-   "Exposure management lead: attack surface strategy and exception governance."), "Cyber Defence"),
+   "Prioritises findings (CVSS, EPSS, KEV); tracks LASR shortlist items to closure with owners.",
+   "Facilitates LASR workshops from attacker starting points; owns exposure for a domain (external, cloud, OT, shadow IT).",
+   "ASR programme lead: LASR starting-point library, high-leverage picks, exception governance."), "Cyber Defence"),
  "plat": ("Platform engineer", (.10, .40, .30, .20), (
    "Operates SIEM/SOAR health checks, upgrades and access requests.",
    "Builds and runs SOC tooling, integrations and SOAR playbooks.",
@@ -126,7 +126,7 @@ EXEC = {  # executive layer from the 'lead' function, sufficient tier
        ("Executive Director, Security Services", 1, "Runs IAM, network security operations and the BU partner network."),
        ("Director, SOC Operations", 1, "24x7 watch, IR, major incidents and forensics across all three cells."),
        ("Director, Threat and Detection", 1, "CTI, hunting, detection engineering, insider threat and deception."),
-       ("Director, Offensive and Exposure", 1, "Red team, pen testing and vulnerability and exposure management."),
+       ("Director, Offensive and Exposure", 1, "Red team, pen testing, exposure management and the LASR attack surface reduction programme."),
        ("Director, Platform and Data", 1, "SOC tooling, SOAR and data pipelines."),
        ("Director, Sensors and Infrastructure", 1, "EDR/sensor coverage and the 3-DC SOC estate."),
        ("Director, GRC and Compliance", 1, "Controls, ISSOs, CMMC/NISPOM/SEC compliance."),

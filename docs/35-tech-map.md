@@ -120,6 +120,7 @@ flowchart TB
 | Deception and honeytokens | F05 | F01 | Monitoring |
 | Asset inventory (single source of truth) | F08 | All | Ingestion, BU project, IR |
 | Vulnerability scanning, EASM | F08 | F17, F02 | BU project, IR |
+| LASR map and workshop template (MIT); shortlist tracking in ITSM | F08 | F15, F16, F10, F17, F06 | ASR programme, IR, BU project |
 | IGA / PAM | F15 | F02, F17 | IR (IAM-URG), BU project (IAM-REQ) |
 | Firewall and proxy policy management | F16 | F02, F17 | IR (NET-URG), BU project (NET-CHG) |
 | GRC platform (SSP, POA&M, OSCAL) | F14 / F18 | F17, F13 | BU project, accreditation |

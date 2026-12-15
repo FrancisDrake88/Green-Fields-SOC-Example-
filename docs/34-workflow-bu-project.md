@@ -77,7 +77,7 @@ flowchart LR
 |---|---|---|---|---|
 | 1 | Register project at gate 0: data classes, users, connections, OT, sites, government contract | BU PM | BU-INT ticket | Project gate 0 |
 | 2 | Triage: FIPS 199 impact; assurance tier; government path (DCSA, agency, IC) | F17 | Tier + plan | 5 business days |
-| 3 | Security requirements and design review: reference architectures, control baseline from F14, OT zone/conduit design (IEC 62443-3-2) | F17 project engineer | Design approval | 10 business days |
+| 3 | Security requirements and design review: reference architectures, control baseline from F14, OT zone/conduit design (IEC 62443-3-2); Full tier: LASR walk from 1–2 starting points | F17 project engineer | Design approval | 10 business days |
 | 4 | Build integration: IAM roles (IAM-REQ), firewall rules (NET-CHG), sensors and log sources (ING-REQ, ENG-SENS) | F15, F16, F10, F11 | Controls in place | Before test |
 | 5 | Assure: vuln scan; pen test (Standard/Full); OT safety review | F08, F06, F12 | Findings | 10 days (Full: 20) |
 | 6 | Assessment and package: SSP, assessment report, POA&M | F18 (independent of F17) | AO recommendation | ATC 10 days; ATO 60–90 days |

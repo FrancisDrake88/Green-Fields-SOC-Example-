@@ -27,3 +27,8 @@ nav_order: 40
 20. NIST. *Risk Management Framework for Information Systems and Organizations*. SP 800-37 Rev. 2, Dec 2018. <https://doi.org/10.6028/NIST.SP.800-37r2>
 21. NIST. *Security and Privacy Controls for Information Systems and Organizations*. SP 800-53 Rev. 5. <https://doi.org/10.6028/NIST.SP.800-53r5>
 22. DCSA. *Assessment and Authorization Process Manual (DAAPM)*. <https://www.dcsa.mil/Industrial-Security/National-Industrial-Security-Program-Oversight/NISP-Authorization-Office-NAO/>
+23. Nextron Labs. *LASR: Layered Attack Surface Reduction*, working draft, Dec 2026 (MIT). <https://nextron-labs.github.io/LASR/> · <https://github.com/Nextron-Labs/LASR>
+24. F. Roth. *The Age of Defensive Minimalism*, Nov 2026. <https://cyb3rops.medium.com/the-age-of-defensive-minimalism-b882c2c7144c>
+25. Microsoft Threat Intelligence. *What defenders need to know about ARTEX*, 25 Nov 2026. <https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/>
+26. FBI. *Threat Overview of ARTEX*, CSA, Nov 2026. <https://www.ic3.gov/CSA/2026/261113.pdf>
+27. R. Satter. *Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge*, Reuters, 1 Dec 2026. <https://www.hawaiitribune-herald.com/2026/12/01/nation-world-news/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/>
