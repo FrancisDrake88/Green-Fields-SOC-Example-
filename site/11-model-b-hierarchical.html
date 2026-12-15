@@ -1,0 +1,872 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model B: Hierarchical · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html" class="on">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html" class="on">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="model-b-hierarchical-hub-and-spoke">Model B: hierarchical hub and spoke</h1>
+<p><strong>Basis:</strong> MITRE §3.3.5 (Hierarchical SOCs) and Table 3.
+<strong>Summary:</strong> A <strong>Global SOC</strong> is the parent. It monitors the shared enterprise IT estate for all BUs and provides specialist services. Two <strong>subordinate SOCs</strong> sit under it:</p>
+<ul>
+<li><strong>Government SOC.</strong> Cleared, US persons only, SCIF-based. It covers DoD and civilian programmes in every BU, at both unclassified/CUI and classified levels.</li>
+<li><strong>OT/Construction SOC.</strong> Covers BMS, fuel and site control systems, labs and job sites.</li>
+</ul>
+<p>One SOC Director keeps single authority. Subordinate SOC leads have operational autonomy.</p>
+<p><strong>Re-test with v0.2 answers:</strong> the Government SOC needs cleared and SCIF-capable elements. Classified work spans several BUs, so the Government SOC is organised by <strong>classification level, not by BU</strong>. It runs two watch pools:</p>
+<ol>
+<li>A CUI/ITAR pool in the on-prem CUI enclave.</li>
+<li>A classified pool, based in the DC SCIF cluster, covering ~150 accredited systems across 50 existing SCIFs. Collection runs over approved classified networks where they exist; elsewhere local ISSOs run audit reviews. The ISSM stays accountable for each system under 32 CFR 117.</li>
+</ol>
+<h2 id="structure">Structure</h2>
+<pre><code>                              CISO
+                                |
+                          SOC Director
+                                |
+        +-----------------------+---------------------------+
+        |                       |                           |
+   Global SOC              Government SOC              OT/Construction SOC
+  (Texas + West Coast,     (DC-cluster SCIFs; Texas SCIF)  (Texas hub; forward FL/NE/West)
+   24x7)                    - CUI/ITAR watch (24x7)       - OT watch (24x7)
+   - Enterprise IT ops      - Classified watch (24x7)     - OT IR + site fly-away
+   - Discovery &amp; exposure   - DFARS/DCSA/agency reporting - Passive OT discovery
+   - CTI (strategic)        - Cleared IR, hunt, CTI       - Safety liaison
+   - Hunting, red team      - Enclave engineering
+   - Detection eng, platform
+   - Governance &amp; metrics
+   - Security Services: GRC,
+     IAM ops, network sec ops
+   - Security Engineering: platform,
+     sensors/EDR, pipelines
+   - BU security partners
+   - Accreditation (ATO/ATC)
+</code></pre>
+<h2 id="division-of-roles-after-mitre-table-3">Division of roles (after MITRE Table 3)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>Global SOC</th>
+<th>Government SOC</th>
+<th>OT/Construction SOC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitoring and triage</td>
+<td>Shared enterprise IT, cloud (20k+ accounts), identity, email, edge</td>
+<td>CUI/ITAR enclaves, GovCloud, classified systems (in SCIF)</td>
+<td>OT networks, BMS, fuel and site systems</td>
+</tr>
+<tr>
+<td>Incident response</td>
+<td>Enterprise IR; cross-SOC coordination; surge</td>
+<td>Cleared IR; DFARS 72h; DCSA and agency reporting</td>
+<td>OT IR with site operators; safety-first playbooks</td>
+</tr>
+<tr>
+<td>CTI</td>
+<td>Strategic; ISACs; PIRs</td>
+<td>DIB and nation-state focus; ND-ISAC; DIBNet; classified CTI where authorised</td>
+<td>ICS threat groups</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>Shadow-IT discovery (EASM, network and cloud discovery)</td>
+<td>Enclave asset inventory</td>
+<td>Passive OT asset discovery</td>
+</tr>
+<tr>
+<td>Hunting, red team, malware</td>
+<td>Central cadre</td>
+<td>Cleared sub-cadre</td>
+<td>Central cadre with OT supervision</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Enterprise SIEM/SOAR/EDR; licensing</td>
+<td>FedRAMP tenant; classified standalone tooling</td>
+<td>OT sensors; one-way gateways</td>
+</tr>
+<tr>
+<td>Reports to</td>
+<td>SOC Director → CISO</td>
+<td>SOC Director (dotted line to FSO and Government BU leadership)</td>
+<td>SOC Director (dotted line to Construction operations)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="functions-and-people-at-each-tier">Functions and people at each tier</h2>
+<p>Generated by <code>model/soc_model.py</code>.</p>
+<h3 id="poor-tier-461-fte-about-147myr">Poor tier: 461 FTE, about $147M/yr</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Global SOC</th>
+<th>Government SOC</th>
+<th>OT/Construction SOC</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leadership</td>
+<td>10</td>
+<td>3</td>
+<td>2</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Governance, metrics, training, comms, liaison</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Triage (24x7 watch)</td>
+<td>34</td>
+<td>21</td>
+<td>13</td>
+<td>68</td>
+</tr>
+<tr>
+<td>Incident response (T2-T3)</td>
+<td>21</td>
+<td>11</td>
+<td>8</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Major incident management</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Forensics and malware</td>
+<td>5</td>
+<td>2</td>
+<td>-</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Threat intelligence contextualisation (collection outsourced)</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Threat hunting</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Detection engineering and data science</td>
+<td>15</td>
+<td>3</td>
+<td>3</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Offensive and assurance (red, purple, BAS)</td>
+<td>7</td>
+<td>2</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Insider threat</td>
+<td>6</td>
+<td>4</td>
+<td>-</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Vulnerability, exposure and asset discovery</td>
+<td>21</td>
+<td>4</td>
+<td>4</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Platform engineering (SOC environment and tooling)</td>
+<td>18</td>
+<td>4</td>
+<td>2</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Sensor and EDR deployment engineering</td>
+<td>13</td>
+<td>2</td>
+<td>4</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Data ingestion and pipeline engineering</td>
+<td>11</td>
+<td>2</td>
+<td>2</td>
+<td>15</td>
+</tr>
+<tr>
+<td>OT engineering and site support</td>
+<td>-</td>
+<td>-</td>
+<td>18</td>
+<td>18</td>
+</tr>
+<tr>
+<td>GRC, compliance and ISSM/ISSO</td>
+<td>21</td>
+<td>18</td>
+<td>2</td>
+<td>41</td>
+</tr>
+<tr>
+<td>IAM operations (IGA, PAM, access reviews)</td>
+<td>28</td>
+<td>3</td>
+<td>2</td>
+<td>33</td>
+</tr>
+<tr>
+<td>Network security operations (firewall, proxy, WAF)</td>
+<td>20</td>
+<td>2</td>
+<td>5</td>
+<td>27</td>
+</tr>
+<tr>
+<td>BU security partners and project security engineers</td>
+<td>10</td>
+<td>2</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Security accreditation (ATO/ATC assessment and sign-off)</td>
+<td>8</td>
+<td>14</td>
+<td>1</td>
+<td>23</td>
+</tr>
+<tr>
+<td>SOC infrastructure (virtualisation, storage, network, 3 data centres)</td>
+<td>14</td>
+<td>3</td>
+<td>-</td>
+<td>17</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>281</strong></td>
+<td><strong>106</strong></td>
+<td><strong>74</strong></td>
+<td><strong>461</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cleared staff: 106. Run cost ($M/yr): people 90, training 2.8, technology 51, facilities and SCIFs 3.0. <strong>Total 147.</strong></p>
+<h3 id="sufficient-tier-667-fte-about-242myr">Sufficient tier: 667 FTE, about $242M/yr</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Global SOC</th>
+<th>Government SOC</th>
+<th>OT/Construction SOC</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leadership</td>
+<td>12</td>
+<td>4</td>
+<td>3</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Governance, metrics, training, comms, liaison</td>
+<td>10</td>
+<td>4</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Triage (24x7 watch)</td>
+<td>40</td>
+<td>25</td>
+<td>15</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Incident response (T2-T3)</td>
+<td>30</td>
+<td>16</td>
+<td>12</td>
+<td>58</td>
+</tr>
+<tr>
+<td>Major incident management</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Forensics and malware</td>
+<td>10</td>
+<td>4</td>
+<td>-</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Threat intelligence contextualisation (collection outsourced)</td>
+<td>7</td>
+<td>4</td>
+<td>2</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Threat hunting</td>
+<td>14</td>
+<td>4</td>
+<td>2</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Detection engineering and data science</td>
+<td>22</td>
+<td>4</td>
+<td>4</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Offensive and assurance (red, purple, BAS)</td>
+<td>18</td>
+<td>4</td>
+<td>3</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Insider threat</td>
+<td>8</td>
+<td>5</td>
+<td>-</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Deception</td>
+<td>3</td>
+<td>1</td>
+<td>-</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Vulnerability, exposure and asset discovery</td>
+<td>30</td>
+<td>5</td>
+<td>6</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Platform engineering (SOC environment and tooling)</td>
+<td>22</td>
+<td>5</td>
+<td>3</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Sensor and EDR deployment engineering</td>
+<td>18</td>
+<td>3</td>
+<td>6</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Data ingestion and pipeline engineering</td>
+<td>14</td>
+<td>3</td>
+<td>2</td>
+<td>19</td>
+</tr>
+<tr>
+<td>OT engineering and site support</td>
+<td>-</td>
+<td>-</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr>
+<td>GRC, compliance and ISSM/ISSO</td>
+<td>30</td>
+<td>25</td>
+<td>3</td>
+<td>58</td>
+</tr>
+<tr>
+<td>IAM operations (IGA, PAM, access reviews)</td>
+<td>35</td>
+<td>4</td>
+<td>2</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Network security operations (firewall, proxy, WAF)</td>
+<td>25</td>
+<td>3</td>
+<td>6</td>
+<td>34</td>
+</tr>
+<tr>
+<td>BU security partners and project security engineers</td>
+<td>20</td>
+<td>4</td>
+<td>6</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Security accreditation (ATO/ATC assessment and sign-off)</td>
+<td>12</td>
+<td>20</td>
+<td>2</td>
+<td>34</td>
+</tr>
+<tr>
+<td>SOC infrastructure (virtualisation, storage, network, 3 data centres)</td>
+<td>18</td>
+<td>4</td>
+<td>-</td>
+<td>22</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>404</strong></td>
+<td><strong>153</strong></td>
+<td><strong>110</strong></td>
+<td><strong>667</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cleared staff: 153. Run cost ($M/yr): people 150, training 8.0, technology 80, facilities and SCIFs 4.4. <strong>Total 242.</strong></p>
+<h3 id="platinum-tier-896-fte-about-366myr">Platinum tier: 896 FTE, about $366M/yr</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Global SOC</th>
+<th>Government SOC</th>
+<th>OT/Construction SOC</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leadership</td>
+<td>14</td>
+<td>5</td>
+<td>4</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Governance, metrics, training, comms, liaison</td>
+<td>14</td>
+<td>6</td>
+<td>3</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Triage (24x7 watch)</td>
+<td>52</td>
+<td>32</td>
+<td>20</td>
+<td>104</td>
+</tr>
+<tr>
+<td>Incident response (T2-T3)</td>
+<td>39</td>
+<td>21</td>
+<td>16</td>
+<td>76</td>
+</tr>
+<tr>
+<td>Major incident management</td>
+<td>8</td>
+<td>3</td>
+<td>1</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Forensics and malware</td>
+<td>14</td>
+<td>6</td>
+<td>-</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Threat intelligence contextualisation (collection outsourced)</td>
+<td>10</td>
+<td>6</td>
+<td>3</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Threat hunting</td>
+<td>22</td>
+<td>6</td>
+<td>3</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Detection engineering and data science</td>
+<td>31</td>
+<td>6</td>
+<td>6</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Offensive and assurance (red, purple, BAS)</td>
+<td>29</td>
+<td>6</td>
+<td>5</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Insider threat</td>
+<td>10</td>
+<td>6</td>
+<td>-</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Deception</td>
+<td>6</td>
+<td>2</td>
+<td>-</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Vulnerability, exposure and asset discovery</td>
+<td>39</td>
+<td>6</td>
+<td>8</td>
+<td>53</td>
+</tr>
+<tr>
+<td>Platform engineering (SOC environment and tooling)</td>
+<td>28</td>
+<td>6</td>
+<td>4</td>
+<td>38</td>
+</tr>
+<tr>
+<td>Sensor and EDR deployment engineering</td>
+<td>23</td>
+<td>4</td>
+<td>8</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Data ingestion and pipeline engineering</td>
+<td>18</td>
+<td>4</td>
+<td>3</td>
+<td>25</td>
+</tr>
+<tr>
+<td>OT engineering and site support</td>
+<td>-</td>
+<td>-</td>
+<td>48</td>
+<td>48</td>
+</tr>
+<tr>
+<td>GRC, compliance and ISSM/ISSO</td>
+<td>39</td>
+<td>32</td>
+<td>4</td>
+<td>75</td>
+</tr>
+<tr>
+<td>IAM operations (IGA, PAM, access reviews)</td>
+<td>42</td>
+<td>5</td>
+<td>2</td>
+<td>49</td>
+</tr>
+<tr>
+<td>Network security operations (firewall, proxy, WAF)</td>
+<td>30</td>
+<td>4</td>
+<td>7</td>
+<td>41</td>
+</tr>
+<tr>
+<td>BU security partners and project security engineers</td>
+<td>30</td>
+<td>6</td>
+<td>9</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Security accreditation (ATO/ATC assessment and sign-off)</td>
+<td>16</td>
+<td>26</td>
+<td>3</td>
+<td>45</td>
+</tr>
+<tr>
+<td>SOC infrastructure (virtualisation, storage, network, 3 data centres)</td>
+<td>22</td>
+<td>5</td>
+<td>-</td>
+<td>27</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>536</strong></td>
+<td><strong>203</strong></td>
+<td><strong>157</strong></td>
+<td><strong>896</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cleared staff: 203. Run cost ($M/yr): people 227, training 16.1, technology 117, facilities and SCIFs 6.2. <strong>Total 366.</strong></p>
+<p>Government SOC GRC includes the ISSM/ISSO staff for classified systems. OT SOC network security covers OT firewalls at sites. See <a href="09-government-and-ot.html">classified and OT design</a>.</p>
+<p>Government SOC triage = two 24x7 pools × 2 seats ≈ 20 FTE (MITRE §3.6). OT triage = 3 seats 24x7 (BMS and fuel alarms run around the clock).</p>
+<h2 id="what-changes-by-tier">What changes by tier</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Poor</th>
+<th>Sufficient</th>
+<th>Platinum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global SOC</td>
+<td>Texas 24x7 at minimum seats; West Coast single shift</td>
+<td>Texas 24x7 + West Coast 2 shifts</td>
+<td>Texas and West Coast 24x7; hot continuity in NoVA</td>
+</tr>
+<tr>
+<td>Government SOC</td>
+<td>1 DC-cluster SCIF; minimum pools; ISSO audit review elsewhere; shares Global specialists</td>
+<td>2 existing SCIFs; classified WAN collection; own cleared IR, CTI, hunt</td>
+<td>3 SOC SCIFs; all 50 SCIFs near-real-time; SAP cell; own cleared red team and malware lab</td>
+</tr>
+<tr>
+<td>OT/Construction SOC</td>
+<td>~50 major sites; 24x7 minimum pool; forward teams in 2 regions</td>
+<td>75 major + 100 BMS; forward teams in 3 regions; isolated-site rotation</td>
+<td>All sites; regional OT hubs; OT red team; redundant isolated-site links</td>
+</tr>
+<tr>
+<td>Shared services</td>
+<td>Minimum hunting, no deception</td>
+<td>Full Table 1 at target maturity</td>
+<td>Advanced across Table 1</td>
+</tr>
+<tr>
+<td>Partners and accreditation</td>
+<td>BISO per BU; government ATOs prioritised</td>
+<td>Engineers in major projects; all ATO/ATC on cycle</td>
+<td>Engineer per large programme; continuous ATO</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="locations">Locations</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Global SOC</th>
+<th>Government SOC</th>
+<th>OT SOC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texas</td>
+<td>Primary 24x7 floor</td>
+<td>Existing SCIF, continuity</td>
+<td>Hub</td>
+</tr>
+<tr>
+<td>NoVA / DC</td>
+<td>Executive liaison</td>
+<td>DC SCIF cluster (~30 SCIFs), primary</td>
+<td>—</td>
+</tr>
+<tr>
+<td>West Coast</td>
+<td>Pacific floor (2 shifts)</td>
+<td>Cleared staff for West Coast programmes</td>
+<td>Forward team</td>
+</tr>
+<tr>
+<td>Florida, Northeast</td>
+<td>—</td>
+<td>—</td>
+<td>Forward teams and fly-away kits</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="technology-deployment">Technology deployment</h2>
+<ul>
+<li>Shared SIEM platform with tenants for commercial, GovCloud/FedRAMP and OT data. One detection-as-code repository with per-SOC folders.</li>
+<li>Government tenant: separate identity realm, US persons only. Summaries go up to the Global SOC; raw CUI does not.</li>
+<li>Classified: standalone monitoring per accredited system. A cross-domain solution is used only where approved.</li>
+<li>OT: passive sensors per site, one-way egress (MITRE §7.7). Tech multiplier 1.05.</li>
+</ul>
+<h2 id="assessment">Assessment</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regulatory boundary (ITAR, CUI, classified) maps to an organisational boundary; clean evidence for CMMC and DCSA</td>
+<td>~11 FTE and ~$8M/yr more than A at the sufficient tier</td>
+</tr>
+<tr>
+<td>OT run by OT specialists (MITRE §3.1.5)</td>
+<td>Three SOC leads to align</td>
+</tr>
+<tr>
+<td>Shared enterprise IT stays under one SOC, which matches the shared estate (A2)</td>
+<td>Cross-boundary data sharing is slow by design</td>
+</tr>
+<tr>
+<td>Scales to acquisitions as new subordinate SOCs</td>
+<td>Parent may drift "into the weeds" (MITRE §3.3.5)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="10-model-a-centralised.html"><small>Previous</small>Model A: Centralised</a><a href="12-model-c-federated.html" style="text-align:right"><small>Next</small>Model C: Federated</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident response risk explainer</title>
+<meta name="claude:search" content="An executive explainer showing how incident response reduces business risk over time. A chart plots risk against time, stepping down each time the response loop of identify, decide, act and verify runs, until risk falls below the risk appetite line. Cards describe each stage, the decision needed and who makes it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#555b63,#9aa7a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d5d9dc,#2c3a3d);--tint:light-dark(#eef5f5,#122023);--risk:light-dark(#b42318,#ff8a80);--band:light-dark(rgba(180,35,24,.12),rgba(255,138,128,.16));--ok:light-dark(#0b5d63,#5fc3c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(30px,3.6vw,46px)/1.08 "Libre Caslon Text",Georgia,serif;margin:0 0 12px;max-width:22ch}
+.lede{font-size:18px;max-width:68ch;margin:0;color:var(--ink)}
+.lede b{color:var(--teal)}
+.chart{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:20px;padding-top:12px}
+#svg{width:100%;height:clamp(300px,44vw,470px);display:block}
+#svg text{font-family:Inter,sans-serif;fill:var(--mute);font-size:13px}
+#svg .lbl{fill:var(--ink);font-weight:600}
+#svg .step{cursor:pointer}
+#svg .step:focus{outline:none}
+#svg .step:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button[disabled]{opacity:.4;cursor:default}
+#pos{color:var(--mute);font-size:15px}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:center}
+.loop h2,.cards h2,.asks h2{font:400 clamp(24px,2.4vw,32px)/1.15 "Libre Caslon Text",Georgia,serif;margin:0 0 10px}
+.cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.cycle div{padding:12px 14px;border-top:4px solid var(--teal);background:var(--tint);margin-right:6px}
+.cycle b{display:block;font-size:17px}
+.cycle span{font-size:15px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--rule);padding:14px 16px;background:var(--bg);cursor:pointer;transition:border-color .15s}
+.card.on{border:2px solid var(--teal);padding:13px 15px;background:var(--tint)}
+.card h3{margin:0;font-size:18px}
+.card .t{color:var(--mute);font-size:14px;margin:0 0 8px}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.card dt{font-weight:600;color:var(--mute)}
+.card dd{margin:0}
+.card .r{margin-top:8px;font-weight:700;color:var(--risk)}
+.card .r.ok{color:var(--ok)}
+.asks ol{margin:0;padding-left:22px;max-width:75ch}
+.asks li{margin:6px 0}
+.note{font-size:14px;color:var(--mute);max-width:90ch}
+.dark{background:var(--teal);color:#fff}
+.dark h2{color:#fff}
+.dark .note{color:rgba(255,255,255,.85)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.loop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.cycle{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4 landscape;margin:10mm}
+@media print{.controls{display:none}.band{padding:8px 0}.card{break-inside:avoid}body{font-size:12px}.lede{font-size:13px}.card dl{font-size:11px}}
+</style>
+</head>
+<body><a href="../../index.html" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:10px 14px;border-radius:999px;background:#0b5d63;color:#fff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px #0003" class="noprint">Full site</a><style>@media print{.noprint{display:none}}</style>
+
+<section class="band">
+<div class="wrap">
+ <h1>Incident response buys down business risk in loops until it is back inside our appetite</h1>
+ <p class="lede">When we detect an attack, risk is at its highest and least understood. Each pass of the response loop (<b>identify, decide, act, verify</b>) lowers the risk and narrows the uncertainty. Executives make a few decisions at set points, and those decisions set how fast the curve falls. The incident closes when residual risk is below appetite. It never reaches zero.</p>
+
+ <div class="chart">
+  <svg id="svg" role="img" aria-label="Chart of business risk over time. Risk rises unseen before detection, peaks at detection, then steps down at each response stage until it falls below the risk appetite line."></svg>
+  <div class="controls">
+   <button id="prev" type="button">Previous</button>
+   <button id="next" type="button">Next</button>
+   <span id="pos" aria-live="polite"></span>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" style="background:var(--tint)">
+<div class="wrap loop">
+ <div>
+  <h2>The same four-step loop runs at every stage</h2>
+  <p class="note">Each pass ends with a verified risk position, and that position is what executives decide on. Based on NIST SP 800-61r3 (incident response mapped to CSF 2.0) and MITRE, <i>11 Strategies of a World-Class SOC</i>, Strategy 5.</p>
+ </div>
+ <div class="cycle">
+  <div><b>Identify</b><span>What is affected, how badly, what we don't yet know</span></div>
+  <div><b>Decide</b><span>The right person chooses, using pre-agreed decision rights</span></div>
+  <div><b>Act</b><span>Contain, remove, restore, notify</span></div>
+  <div><b>Verify</b><span>Did risk fall? Re-measure, then loop again</span></div>
+ </div>
+</div>
+</section>
+
+<section class="band cards">
+<div class="wrap">
+ <h2>Six stages, from detection to closure</h2>
+ <p class="note" style="margin:0 0 14px">Times are typical for a serious (Sev1) incident at this enterprise, and are estimates. Select a stage to highlight it on the chart.</p>
+ <div class="grid" id="cards"></div>
+</div>
+</section>
+
+<section class="band dark asks">
+<div class="wrap">
+ <h2>What we need from the executive team before the next incident</h2>
+ <ol>
+  <li><b>Decision rights, agreed in advance.</b> Who can take a revenue system, site or plant offline without a meeting: the CISO for IT, and the CISO with the site operator for OT.</li>
+  <li><b>Risk appetite in business terms.</b> For example: hours of outage we can tolerate per BU, data classes we will never accept losing (CUI, classified, export-controlled), and safety limits for OT.</li>
+  <li><b>A disclosure committee reachable within 24 hours.</b> Covers SEC materiality (8-K Item 1.05, within 4 business days of the determination), the DoD 72-hour report (DFARS 252.204-7012), and customer and agency notices.</li>
+  <li><b>Pre-approved surge spending.</b> Outside counsel, emergency hardware, overtime and comms support, so that money is not the bottleneck at hour 2.</li>
+  <li><b>Two exercises a year with the C-suite in the room.</b> A tabletop exercise is where these decisions get rehearsed (MITRE §11.8).</li>
+ </ol>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+ <p class="note">Risk levels are illustrative: the shape is what matters, not the numbers. Reporting clocks: DFARS 252.204-7012 (72 hours to DoD); SEC Form 8-K Item 1.05 (4 business days after a materiality determination); GDPR Art. 33 (72 hours, where EU personal data is involved); CIRCIA (72 hours, once CISA's final rule takes effect). Part of the greenfield SOC operating model.</p>
+</div>
+</section>
+
+<script>
+{
+const S = [
+ {n:"Identify", t:"0–1 hour", x:0, r:90, lo:68, hi:100, know:"Attack confirmed; scope unknown", dec:"Declare a major incident; open the bridge", who:"CISO", act:"Mobilise responders; preserve evidence", res:"Very high, wide uncertainty"},
+ {n:"Contain", t:"1–4 hours", x:1, r:66, lo:48, hi:80, know:"Main foothold and affected systems", dec:"Isolate systems and disable accounts, accepting some downtime", who:"CISO; BU president if revenue-critical; site operator for OT", act:"Cut the attacker's access; stop the spread", res:"High, falling fast"},
+ {n:"Scope", t:"4–24 hours", x:2, r:52, lo:40, hi:62, know:"Which data, customers and contracts are affected", dec:"Start regulator and customer notification clocks; is it material?", who:"General Counsel; disclosure committee", act:"Forensics; fact pack for Legal", res:"Elevated, now understood"},
+ {n:"Eradicate", t:"1–3 days", x:3, r:37, lo:30, hi:44, know:"Root cause and every attacker foothold", dec:"Approve emergency changes: password resets, rebuilds", who:"CIO with CISO", act:"Remove the attacker everywhere at once", res:"Moderate"},
+ {n:"Recover", t:"3–10 days", x:4, r:26, lo:21, hi:31, know:"Systems clean and monitored", dec:"Restore service by business priority", who:"COO and BU presidents", act:"Restore from clean backups; watch closely for 30 days", res:"Low, still above appetite"},
+ {n:"Learn", t:"2–6 weeks", x:5, r:14, lo:11, hi:17, know:"Why it happened; what failed", dec:"Fund the fixes; accept the residual risk", who:"CEO and CISO; board risk committee", act:"Fix root causes; add detections; rehearse", res:"Below appetite: close", ok:true},
+];
+const APP = 20;
+let cur = 1;
+const svg = document.getElementById('svg');
+const cards = document.getElementById('cards');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+cards.innerHTML = S.map((s,i) => `<article class="card" data-i="${i}" tabindex="0">
+ <p class="t">Stage ${i+1} · ${esc(s.t)}</p><h3>${esc(s.n)}</h3>
+ <dl><dt>We know</dt><dd>${esc(s.know)}</dd><dt>Decision</dt><dd>${esc(s.dec)}</dd><dt>Who</dt><dd>${esc(s.who)}</dd><dt>Action</dt><dd>${esc(s.act)}</dd></dl>
+ <p class="r${s.ok?' ok':''}">Risk after: ${esc(s.res)}</p></article>`).join('');
+
+function draw(){
+ const W = svg.clientWidth, H = svg.clientHeight;
+ const m = {l: W < 560 ? 34 : 92, r: 14, t: 18, b: W < 560 ? 64 : 58};
+ const pw = W - m.l - m.r, ph = H - m.t - m.b;
+ const pre = pw * 0.14, sw = (pw - pre) / S.length;
+ const X = i => m.l + pre + i * sw, Y = v => m.t + ph * (1 - v / 100);
+ const small = W < 560;
+ let o = '';
+ S.forEach((s,i) => { if (i === cur) o += `<rect x="${X(i)}" y="${m.t}" width="${sw}" height="${ph}" fill="var(--tint)"/>`; });
+ // risk bands on y axis
+ const lv = [["Critical",80],["High",60],["Medium",40],["Low",20]];
+ lv.forEach(([t,v]) => {
+  o += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`;
+  if (!small) o += `<text x="${m.l-8}" y="${Y(v+10)+4}" text-anchor="end">${t}</text>`;
+ });
+ o += `<text x="${small?2:m.l-8}" y="${m.t+4}" text-anchor="${small?'start':'end'}" class="lbl">${small?'Risk':'Business risk'}</text>`;
+ // appetite
+ o += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(APP)}" y2="${Y(APP)}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="8 5"/>`;
+ o += `<text x="${X(0)+6}" y="${Y(APP)+18}" style="fill:var(--ok);font-weight:600">Risk appetite</text>`;
+ // uncertainty band
+ let up = `M${X(0)},${Y(S[0].hi)}`, dn = '';
+ S.forEach((s,i) => { up += ` L${X(i)},${Y(s.hi)} L${X(i+1)},${Y(s.hi)}`; });
+ for (let i = S.length-1; i >= 0; i--) dn += ` L${X(i+1)},${Y(S[i].lo)} L${X(i)},${Y(S[i].lo)}`;
+ o += `<path d="${up}${dn} Z" fill="var(--band)"/>`;
+ // pre-detection unseen rise
+ o += `<path d="M${m.l},${Y(18)} C${m.l+pre*.5},${Y(22)} ${m.l+pre*.7},${Y(60)} ${X(0)},${Y(S[0].r)}" fill="none" stroke="var(--risk)" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+ if (!small) o += `<text x="${m.l+4}" y="${Y(28)}">Unseen attack</text>`;
+ // step line
+ let d = `M${X(0)},${Y(S[0].r)}`;
+ S.forEach((s,i) => { d += ` L${X(i+1)},${Y(s.r)}`; if (i < S.length-1) d += ` L${X(i+1)},${Y(S[i+1].r)}`; });
+ o += `<path d="${d}" fill="none" stroke="var(--risk)" stroke-width="3.5"/>`;
+ // detection marker
+ o += `<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${m.t+ph}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ if (!small) o += `<text x="${X(0)+6}" y="${m.t+12}" class="lbl">Detected</text>`;
+ // stages
+ S.forEach((s,i) => {
+  const cx = X(i) + sw/2, on = i === cur;
+  o += `<g class="step" data-i="${i}" tabindex="0" role="button" aria-label="Stage ${i+1}: ${esc(s.n)}">`;
+  o += `<rect x="${X(i)}" y="${m.t}" width="${sw}" height="${ph+44}" fill="transparent"/>`;
+  o += `<circle cx="${cx}" cy="${Y(s.r)}" r="${on?11:8}" fill="${s.ok?'var(--ok)':'var(--risk)'}" stroke="var(--bg)" stroke-width="2"/>`;
+  o += `<text x="${cx}" y="${Y(s.r)+4}" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:700">${i+1}</text>`;
+  o += `<text x="${cx}" y="${m.t+ph+20}" text-anchor="middle" class="lbl"${small?' style="font-size:11px"':''}>${esc(small ? String(i+1) : s.n)}</text>`;
+  if (!small) o += `<text x="${cx}" y="${m.t+ph+38}" text-anchor="middle">${esc(s.t)}</text>`;
+  o += `</g>`;
+ });
+ // back the redraw of rects behind lines: re-draw line on top
+ o += `<path d="${d}" fill="none" stroke="var(--risk)" stroke-width="3.5" pointer-events="none"/>`;
+ S.forEach((s,i) => { const cx = X(i)+sw/2, on = i===cur;
+  o += `<g pointer-events="none"><circle cx="${cx}" cy="${Y(s.r)}" r="${on?12:8}" fill="${s.ok?'var(--ok)':'var(--risk)'}" stroke="var(--bg)" stroke-width="2"/><text x="${cx}" y="${Y(s.r)+4}" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:700">${i+1}</text></g>`; });
+ // clocks
+ if (!small) {
+  const c72 = X(3) + sw*0.6;
+  o += `<line x1="${c72}" x2="${c72}" y1="${Y(98)}" y2="${Y(84)}" stroke="var(--ink)"/>`;
+  o += `<text x="${c72+4}" y="${Y(94)}">72-hour reporting clocks</text>`;
+ }
+ o += `<text x="${W-m.r}" y="${H-4}" text-anchor="end">${small?'Stages 1–6 over time':'Time (not to scale)'}</text>`;
+ svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+ svg.innerHTML = o;
+}
+
+function sel(i){
+ cur = Math.max(0, Math.min(S.length-1, i));
+ draw();
+ cards.querySelectorAll('.card').forEach(c => c.classList.toggle('on', +c.dataset.i === cur));
+ document.getElementById('pos').textContent = `Stage ${cur+1} of ${S.length}: ${S[cur].n}`;
+ document.getElementById('prev').disabled = cur === 0;
+ document.getElementById('next').disabled = cur === S.length-1;
+}
+
+document.getElementById('prev').addEventListener('click', () => sel(cur-1));
+document.getElementById('next').addEventListener('click', () => sel(cur+1));
+svg.addEventListener('click', e => { const g = e.target.closest('.step'); if (g) sel(+g.dataset.i); });
+svg.addEventListener('keydown', e => { const g = e.target.closest('.step'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel(+g.dataset.i); } });
+cards.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) sel(+c.dataset.i); });
+cards.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel(+c.dataset.i); } });
+document.addEventListener('keydown', e => { if (e.target.closest('button,.card,.step')) return; if (e.key === 'ArrowRight') sel(cur+1); if (e.key === 'ArrowLeft') sel(cur-1); });
+const ro = new ResizeObserver(draw); ro.observe(svg);
+sel(1);
+}
+</script>
+</body>
+</html>

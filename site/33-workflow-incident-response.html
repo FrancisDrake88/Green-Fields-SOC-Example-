@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workflow: incident response · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html" class="on">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html" class="on">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="workflow-incident-response">Workflow: incident response</h1>
+<p><strong>Purpose:</strong> contain, eradicate and recover from incidents, meet every reporting clock, and feed lessons back.
+<strong>Owner:</strong> F02 Incident response (incident commander), with F12 for OT and F13 for Government/classified. <strong>Contributors:</strong> F15 IAM, F16 Network, F10 Sensors, F03 CTI, F05 Detection, Legal, Comms, HR, BU and IT ops, executives.
+<strong>Lifecycle basis:</strong> NIST SP 800-61r3 mapped to CSF 2.0 (Detect, Respond, Recover); MITRE Strategy 5.
+<strong>Volume (estimate):</strong> ~2,500 cases a year; ~150 Sev3+, ~25 Sev2, ~2–4 Sev1.</p>
+<h2 id="severity">Severity</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sev</th>
+<th>Definition</th>
+<th>Commander</th>
+<th>Executive notification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Material business impact likely: ransomware spread, CUI/classified exfiltration, OT safety impact, crown-jewel compromise</td>
+<td>Major incident manager (L4)</td>
+<td>CISO &lt; 30 min; disclosure committee &lt; 24 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Confirmed compromise, contained scope</td>
+<td>Senior IR (L3)</td>
+<td>CISO &lt; 4 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Confirmed incident, single asset or user</td>
+<td>IR analyst (L2)</td>
+<td>Weekly report</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Policy violation or minor event</td>
+<td>IR analyst</td>
+<td>Monthly report</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="work-streams-run-in-parallel-for-sev1sev2">Work streams (run in parallel for Sev1/Sev2)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stream</th>
+<th>Lead</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 Command</td>
+<td>Incident commander</td>
+<td>Decisions, tasking, battle rhythm, single timeline</td>
+</tr>
+<tr>
+<td>S2 Investigate</td>
+<td>IR lead + forensics/malware</td>
+<td>Scope, root cause, IOCs, evidence</td>
+</tr>
+<tr>
+<td>S3 Contain and eradicate</td>
+<td>IR + F15/F16/F10 + IT ops</td>
+<td>Stop the spread; remove the adversary</td>
+</tr>
+<tr>
+<td>S4 Recover</td>
+<td>IT ops / BU + IR</td>
+<td>Restore, monitor for recurrence</td>
+</tr>
+<tr>
+<td>S5 Legal and reporting</td>
+<td>Legal + F14/F13</td>
+<td>DFARS 72 h, DCSA, agency, SEC materiality, state/GDPR, insurer</td>
+</tr>
+<tr>
+<td>S6 Communications</td>
+<td>Comms + F19</td>
+<td>Staff, customers, executives, board</td>
+</tr>
+<tr>
+<td>S7 Intelligence</td>
+<td>F03</td>
+<td>Attribution context, related campaigns, sharing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="flow">Flow</h2>
+<div class="dg"><svg id="df2c2871415bd" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1042.26px; background-color: white;" viewBox="0 0 1042.2578125 1523.828125" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#df2c2871415bd{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#df2c2871415bd .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#df2c2871415bd .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#df2c2871415bd .error-icon{fill:#552222;}#df2c2871415bd .error-text{fill:#552222;stroke:#552222;}#df2c2871415bd .edge-thickness-normal{stroke-width:1px;}#df2c2871415bd .edge-thickness-thick{stroke-width:3.5px;}#df2c2871415bd .edge-pattern-solid{stroke-dasharray:0;}#df2c2871415bd .edge-thickness-invisible{stroke-width:0;fill:none;}#df2c2871415bd .edge-pattern-dashed{stroke-dasharray:3;}#df2c2871415bd .edge-pattern-dotted{stroke-dasharray:2;}#df2c2871415bd .marker{fill:#333333;stroke:#333333;}#df2c2871415bd .marker.cross{stroke:#333333;}#df2c2871415bd svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#df2c2871415bd p{margin:0;}#df2c2871415bd .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#df2c2871415bd .cluster-label text{fill:#333;}#df2c2871415bd .cluster-label span{color:#333;}#df2c2871415bd .cluster-label span p{background-color:transparent;}#df2c2871415bd .label text,#df2c2871415bd span{fill:#333;color:#333;}#df2c2871415bd .node rect,#df2c2871415bd .node circle,#df2c2871415bd .node ellipse,#df2c2871415bd .node polygon,#df2c2871415bd .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#df2c2871415bd .rough-node .label text,#df2c2871415bd .node .label text,#df2c2871415bd .image-shape .label,#df2c2871415bd .icon-shape .label{text-anchor:middle;}#df2c2871415bd .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#df2c2871415bd .rough-node .label,#df2c2871415bd .node .label,#df2c2871415bd .image-shape .label,#df2c2871415bd .icon-shape .label{text-align:center;}#df2c2871415bd .node.clickable{cursor:pointer;}#df2c2871415bd .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#df2c2871415bd .arrowheadPath{fill:#333333;}#df2c2871415bd .edgePaths .path{stroke:#333333;stroke-width:1px;}#df2c2871415bd .flowchart-link{stroke:#333333;fill:none;}#df2c2871415bd .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#df2c2871415bd .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#df2c2871415bd .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#df2c2871415bd .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#df2c2871415bd .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#df2c2871415bd .cluster text{fill:#333;}#df2c2871415bd .cluster span{color:#333;}#df2c2871415bd .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#df2c2871415bd .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#df2c2871415bd div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#df2c2871415bd .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#df2c2871415bd rect.text{fill:none;stroke-width:0;}#df2c2871415bd .icon-shape,#df2c2871415bd .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#df2c2871415bd .icon-shape p,#df2c2871415bd .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#df2c2871415bd .icon-shape .label rect,#df2c2871415bd .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#df2c2871415bd .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#df2c2871415bd .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#df2c2871415bd .node .neo-node{stroke:#9370DB;}#df2c2871415bd [data-look="neo"].node rect,#df2c2871415bd [data-look="neo"].cluster rect,#df2c2871415bd [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#df2c2871415bd [data-look="neo"].swimlane.cluster rect{filter:none;}#df2c2871415bd [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#df2c2871415bd [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#df2c2871415bd [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#df2c2871415bd [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#df2c2871415bd [data-look="neo"].node circle .state-start{fill:#000000;}#df2c2871415bd [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#df2c2871415bd [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#df2c2871415bd :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="my-svg_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="my-svg_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"><g class="cluster" id="my-svg-PAR" data-look="classic"><rect style="" x="303" y="586.828125" width="731.2578125" height="432"/><g class="cluster-label" transform="translate(611.27734375, 586.828125)"><foreignObject width="114.703125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>Parallel streams</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M391.41,47.5L391.327,51.583C391.243,55.667,391.077,63.833,390.993,71.417C390.91,79,390.91,86,390.91,89.5L390.91,93" id="my-svg-L_IN_TRI_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IN_TRI_0" data-points="W3sieCI6MzkxLjQxMDE1NjI1LCJ5Ijo0Ny41fSx7IngiOjM5MC45MTAxNTYyNSwieSI6NzJ9LHsieCI6MzkwLjkxMDE1NjI1LCJ5Ijo5N31d" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M390.91,175L390.91,179.167C390.91,183.333,390.91,191.667,390.91,199.333C390.91,207,390.91,214,390.91,217.5L390.91,221" id="my-svg-L_TRI_SEV_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TRI_SEV_0" data-points="W3sieCI6MzkwLjkxMDE1NjI1LCJ5IjoxNzV9LHsieCI6MzkwLjkxMDE1NjI1LCJ5IjoyMDB9LHsieCI6MzkwLjkxMDE1NjI1LCJ5IjoyMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M342.908,312.826L308.757,326.993C274.606,341.16,206.303,369.494,172.151,398.328C138,427.161,138,456.495,138,483.828C138,511.161,138,536.495,138,553.328C138,570.161,138,578.495,138,591.328C138,604.161,138,621.495,138,640.828C138,660.161,138,681.495,138,706.828C138,732.161,138,761.495,138,790.828C138,820.161,138,849.495,138,869.661C138,889.828,138,900.828,138,906.328L138,911.828" id="my-svg-L_SEV_STD_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SEV_STD_0" data-points="W3sieCI6MzQyLjkwODQ5NzE3MTU1ODIsInkiOjMxMi44MjY0NjU5MjE1NTgyfSx7IngiOjEzOCwieSI6Mzk3LjgyODEyNX0seyJ4IjoxMzgsInkiOjQ4NS44MjgxMjV9LHsieCI6MTM4LCJ5Ijo1NjEuODI4MTI1fSx7IngiOjEzOCwieSI6NTg2LjgyODEyNX0seyJ4IjoxMzgsInkiOjYzOC44MjgxMjV9LHsieCI6MTM4LCJ5Ijo3MDIuODI4MTI1fSx7IngiOjEzOCwieSI6NzkwLjgyODEyNX0seyJ4IjoxMzgsInkiOjg3OC44MjgxMjV9LHsieCI6MTM4LCJ5Ijo5MTUuODI4MTI1fV0=" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M442.195,309.543L487.576,324.257C532.956,338.971,623.716,368.4,669.096,388.614C714.477,408.828,714.477,419.828,714.477,425.328L714.477,430.828" id="my-svg-L_SEV_MIM_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SEV_MIM_0" data-points="W3sieCI6NDQyLjE5NTM2MjMyMDM0NzYsInkiOjMwOS41NDI5MTg5Mjk2NTI0fSx7IngiOjcxNC40NzY1NjI1LCJ5IjozOTcuODI4MTI1fSx7IngiOjcxNC40NzY1NjI1LCJ5Ijo0MzQuODI4MTI1fV0=" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M804.922,536.828L812.311,540.995C819.701,545.161,834.479,553.495,841.868,561.828C849.258,570.161,849.258,578.495,849.258,591.328C849.258,604.161,849.258,621.495,849.258,640.828C849.258,660.161,849.258,681.495,844.601,697.814C839.945,714.132,830.631,725.437,825.975,731.089L821.318,736.741" id="my-svg-L_MIM_INV_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_MIM_INV_0" data-points="W3sieCI6ODA0LjkyMTg3NSwieSI6NTM2LjgyODEyNX0seyJ4Ijo4NDkuMjU3ODEyNSwieSI6NTYxLjgyODEyNX0seyJ4Ijo4NDkuMjU3ODEyNSwieSI6NTg2LjgyODEyNX0seyJ4Ijo4NDkuMjU3ODEyNSwieSI6NjM4LjgyODEyNX0seyJ4Ijo4NDkuMjU3ODEyNSwieSI6NzAyLjgyODEyNX0seyJ4Ijo4MTguNzc0ODU3OTU0NTQ1NSwieSI6NzM5LjgyODEyNX1d" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M612.534,536.828L604.206,540.995C595.877,545.161,579.22,553.495,570.891,561.828C562.563,570.161,562.563,578.495,562.563,591.328C562.563,604.161,562.563,621.495,562.563,640.828C562.563,660.161,562.563,681.495,562.563,706.828C562.563,732.161,562.563,761.495,562.563,790.828C562.563,820.161,562.563,849.495,557.14,869.846C551.717,890.197,540.872,901.565,535.45,907.25L530.027,912.934" id="my-svg-L_MIM_CON_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_MIM_CON_0" data-points="W3sieCI6NjEyLjUzNDIzMTA4NTUyNjQsInkiOjUzNi44MjgxMjV9LHsieCI6NTYyLjU2MjUsInkiOjU2MS44MjgxMjV9LHsieCI6NTYyLjU2MjUsInkiOjU4Ni44MjgxMjV9LHsieCI6NTYyLjU2MjUsInkiOjYzOC44MjgxMjV9LHsieCI6NTYyLjU2MjUsInkiOjcwMi44MjgxMjV9LHsieCI6NTYyLjU2MjUsInkiOjc5MC44MjgxMjV9LHsieCI6NTYyLjU2MjUsInkiOjg3OC44MjgxMjV9LHsieCI6NTI3LjI2NjQ0NzM2ODQyMSwieSI6OTE1LjgyODEyNX1d" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M844.477,529.298L860.69,534.72C876.904,540.142,909.331,550.985,925.544,560.573C941.758,570.161,941.758,578.495,941.758,591.328C941.758,604.161,941.758,621.495,941.758,640.828C941.758,660.161,941.758,681.495,941.758,706.828C941.758,732.161,941.758,761.495,941.758,790.828C941.758,820.161,941.758,849.495,935.554,869.876C929.35,890.258,916.943,901.688,910.739,907.403L904.535,913.118" id="my-svg-L_MIM_LEG_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_MIM_LEG_0" data-points="W3sieCI6ODQ0LjQ3NjU2MjUsInkiOjUyOS4yOTg0OTQ4NjExMzAyfSx7IngiOjk0MS43NTc4MTI1LCJ5Ijo1NjEuODI4MTI1fSx7IngiOjk0MS43NTc4MTI1LCJ5Ijo1ODYuODI4MTI1fSx7IngiOjk0MS43NTc4MTI1LCJ5Ijo2MzguODI4MTI1fSx7IngiOjk0MS43NTc4MTI1LCJ5Ijo3MDIuODI4MTI1fSx7IngiOjk0MS43NTc4MTI1LCJ5Ijo3OTAuODI4MTI1fSx7IngiOjk0MS43NTc4MTI1LCJ5Ijo4NzguODI4MTI1fSx7IngiOjkwMS41OTMzMzg4MTU3ODk1LCJ5Ijo5MTUuODI4MTI1fV0=" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M584.477,524.35L563.397,530.596C542.318,536.843,500.159,549.335,479.079,559.748C458,570.161,458,578.495,458,586.161C458,593.828,458,600.828,458,604.328L458,607.828" id="my-svg-L_MIM_COM_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_MIM_COM_0" data-points="W3sieCI6NTg0LjQ3NjU2MjUsInkiOjUyNC4zNTAxNjM0NDE2MjE3fSx7IngiOjQ1OCwieSI6NTYxLjgyODEyNX0seyJ4Ijo0NTgsInkiOjU4Ni44MjgxMjV9LHsieCI6NDU4LCJ5Ijo2MTEuODI4MTI1fV0=" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M712.083,536.828L711.888,540.995C711.692,545.161,711.301,553.495,711.106,561.828C710.91,570.161,710.91,578.495,710.91,586.161C710.91,593.828,710.91,600.828,710.91,604.328L710.91,607.828" id="my-svg-L_MIM_CTI_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_MIM_CTI_0" data-points="W3sieCI6NzEyLjA4MzMxNjIwMDY1NzksInkiOjUzNi44MjgxMjV9LHsieCI6NzEwLjkxMDE1NjI1LCJ5Ijo1NjEuODI4MTI1fSx7IngiOjcxMC45MTAxNTYyNSwieSI6NTg2LjgyODEyNX0seyJ4Ijo3MTAuOTEwMTU2MjUsInkiOjYxMS44MjgxMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M646.758,824.072L611.07,833.198C575.383,842.324,504.008,860.576,472.578,875.337C441.149,890.098,449.665,901.367,453.923,907.002L458.18,912.637" id="my-svg-L_INV_CON_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_INV_CON_0" data-points="W3sieCI6NjQ2Ljc1NzgxMjUsInkiOjgyNC4wNzE4NTkxMDgyNDU2fSx7IngiOjQzMi42MzI4MTI1LCJ5Ijo4NzguODI4MTI1fSx7IngiOjQ2MC41OTIwMDI0NjcxMDUyNiwieSI6OTE1LjgyODEyNX1d" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M710.91,665.828L710.91,671.995C710.91,678.161,710.91,690.495,715.125,702.294C719.34,714.094,727.77,725.36,731.985,730.993L736.2,736.625" id="my-svg-L_CTI_INV_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CTI_INV_0" data-points="W3sieCI6NzEwLjkxMDE1NjI1LCJ5Ijo2NjUuODI4MTI1fSx7IngiOjcxMC45MTAxNTYyNSwieSI6NzAyLjgyODEyNX0seyJ4Ijo3MzguNTk2MTAyNjI3ODQwOSwieSI6NzM5LjgyODEyNX1d" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M776.758,841.828L776.758,847.995C776.758,854.161,776.758,866.495,782.962,878.376C789.165,890.258,801.573,901.688,807.777,907.403L813.98,913.118" id="my-svg-L_INV_LEG_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_INV_LEG_0" data-points="W3sieCI6Nzc2Ljc1NzgxMjUsInkiOjg0MS44MjgxMjV9LHsieCI6Nzc2Ljc1NzgxMjUsInkiOjg3OC44MjgxMjV9LHsieCI6ODE2LjkyMjI4NjE4NDIxMDUsInkiOjkxNS44MjgxMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M490.063,993.828L490.063,997.995C490.063,1002.161,490.063,1010.495,490.063,1018.828C490.063,1027.161,490.063,1035.495,479.942,1043.587C469.821,1051.679,449.58,1059.53,439.459,1063.456L429.339,1067.382" id="my-svg-L_CON_ERA_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CON_ERA_0" data-points="W3sieCI6NDkwLjA2MjUsInkiOjk5My44MjgxMjV9LHsieCI6NDkwLjA2MjUsInkiOjEwMTguODI4MTI1fSx7IngiOjQ5MC4wNjI1LCJ5IjoxMDQzLjgyODEyNX0seyJ4Ijo0MjUuNjA5Mzc1LCJ5IjoxMDY4LjgyODEyNX1d" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M138,993.828L138,997.995C138,1002.161,138,1010.495,138,1018.828C138,1027.161,138,1035.495,149.548,1043.612C161.096,1051.73,184.191,1059.632,195.739,1063.582L207.287,1067.533" id="my-svg-L_STD_ERA_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_STD_ERA_0" data-points="W3sieCI6MTM4LCJ5Ijo5OTMuODI4MTI1fSx7IngiOjEzOCwieSI6MTAxOC44MjgxMjV9LHsieCI6MTM4LCJ5IjoxMDQzLjgyODEyNX0seyJ4IjoyMTEuMDcxMjg5MDYyNSwieSI6MTA2OC44MjgxMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M325.063,1146.828L325.063,1150.995C325.063,1155.161,325.063,1163.495,325.063,1171.161C325.063,1178.828,325.063,1185.828,325.063,1189.328L325.063,1192.828" id="my-svg-L_ERA_REC_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ERA_REC_0" data-points="W3sieCI6MzI1LjA2MjUsInkiOjExNDYuODI4MTI1fSx7IngiOjMyNS4wNjI1LCJ5IjoxMTcxLjgyODEyNX0seyJ4IjozMjUuMDYyNSwieSI6MTE5Ni44MjgxMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M325.063,1298.828L325.063,1302.995C325.063,1307.161,325.063,1315.495,325.063,1323.161C325.063,1330.828,325.063,1337.828,325.063,1341.328L325.063,1344.828" id="my-svg-L_REC_PIR_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_REC_PIR_0" data-points="W3sieCI6MzI1LjA2MjUsInkiOjEyOTguODI4MTI1fSx7IngiOjMyNS4wNjI1LCJ5IjoxMzIzLjgyODEyNX0seyJ4IjozMjUuMDYyNSwieSI6MTM0OC44MjgxMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M325.063,1402.828L325.063,1406.995C325.063,1411.161,325.063,1419.495,325.133,1427.245C325.203,1434.995,325.344,1442.162,325.414,1445.745L325.484,1449.329" id="my-svg-L_PIR_ACT_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_PIR_ACT_0" data-points="W3sieCI6MzI1LjA2MjUsInkiOjE0MDIuODI4MTI1fSx7IngiOjMyNS4wNjI1LCJ5IjoxNDI3LjgyODEyNX0seyJ4IjozMjUuNTYyNSwieSI6MTQ1My4zMjgxMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/><path d="M859.258,993.828L859.258,997.995C859.258,1002.161,859.258,1010.495,859.258,1018.828C859.258,1027.161,859.258,1035.495,859.331,1044.495C859.404,1053.495,859.551,1063.162,859.624,1067.995L859.697,1072.829" id="my-svg-L_LEG_RPT_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_LEG_RPT_0" data-points="W3sieCI6ODU5LjI1NzgxMjUsInkiOjk5My44MjgxMjV9LHsieCI6ODU5LjI1NzgxMjUsInkiOjEwMTguODI4MTI1fSx7IngiOjg1OS4yNTc4MTI1LCJ5IjoxMDQzLjgyODEyNX0seyJ4Ijo4NTkuNzU3ODEyNSwieSI6MTA3Ni44MjgxMjV9XQ==" data-look="classic" marker-end="url(#df2c2871415bd_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_IN_TRI_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_TRI_SEV_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(138, 638.828125)"><g class="label" data-id="L_SEV_STD_0" transform="translate(-27.1328125, -12)"><foreignObject width="54.265625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Sev 3/4</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(714.4765625, 397.828125)"><g class="label" data-id="L_SEV_MIM_0" transform="translate(-27.1328125, -12)"><foreignObject width="54.265625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Sev 1/2</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_MIM_INV_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_MIM_CON_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_MIM_LEG_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_MIM_COM_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_MIM_CTI_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(517.2303, 857.19477)"><g class="label" data-id="L_INV_CON_0" transform="translate(-74.265625, -12)"><foreignObject width="148.53125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>new IOCs and scope</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(710.91015625, 702.828125)"><g class="label" data-id="L_CTI_INV_0" transform="translate(-19.109375, -12)"><foreignObject width="38.21875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>TTPs</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(776.7578125, 878.828125)"><g class="label" data-id="L_INV_LEG_0" transform="translate(-16.8984375, -12)"><foreignObject width="33.796875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>facts</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_CON_ERA_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_STD_ERA_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_ERA_REC_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_REC_PIR_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_PIR_ACT_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_LEG_RPT_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="my-svg-flowchart-IN-0" data-look="classic" transform="translate(390.91015625, 27.5)"><polygon points="0,0 79.90625,0 79.90625,-39 0,-39 0,0 -8,0 87.90625,0 87.90625,-39 -8,-39 -8,0" class="label-container" transform="translate(-39.953125,19.5)"/><g class="label" style="" transform="translate(-32.453125, -12)"><rect/><foreignObject width="64.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>IR-CASE</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-TRI-1" data-look="classic" transform="translate(390.91015625, 136)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Accept, assign commander, set Sev</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-SEV-3" data-look="classic" transform="translate(390.91015625, 292.9140625)"><polygon points="67.9140625,0 135.828125,-67.9140625 67.9140625,-135.828125 0,-67.9140625" class="label-container" transform="translate(-67.4140625, 67.9140625)"/><g class="label" style="" transform="translate(-40.9140625, -12)"><rect/><foreignObject width="81.828125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Sev 1 or 2?</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-STD-5" data-look="classic" transform="translate(138, 954.828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Standard playbook: analyst investigates and contains</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-MIM-7" data-look="classic" transform="translate(714.4765625, 485.828125)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Major incident: bridge opened, streams S1-S7 started</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-INV-8" data-look="classic" transform="translate(776.7578125, 790.828125)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>S2 Investigate: triage evidence, forensics, malware</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-CON-9" data-look="classic" transform="translate(490.0625, 954.828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>S3 Contain: IAM-URG, NET-URG, EDR isolate</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-LEG-10" data-look="classic" transform="translate(859.2578125, 954.828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>S5 Legal: clocks started, fact packs</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-COM-11" data-look="classic" transform="translate(458, 638.828125)"><rect class="basic label-container" style="" x="-69.5625" y="-27" width="139.125" height="54"/><g class="label" style="" transform="translate(-39.5625, -12)"><rect/><foreignObject width="79.125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>S6 Comms</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-CTI-12" data-look="classic" transform="translate(710.91015625, 638.828125)"><rect class="basic label-container" style="" x="-96.6953125" y="-27" width="193.390625" height="54"/><g class="label" style="" transform="translate(-66.6953125, -12)"><rect/><foreignObject width="133.390625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>S7 CTI enrichment</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-ERA-26" data-look="classic" transform="translate(325.0625, 1107.828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Eradicate: rebuild, credential resets, patch</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-REC-30" data-look="classic" transform="translate(325.0625, 1247.828125)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>S4 Recover: restore, heightened monitoring 30 days</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-PIR-32" data-look="classic" transform="translate(325.0625, 1375.828125)"><rect class="basic label-container" style="" x="-101.5859375" y="-27" width="203.171875" height="54"/><g class="label" style="" transform="translate(-71.5859375, -12)"><rect/><foreignObject width="143.171875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Post-incident review</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-ACT-34" data-look="classic" transform="translate(325.0625, 1484.328125)"><polygon points="0,0 215,0 215,-63 0,-63 0,0 -8,0 223,0 223,-63 -8,-63 -8,0" class="label-container" transform="translate(-107.5,31.5)"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>DET-BKLG / VM-REM / POAM</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-RPT-36" data-look="classic" transform="translate(859.2578125, 1107.828125)"><polygon points="0,0 215,0 215,-63 0,-63 0,0 -8,0 223,0 223,-63 -8,-63 -8,0" class="label-container" transform="translate(-107.5,31.5)"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>IR-REG: DFARS, DCSA, agency, SEC, state</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="my-svg-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="my-svg-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs></svg></div><p class="dg-hint">Wide diagram: scroll sideways on a phone.</p>
+<h2 id="steps-and-clocks">Steps and clocks</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Owner</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Accept case from IR-CASE; set Sev; assign commander</td>
+<td>IR duty lead</td>
+<td>Sev1 &lt; 15 min; Sev2 &lt; 1 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sev1/2: open bridge; notify CISO, Legal, BU owner; start the incident record</td>
+<td>Commander</td>
+<td>&lt; 30 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Preserve evidence: memory, disk, logs; chain of custody. CUI images kept ≥ 90 days (DFARS 7012(e))</td>
+<td>Forensics</td>
+<td>Before eradication</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Contain via urgent queues</td>
+<td>IR + F15/F16/F10</td>
+<td>Account disable &lt; 15 min; block &lt; 30 min; host isolate &lt; 5 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Scope: affected assets, identities, data classes (CUI, ITAR, classified, personal data)</td>
+<td>IR</td>
+<td>Sev1 initial scope &lt; 24 h</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Regulatory assessment</td>
+<td>Legal + F14/F13</td>
+<td>DFARS report &lt; 72 h from discovery; materiality determination "without unreasonable delay", then 8-K &lt; 4 business days</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Eradicate and recover</td>
+<td>IT ops / BU with IR</td>
+<td>Per plan</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Post-incident review (blameless)</td>
+<td>Commander + F19</td>
+<td>Sev1/2 &lt; 10 business days after closure</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Actions into backlogs; track to closure</td>
+<td>F05, F08, F14</td>
+<td>Per action</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="queues">Queues</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Queue</th>
+<th>Owner</th>
+<th>Entry</th>
+<th>SLA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IR-CASE</td>
+<td>IR duty lead</td>
+<td>Escalations from watch, hunts, reports, government notices</td>
+<td>Accept: Sev1 15 min, Sev2 1 h, Sev3 1 day</td>
+</tr>
+<tr>
+<td>IR-FOR</td>
+<td>Forensics lead</td>
+<td>Imaging and analysis requests</td>
+<td>Sev1 start &lt; 2 h</td>
+</tr>
+<tr>
+<td>IR-MAL</td>
+<td>Malware lead</td>
+<td>Samples</td>
+<td>Sev1 initial report &lt; 8 h; DC3 submission for DFARS cases</td>
+</tr>
+<tr>
+<td>IAM-URG</td>
+<td>F15 on-call</td>
+<td>Disable, reset, revoke tokens</td>
+<td>15 min, 24x7</td>
+</tr>
+<tr>
+<td>NET-URG</td>
+<td>F16 on-call</td>
+<td>Block, isolate segment</td>
+<td>30 min, 24x7</td>
+</tr>
+<tr>
+<td>IR-REG</td>
+<td>Legal + GRC</td>
+<td>Reporting obligations</td>
+<td>Clock-driven; tracked to the minute</td>
+</tr>
+<tr>
+<td>IR-PIR</td>
+<td>F19</td>
+<td>Closed Sev1/2</td>
+<td>10 days</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="domain-variants">Domain variants</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Differences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OT (F12)</td>
+<td>The site operator is co-commander. Safety beats containment, so no isolation without operator agreement. Manual fallback at isolated sites. SP 800-82r3, IEC 62443</td>
+</tr>
+<tr>
+<td>CUI (F13)</td>
+<td>US persons only; DFARS 72 h report to DIBNet; malware to DC3; media preserved 90 days</td>
+</tr>
+<tr>
+<td>Classified (F13)</td>
+<td>Handled inside the SCIF under the ISSM, programme security officer and customer procedures; DCSA or customer reporting; no unclassified records of classified details</td>
+</tr>
+<tr>
+<td>Insider (F07)</td>
+<td>HR and Legal lead; need-to-know case; ITPSO informed (32 CFR 117)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="metrics">Metrics</h2>
+<p>Time to contain by Sev; clocks met (%); repeat incidents; PIR actions closed on time (MITRE §10.3).</p>
+<h2 id="models-and-tiers">Models and tiers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Model A</th>
+<th>Model B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command</td>
+<td>One IR organisation; Gov and OT specialists join the bridge</td>
+<td>The Government or OT SOC commands incidents in its own domain; the Global SOC commands cross-domain incidents and supplies forensics, malware and CTI</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Poor</th>
+<th>Sufficient</th>
+<th>Platinum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Major incident managers</td>
+<td>Business hours + on-call</td>
+<td>24x7 on-call rota</td>
+<td>24x7 on shift</td>
+</tr>
+<tr>
+<td>Forensics start (Sev1)</td>
+<td>&lt; 8 h</td>
+<td>&lt; 2 h</td>
+<td>&lt; 1 h</td>
+</tr>
+<tr>
+<td>Exercises</td>
+<td>Annual tabletop</td>
+<td>Quarterly tabletop; annual functional exercise</td>
+<td>Plus live red-team-driven exercises (MITRE §11.8)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="32-workflow-monitoring.html"><small>Previous</small>Workflow: 24x7 monitoring</a><a href="34-workflow-bu-project.html" style="text-align:right"><small>Next</small>Workflow: new BU project</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

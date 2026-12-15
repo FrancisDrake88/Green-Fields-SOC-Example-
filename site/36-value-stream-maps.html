@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Value stream maps · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html" class="on">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html" class="on">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="value-stream-maps">Value stream maps</h1>
+<p>Lean Six Sigma value stream maps (VSM) for the four core workflows. They follow the <a href="https://www.purdue.edu/leansixsigmaonline/blog/value-stream-mapping/">Purdue VSM conventions</a>: information flow on top, work flow with queues (inventory triangles) in the middle, and a lead-time ladder at the bottom.</p>
+<p>These are <strong>designed future-state maps</strong> (greenfield) at the sufficient tier. Times, queue depths and %C&amp;A are estimates sized to the enterprise. They become the baseline to measure against once the SOC runs. Generated by <code>model/vsm.py</code>; edit the data there. Print all four on A3: <a href="vsm/index.html"><code>vsm/index.html</code></a> or the <a href="vsm/soc-value-stream-maps-A3.pdf">PDF</a>.</p>
+<p><strong>Measures:</strong> P/T is process (touch) time; Wait is queue time before the step; %C&amp;A is the share of work passed on complete and accurate; PCE (process cycle efficiency) is P/T ÷ lead time; Rolled %C&amp;A is the product of step %C&amp;A, i.e. the chance an item passes through without rework.</p>
+<p>Swimlane, RACI and queue detail: <a href="31-workflow-ingestion.html">ingestion</a>, <a href="32-workflow-monitoring.html">monitoring</a>, <a href="33-workflow-incident-response.html">incident response</a>, <a href="34-workflow-bu-project.html">BU project</a>.</p>
+<h2 id="summary">Summary</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Value stream</th>
+<th>Unit</th>
+<th>Lead time</th>
+<th>Process time</th>
+<th>PCE</th>
+<th>Rolled %C&amp;A</th>
+<th>Poor-tier lead time</th>
+<th>Platinum-tier lead time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telemetry ingestion: new source type onboarded</td>
+<td>working days</td>
+<td>24</td>
+<td>7</td>
+<td>29%</td>
+<td>44%</td>
+<td>38</td>
+<td>17</td>
+</tr>
+<tr>
+<td>24x7 monitoring: one P2 alert to decision</td>
+<td>minutes</td>
+<td>49</td>
+<td>22</td>
+<td>45%</td>
+<td>73%</td>
+<td>71</td>
+<td>38</td>
+</tr>
+<tr>
+<td>Incident response: one Sev2 incident, acceptance to PIR</td>
+<td>hours (elapsed)</td>
+<td>333</td>
+<td>38.25</td>
+<td>11%</td>
+<td>40%</td>
+<td>569</td>
+<td>215</td>
+</tr>
+<tr>
+<td>New BU project (Standard tier): intake to in-service</td>
+<td>business days</td>
+<td>46</td>
+<td>15</td>
+<td>33%</td>
+<td>33%</td>
+<td>71</td>
+<td>34</td>
+</tr>
+</tbody>
+</table></div>
+<p>Poor and platinum lead times scale queue waits by x1.8 and x0.6 (fewer or more staff per queue); process times held constant.</p>
+<h2 id="telemetry-ingestion-new-source-type-onboarded">Telemetry ingestion: new source type onboarded</h2>
+<p><img alt="Telemetry ingestion: new source type onboarded" src="vsm/ingestion.svg" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Owner</th>
+<th>Queue before (depth)</th>
+<th>Wait</th>
+<th>P/T</th>
+<th>%C&amp;A</th>
+<th>Staff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triage</td>
+<td>F11</td>
+<td>ING-REQ (12)</td>
+<td>2 d</td>
+<td>0.25 d</td>
+<td>85%</td>
+<td>1 L3</td>
+</tr>
+<tr>
+<td>Build pipeline</td>
+<td>F11</td>
+<td>ING-BUILD (8)</td>
+<td>5 d</td>
+<td>3 d</td>
+<td>80%</td>
+<td>2 eng</td>
+</tr>
+<tr>
+<td>Deploy collection</td>
+<td>F10</td>
+<td>ENG-SENS (15)</td>
+<td>3 d</td>
+<td>1 d</td>
+<td>90%</td>
+<td>1 eng</td>
+</tr>
+<tr>
+<td>Validate</td>
+<td>F11</td>
+<td>validation (5)</td>
+<td>1 d</td>
+<td>0.5 d</td>
+<td>90%</td>
+<td>1 eng</td>
+</tr>
+<tr>
+<td>Detection coverage</td>
+<td>F05</td>
+<td>DET-BKLG (20)</td>
+<td>5 d</td>
+<td>2 d</td>
+<td>85%</td>
+<td>1 eng</td>
+</tr>
+<tr>
+<td>Watch readiness</td>
+<td>F01</td>
+<td>runbooks (6)</td>
+<td>1 d</td>
+<td>0.25 d</td>
+<td>95%</td>
+<td>1 L3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kaizen opportunities: Templates for known types skip build; Detections ship with parser (same PR).</p>
+<h2 id="24x7-monitoring-one-p2-alert-to-decision">24x7 monitoring: one P2 alert to decision</h2>
+<p><img alt="24x7 monitoring: one P2 alert to decision" src="vsm/monitoring.svg" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Owner</th>
+<th>Queue before (depth)</th>
+<th>Wait</th>
+<th>P/T</th>
+<th>%C&amp;A</th>
+<th>Staff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingest and detect</td>
+<td>Platform</td>
+<td>pipeline (0)</td>
+<td>2 min</td>
+<td>1 min</td>
+<td>98%</td>
+<td>auto</td>
+</tr>
+<tr>
+<td>SOAR enrich and route</td>
+<td>SOAR</td>
+<td>SOAR (0)</td>
+<td>0 min</td>
+<td>1 min</td>
+<td>97%</td>
+<td>auto</td>
+</tr>
+<tr>
+<td>L1 triage</td>
+<td>F01</td>
+<td>MON-P2 (25)</td>
+<td>10 min</td>
+<td>12 min</td>
+<td>85%</td>
+<td>8 seats</td>
+</tr>
+<tr>
+<td>Shift lead review</td>
+<td>F01</td>
+<td>review (5)</td>
+<td>10 min</td>
+<td>5 min</td>
+<td>95%</td>
+<td>2 leads</td>
+</tr>
+<tr>
+<td>Escalate / close</td>
+<td>F01</td>
+<td>IR-CASE (6)</td>
+<td>5 min</td>
+<td>3 min</td>
+<td>95%</td>
+<td>L2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kaizen opportunities: Auto-enrichment cuts triage P/T; Pair review at 2 a.m. low-load window.</p>
+<h2 id="incident-response-one-sev2-incident-acceptance-to-pir">Incident response: one Sev2 incident, acceptance to PIR</h2>
+<p><img alt="Incident response: one Sev2 incident, acceptance to PIR" src="vsm/incident-response.svg" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Owner</th>
+<th>Queue before (depth)</th>
+<th>Wait</th>
+<th>P/T</th>
+<th>%C&amp;A</th>
+<th>Staff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accept and assign</td>
+<td>F02</td>
+<td>IR-CASE (6)</td>
+<td>0.75 h</td>
+<td>0.25 h</td>
+<td>95%</td>
+<td>duty lead</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>F02</td>
+<td>IR-FOR (4)</td>
+<td>1 h</td>
+<td>4 h</td>
+<td>80%</td>
+<td>2 IR</td>
+</tr>
+<tr>
+<td>Contain</td>
+<td>F02+F15/F16</td>
+<td>IAM/NET-URG (3)</td>
+<td>1 h</td>
+<td>2 h</td>
+<td>90%</td>
+<td>on-call</td>
+</tr>
+<tr>
+<td>Investigate</td>
+<td>F02 forensics</td>
+<td>IR-FOR/MAL (4)</td>
+<td>4 h</td>
+<td>12 h</td>
+<td>85%</td>
+<td>2 IR + 1 DF</td>
+</tr>
+<tr>
+<td>Eradicate</td>
+<td>IT ops + F02</td>
+<td>change window (10)</td>
+<td>24 h</td>
+<td>8 h</td>
+<td>85%</td>
+<td>IT ops</td>
+</tr>
+<tr>
+<td>Recover</td>
+<td>BU + IT ops</td>
+<td>restore (6)</td>
+<td>24 h</td>
+<td>8 h</td>
+<td>90%</td>
+<td>BU</td>
+</tr>
+<tr>
+<td>PIR and actions</td>
+<td>F19 + F02</td>
+<td>IR-PIR (8)</td>
+<td>240 h</td>
+<td>4 h</td>
+<td>90%</td>
+<td>facilitator</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kaizen opportunities: Pre-approved emergency change windows; PIR within 5 days, not 10.</p>
+<h2 id="new-bu-project-standard-tier-intake-to-in-service">New BU project (Standard tier): intake to in-service</h2>
+<p><img alt="New BU project (Standard tier): intake to in-service" src="vsm/bu-project.svg" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Owner</th>
+<th>Queue before (depth)</th>
+<th>Wait</th>
+<th>P/T</th>
+<th>%C&amp;A</th>
+<th>Staff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intake and tier</td>
+<td>F17</td>
+<td>BU-INT (40)</td>
+<td>3 d</td>
+<td>0.5 d</td>
+<td>85%</td>
+<td>BISO</td>
+</tr>
+<tr>
+<td>Design review</td>
+<td>F17</td>
+<td>BU-SDR (30)</td>
+<td>7 d</td>
+<td>3 d</td>
+<td>75%</td>
+<td>1 eng</td>
+</tr>
+<tr>
+<td>Build integration</td>
+<td>F15/F16/F11</td>
+<td>IAM/NET/ING (25)</td>
+<td>6 d</td>
+<td>4 d</td>
+<td>85%</td>
+<td>3 teams</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>F08/F06</td>
+<td>VM / pen test (12)</td>
+<td>5 d</td>
+<td>3 d</td>
+<td>85%</td>
+<td>2 testers</td>
+</tr>
+<tr>
+<td>Assess and package</td>
+<td>F18</td>
+<td>ACC-ATC (20)</td>
+<td>5 d</td>
+<td>3 d</td>
+<td>80%</td>
+<td>1 assessor</td>
+</tr>
+<tr>
+<td>AO decision</td>
+<td>AO</td>
+<td>AO agenda (8)</td>
+<td>3 d</td>
+<td>0.5 d</td>
+<td>95%</td>
+<td>AO</td>
+</tr>
+<tr>
+<td>Transition</td>
+<td>F17 + F01</td>
+<td>handover (5)</td>
+<td>2 d</td>
+<td>1 d</td>
+<td>95%</td>
+<td>BISO</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kaizen opportunities: Reference architectures halve design wait; Assess in parallel with test; automated evidence.</p>
+<h2 id="reading-the-maps">Reading the maps</h2>
+<ul>
+<li><strong>Waits dominate everywhere</strong> (PCE 11–45%). Queue management (WIP limits, SLAs, staffing per queue) matters more than individual analyst speed. That is why every handoff has a named queue in the <a href="30-functional-view.html">functional view</a>.</li>
+<li><strong>Ingestion:</strong> the detection-coverage queue is the bottleneck. Shipping detections in the same change as the parser removes a whole queue.</li>
+<li><strong>Monitoring:</strong> waiting for an analyst is half the lead time. Automation that cuts L1 touch time raises capacity directly (MITRE §4.5, §8.5).</li>
+<li><strong>Incident response:</strong> after containment, lead time is driven by IT change windows and the PIR wait, not by SOC work. Pre-approved emergency changes are the main lever.</li>
+<li><strong>BU project:</strong> design review has the lowest %C&amp;A (rework), and its queue is the longest. Reference architectures and early BISO engagement are the main levers.</li>
+</ul><div class="pager"><a href="35-tech-map.html"><small>Previous</small>Tech map</a><a href="37-soc-infrastructure.html" style="text-align:right"><small>Next</small>SOC infrastructure (3 data centres)</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

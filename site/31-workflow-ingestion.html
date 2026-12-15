@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workflow: ingestion · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html" class="on">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html" class="on">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="workflow-telemetry-ingestion-and-source-onboarding">Workflow: telemetry ingestion and source onboarding</h1>
+<p><strong>Purpose:</strong> get any new data source from "needed" to "searchable, normalised, covered by detections and health-monitored", and keep it that way.
+<strong>Owner:</strong> F11 Data pipelines. <strong>Contributors:</strong> F10 Sensors and EDR, F09 Platform, F05 Detection, F01 Watch, F17 BU partners, F08 Discovery.
+<strong>Volume (estimate):</strong> ~15–25 new source types a year; 10–30 instance onboardings a week (new accounts, sites, appliances); 25–60 TB/day steady state by tier. MITRE Strategy 7 (§7.1 planning for data collection).</p>
+<h2 id="work-streams">Work streams</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stream</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 Demand</td>
+<td>Requests from BU projects, IR gaps, CTI coverage gaps, discovery findings</td>
+</tr>
+<tr>
+<td>S2 Build</td>
+<td>Collection method, parser, schema mapping, enrichment, routing and tiering</td>
+</tr>
+<tr>
+<td>S3 Validate</td>
+<td>Data quality, volume and cost checks, detection coverage mapping</td>
+</tr>
+<tr>
+<td>S4 Operate</td>
+<td>Health monitoring, schema-drift handling, cost control, retirement</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="flow">Flow</h2>
+<div class="dg"><svg id="d3e19176a746b" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 3997.89px; background-color: white;" viewBox="0 0 3997.890625 650.98828125" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#d3e19176a746b{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#d3e19176a746b .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d3e19176a746b .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d3e19176a746b .error-icon{fill:#552222;}#d3e19176a746b .error-text{fill:#552222;stroke:#552222;}#d3e19176a746b .edge-thickness-normal{stroke-width:1px;}#d3e19176a746b .edge-thickness-thick{stroke-width:3.5px;}#d3e19176a746b .edge-pattern-solid{stroke-dasharray:0;}#d3e19176a746b .edge-thickness-invisible{stroke-width:0;fill:none;}#d3e19176a746b .edge-pattern-dashed{stroke-dasharray:3;}#d3e19176a746b .edge-pattern-dotted{stroke-dasharray:2;}#d3e19176a746b .marker{fill:#333333;stroke:#333333;}#d3e19176a746b .marker.cross{stroke:#333333;}#d3e19176a746b svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#d3e19176a746b p{margin:0;}#d3e19176a746b .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#d3e19176a746b .cluster-label text{fill:#333;}#d3e19176a746b .cluster-label span{color:#333;}#d3e19176a746b .cluster-label span p{background-color:transparent;}#d3e19176a746b .label text,#d3e19176a746b span{fill:#333;color:#333;}#d3e19176a746b .node rect,#d3e19176a746b .node circle,#d3e19176a746b .node ellipse,#d3e19176a746b .node polygon,#d3e19176a746b .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#d3e19176a746b .rough-node .label text,#d3e19176a746b .node .label text,#d3e19176a746b .image-shape .label,#d3e19176a746b .icon-shape .label{text-anchor:middle;}#d3e19176a746b .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#d3e19176a746b .rough-node .label,#d3e19176a746b .node .label,#d3e19176a746b .image-shape .label,#d3e19176a746b .icon-shape .label{text-align:center;}#d3e19176a746b .node.clickable{cursor:pointer;}#d3e19176a746b .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#d3e19176a746b .arrowheadPath{fill:#333333;}#d3e19176a746b .edgePaths .path{stroke:#333333;stroke-width:1px;}#d3e19176a746b .flowchart-link{stroke:#333333;fill:none;}#d3e19176a746b .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#d3e19176a746b .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#d3e19176a746b .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#d3e19176a746b .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#d3e19176a746b .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#d3e19176a746b .cluster text{fill:#333;}#d3e19176a746b .cluster span{color:#333;}#d3e19176a746b .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#d3e19176a746b .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#d3e19176a746b div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#d3e19176a746b .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#d3e19176a746b rect.text{fill:none;stroke-width:0;}#d3e19176a746b .icon-shape,#d3e19176a746b .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#d3e19176a746b .icon-shape p,#d3e19176a746b .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#d3e19176a746b .icon-shape .label rect,#d3e19176a746b .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#d3e19176a746b .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#d3e19176a746b .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#d3e19176a746b .node .neo-node{stroke:#9370DB;}#d3e19176a746b [data-look="neo"].node rect,#d3e19176a746b [data-look="neo"].cluster rect,#d3e19176a746b [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d3e19176a746b [data-look="neo"].swimlane.cluster rect{filter:none;}#d3e19176a746b [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#d3e19176a746b [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d3e19176a746b [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#d3e19176a746b [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d3e19176a746b [data-look="neo"].node circle .state-start{fill:#000000;}#d3e19176a746b [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d3e19176a746b [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d3e19176a746b :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="my-svg_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="my-svg_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"><g class="cluster" id="my-svg-L6" data-look="classic"><rect style="" x="2931.5625" y="482.98828125" width="465.375" height="148"/><g class="cluster-label" transform="translate(3135.34375, 482.98828125)"><foreignObject width="57.8125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>Operate</p></span></div></foreignObject></g></g><g class="cluster" id="my-svg-L5" data-look="classic"><rect style="" x="2551.109375" y="482.98828125" width="310" height="148"/><g class="cluster-label" transform="translate(2667.7265625, 482.98828125)"><foreignObject width="76.765625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>F01 Watch</p></span></div></foreignObject></g></g><g class="cluster" id="my-svg-L4" data-look="classic"><rect style="" x="2191.109375" y="470.98828125" width="310" height="172"/><g class="cluster-label" transform="translate(2296.3046875, 470.98828125)"><foreignObject width="99.609375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>F05 Detection</p></span></div></foreignObject></g></g><g class="cluster" id="my-svg-L3" data-look="classic"><rect style="" x="1177.3125" y="445.98828125" width="620" height="197"/><g class="cluster-label" transform="translate(1378.3671875, 445.98828125)"><foreignObject width="217.890625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>F10 Sensors and F09 Platform</p></span></div></foreignObject></g></g><g class="cluster" id="my-svg-L2" data-look="classic"><rect style="" x="368" y="19" width="3621.890625" height="406.98828125"/><g class="cluster-label" transform="translate(2131.0625, 19)"><foreignObject width="95.765625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>F11 Pipelines</p></span></div></foreignObject></g></g><g class="cluster" id="my-svg-L1" data-look="classic"><rect style="" x="8" y="8" width="310" height="460"/><g class="cluster-label" transform="translate(122.0859375, 8)"><foreignObject width="81.828125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>Requesters</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M278.367,70L284.973,70C291.578,70,304.789,70,315.561,70C326.333,70,334.667,70,343,70C351.333,70,359.667,70,374.525,92.233C389.384,114.465,410.768,158.93,421.46,181.163L432.152,203.395" id="my-svg-L_R1_Q1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R1_Q1_0" data-points="W3sieCI6Mjc4LjM2NzE4NzUsInkiOjcwfSx7IngiOjMxOCwieSI6NzB9LHsieCI6MzQzLCJ5Ijo3MH0seyJ4IjozNjgsInkiOjcwfSx7IngiOjQzMy44ODU3NDIxODc1LCJ5IjoyMDd9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M275.703,174L282.753,174C289.802,174,303.901,174,315.117,174C326.333,174,334.667,174,343,174C351.333,174,359.667,174,371.154,179.118C382.642,184.236,397.284,194.472,404.605,199.59L411.926,204.708" id="my-svg-L_R2_Q1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R2_Q1_0" data-points="W3sieCI6Mjc1LjcwMzEyNSwieSI6MTc0fSx7IngiOjMxOCwieSI6MTc0fSx7IngiOjM0MywieSI6MTc0fSx7IngiOjM2OCwieSI6MTc0fSx7IngiOjQxNS4yMDQxMDE1NjI1LCJ5IjoyMDd9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M258.813,278L268.677,278C278.542,278,298.271,278,312.302,278C326.333,278,334.667,278,343,278C351.333,278,359.667,278,371.149,273.041C382.631,268.081,397.262,258.163,404.578,253.204L411.893,248.244" id="my-svg-L_R3_Q1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R3_Q1_0" data-points="W3sieCI6MjU4LjgxMjUsInkiOjI3OH0seyJ4IjozMTgsInkiOjI3OH0seyJ4IjozNDMsInkiOjI3OH0seyJ4IjozNjgsInkiOjI3OH0seyJ4Ijo0MTUuMjA0MTAxNTYyNSwieSI6MjQ2fV0=" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M293,394L297.167,394C301.333,394,309.667,394,318,394C326.333,394,334.667,394,343,394C351.333,394,359.667,394,374.652,369.941C389.637,345.883,411.275,297.765,422.094,273.707L432.912,249.648" id="my-svg-L_R4_Q1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R4_Q1_0" data-points="W3sieCI6MjkzLCJ5IjozOTR9LHsieCI6MzE4LCJ5IjozOTR9LHsieCI6MzQzLCJ5IjozOTR9LHsieCI6MzY4LCJ5IjozOTR9LHsieCI6NDM0LjU1Mjk0MzYzODM5MjgzLCJ5IjoyNDZ9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M492.953,226.5L497.036,226.417C501.12,226.333,509.286,226.167,516.87,226.083C524.453,226,531.453,226,534.953,226L538.453,226" id="my-svg-L_Q1_T1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Q1_T1_0" data-points="W3sieCI6NDkyLjk1MzEyNSwieSI6MjI2LjV9LHsieCI6NTE3LjQ1MzEyNSwieSI6MjI2fSx7IngiOjU0Mi40NTMxMjUsInkiOjIyNn1d" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M750.141,268.265L763.428,275.054C776.714,281.843,803.287,295.422,822.149,302.211C841.01,309,852.161,309,857.737,309L863.313,309" id="my-svg-L_T1_B1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_T1_B1_0" data-points="W3sieCI6NzUwLjE0MTM3NjUzMTkxMTUsInkiOjI2OC4yNjQ4NzM0NjgwODg0N30seyJ4Ijo4MjkuODU5Mzc1LCJ5IjozMDl9LHsieCI6ODY3LjMxMjUsInkiOjMwOX1d" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M741.668,175.262L756.367,165.216C771.065,155.171,800.462,135.08,843.07,125.034C885.677,114.988,941.495,114.988,995.237,114.988C1048.979,114.988,1100.646,114.988,1130.646,114.988C1160.646,114.988,1168.979,114.988,1198.979,114.988C1228.979,114.988,1280.646,114.988,1332.313,114.988C1383.979,114.988,1435.646,114.988,1487.313,114.988C1538.979,114.988,1590.646,114.988,1642.313,114.988C1693.979,114.988,1745.646,114.988,1775.646,114.988C1805.646,114.988,1813.979,114.988,1843.979,114.988C1873.979,114.988,1925.646,114.988,1980.129,114.988C2034.612,114.988,2091.911,114.988,2127.544,114.988C2163.177,114.988,2177.143,114.988,2209.96,114.988C2242.776,114.988,2294.443,114.988,2346.109,114.988C2397.776,114.988,2449.443,114.988,2479.443,114.988C2509.443,114.988,2517.776,114.988,2526.109,114.988C2534.443,114.988,2542.776,114.988,2572.776,114.988C2602.776,114.988,2654.443,114.988,2706.109,114.988C2757.776,114.988,2809.443,114.988,2841.147,114.988C2872.852,114.988,2884.594,114.988,2896.336,114.988C2908.078,114.988,2919.82,114.988,2938.639,114.988C2957.458,114.988,2983.354,114.988,3009.25,114.988C3035.146,114.988,3061.042,114.988,3099.823,114.988C3138.604,114.988,3190.271,114.988,3241.938,114.988C3293.604,114.988,3345.271,114.988,3383.275,114.988C3421.279,114.988,3445.62,114.988,3469.404,118.376C3493.189,121.764,3516.417,128.54,3528.031,131.929L3539.644,135.317" id="my-svg-L_T1_Q2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_T1_Q2_0" data-points="W3sieCI6NzQxLjY2ODI3NTgzMjY2NjcsInkiOjE3NS4yNjIwMjU4MzI2NjY2N30seyJ4Ijo4MjkuODU5Mzc1LCJ5IjoxMTQuOTg4MjgxMjV9LHsieCI6OTk3LjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxMTUyLjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxMTc3LjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxMzMyLjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxNDg3LjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxNjQyLjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxNzk3LjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxODIyLjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoxOTc3LjMxMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjoyMTQ5LjIxMDkzNzUsInkiOjExNC45ODgyODEyNX0seyJ4IjoyMTkxLjEwOTM3NSwieSI6MTE0Ljk4ODI4MTI1fSx7IngiOjIzNDYuMTA5Mzc1LCJ5IjoxMTQuOTg4MjgxMjV9LHsieCI6MjUwMS4xMDkzNzUsInkiOjExNC45ODgyODEyNX0seyJ4IjoyNTI2LjEwOTM3NSwieSI6MTE0Ljk4ODI4MTI1fSx7IngiOjI1NTEuMTA5Mzc1LCJ5IjoxMTQuOTg4MjgxMjV9LHsieCI6MjcwNi4xMDkzNzUsInkiOjExNC45ODgyODEyNX0seyJ4IjoyODYxLjEwOTM3NSwieSI6MTE0Ljk4ODI4MTI1fSx7IngiOjI4OTYuMzM1OTM3NSwieSI6MTE0Ljk4ODI4MTI1fSx7IngiOjI5MzEuNTYyNSwieSI6MTE0Ljk4ODI4MTI1fSx7IngiOjMwMDkuMjUsInkiOjExNC45ODgyODEyNX0seyJ4IjozMDg2LjkzNzUsInkiOjExNC45ODgyODEyNX0seyJ4IjozMjQxLjkzNzUsInkiOjExNC45ODgyODEyNX0seyJ4IjozMzk2LjkzNzUsInkiOjExNC45ODgyODEyNX0seyJ4IjozNDY5Ljk2MDkzNzUsInkiOjExNC45ODgyODEyNX0seyJ4IjozNTQzLjQ4NDM3NSwieSI6MTM2LjQzNjc5NDE4MjMzOTkyfV0=" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M3655.391,152.488L3659.474,152.405C3663.557,152.322,3671.724,152.155,3679.326,152.911C3686.927,153.668,3693.964,155.348,3697.482,156.187L3701,157.027" id="my-svg-L_Q2_B2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Q2_B2_0" data-points="W3sieCI6MzY1NS4zOTA2MjUsInkiOjE1Mi40ODgyODEyNX0seyJ4IjozNjc5Ljg5MDYyNSwieSI6MTUxLjk4ODI4MTI1fSx7IngiOjM3MDQuODkwNjI1LCJ5IjoxNTcuOTU2MDIzMTg1NDgzODd9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M1127.313,309L1131.479,309C1135.646,309,1143.979,309,1152.313,309C1160.646,309,1168.979,309,1194.763,345.259C1220.546,381.518,1263.78,454.035,1285.396,490.294L1307.013,526.553" id="my-svg-L_B1_S1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B1_S1_0" data-points="W3sieCI6MTEyNy4zMTI1LCJ5IjozMDl9LHsieCI6MTE1Mi4zMTI1LCJ5IjozMDl9LHsieCI6MTE3Ny4zMTI1LCJ5IjozMDl9LHsieCI6MTMwOS4wNjE0NTIwMjYwODI5LCJ5Ijo1MjkuOTg4MjgxMjV9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M3727.597,251.988L3719.646,256.657C3711.695,261.326,3695.793,270.663,3674.349,275.331C3652.906,280,3625.922,280,3590.934,280C3555.945,280,3512.953,280,3479.286,280C3445.62,280,3421.279,280,3383.275,280C3345.271,280,3293.604,280,3241.938,280C3190.271,280,3138.604,280,3099.823,280C3061.042,280,3035.146,280,3009.25,280C2983.354,280,2957.458,280,2938.639,280C2919.82,280,2908.078,280,2896.336,280C2884.594,280,2872.852,280,2841.147,280C2809.443,280,2757.776,280,2706.109,280C2654.443,280,2602.776,280,2572.776,280C2542.776,280,2534.443,280,2526.109,280C2517.776,280,2509.443,280,2479.443,280C2449.443,280,2397.776,280,2346.109,280C2294.443,280,2242.776,280,2209.96,280C2177.143,280,2163.177,280,2127.544,280C2091.911,280,2034.612,280,1980.129,280C1925.646,280,1873.979,280,1843.979,332.331C1813.979,384.663,1805.646,489.326,1775.646,541.657C1745.646,593.988,1693.979,593.988,1642.313,593.988C1590.646,593.988,1538.979,593.988,1509.637,593.422C1480.295,592.857,1473.278,591.725,1469.77,591.159L1466.261,590.593" id="my-svg-L_B2_S1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B2_S1_0" data-points="W3sieCI6MzcyNy41OTY3NDk3MjYzODMsInkiOjI1MS45ODgyODEyNX0seyJ4IjozNjc5Ljg5MDYyNSwieSI6MjgwfSx7IngiOjM1OTguOTM3NSwieSI6MjgwfSx7IngiOjM0NjkuOTYwOTM3NSwieSI6MjgwfSx7IngiOjMzOTYuOTM3NSwieSI6MjgwfSx7IngiOjMyNDEuOTM3NSwieSI6MjgwfSx7IngiOjMwODYuOTM3NSwieSI6MjgwfSx7IngiOjMwMDkuMjUsInkiOjI4MH0seyJ4IjoyOTMxLjU2MjUsInkiOjI4MH0seyJ4IjoyODk2LjMzNTkzNzUsInkiOjI4MH0seyJ4IjoyODYxLjEwOTM3NSwieSI6MjgwfSx7IngiOjI3MDYuMTA5Mzc1LCJ5IjoyODB9LHsieCI6MjU1MS4xMDkzNzUsInkiOjI4MH0seyJ4IjoyNTI2LjEwOTM3NSwieSI6MjgwfSx7IngiOjI1MDEuMTA5Mzc1LCJ5IjoyODB9LHsieCI6MjM0Ni4xMDkzNzUsInkiOjI4MH0seyJ4IjoyMTkxLjEwOTM3NSwieSI6MjgwfSx7IngiOjIxNDkuMjEwOTM3NSwieSI6MjgwfSx7IngiOjE5NzcuMzEyNSwieSI6MjgwfSx7IngiOjE4MjIuMzEyNSwieSI6MjgwfSx7IngiOjE3OTcuMzEyNSwieSI6NTkzLjk4ODI4MTI1fSx7IngiOjE2NDIuMzEyNSwieSI6NTkzLjk4ODI4MTI1fSx7IngiOjE0ODcuMzEyNSwieSI6NTkzLjk4ODI4MTI1fSx7IngiOjE0NjIuMzEyNSwieSI6NTg5Ljk1NjAyMzE4NTQ4Mzl9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M1455.68,529.988L1460.952,528.322C1466.224,526.655,1476.768,523.322,1485.54,521.655C1494.313,519.988,1501.313,519.988,1504.813,519.988L1508.313,519.988" id="my-svg-L_S1_P1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S1_P1_0" data-points="W3sieCI6MTQ1NS42Nzk4NDY5Mzg3NzU0LCJ5Ijo1MjkuOTg4MjgxMjV9LHsieCI6MTQ4Ny4zMTI1LCJ5Ijo1MTkuOTg4MjgxMjV9LHsieCI6MTUxMi4zMTI1LCJ5Ijo1MTkuOTg4MjgxMjV9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M1772.313,519.988L1776.479,519.988C1780.646,519.988,1788.979,519.988,1797.313,467.657C1805.646,415.326,1813.979,310.663,1821.646,258.331C1829.313,206,1836.313,206,1839.813,206L1843.313,206" id="my-svg-L_P1_V1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P1_V1_0" data-points="W3sieCI6MTc3Mi4zMTI1LCJ5Ijo1MTkuOTg4MjgxMjV9LHsieCI6MTc5Ny4zMTI1LCJ5Ijo1MTkuOTg4MjgxMjV9LHsieCI6MTgyMi4zMTI1LCJ5IjoyMDZ9LHsieCI6MTg0Ny4zMTI1LCJ5IjoyMDZ9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M2107.313,206L2114.296,206C2121.279,206,2135.245,206,2149.211,206C2163.177,206,2177.143,206,2209.96,206C2242.776,206,2294.443,206,2346.109,206C2397.776,206,2449.443,206,2479.443,206C2509.443,206,2517.776,206,2526.109,206C2534.443,206,2542.776,206,2572.776,206C2602.776,206,2654.443,206,2706.109,206C2757.776,206,2809.443,206,2841.147,206C2872.852,206,2884.594,206,2896.336,206C2908.078,206,2919.82,206,2938.639,206C2957.458,206,2983.354,206,3009.25,206C3035.146,206,3061.042,206,3099.823,206C3138.604,206,3190.271,206,3241.938,206C3293.604,206,3345.271,206,3383.275,206C3421.279,206,3445.62,206,3470.992,200.584C3496.365,195.169,3522.768,184.338,3535.97,178.922L3549.172,173.506" id="my-svg-L_V1_Q2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_V1_Q2_0" data-points="W3sieCI6MjEwNy4zMTI1LCJ5IjoyMDZ9LHsieCI6MjE0OS4yMTA5Mzc1LCJ5IjoyMDZ9LHsieCI6MjE5MS4xMDkzNzUsInkiOjIwNn0seyJ4IjoyMzQ2LjEwOTM3NSwieSI6MjA2fSx7IngiOjI1MDEuMTA5Mzc1LCJ5IjoyMDZ9LHsieCI6MjUyNi4xMDkzNzUsInkiOjIwNn0seyJ4IjoyNTUxLjEwOTM3NSwieSI6MjA2fSx7IngiOjI3MDYuMTA5Mzc1LCJ5IjoyMDZ9LHsieCI6Mjg2MS4xMDkzNzUsInkiOjIwNn0seyJ4IjoyODk2LjMzNTkzNzUsInkiOjIwNn0seyJ4IjoyOTMxLjU2MjUsInkiOjIwNn0seyJ4IjozMDA5LjI1LCJ5IjoyMDZ9LHsieCI6MzA4Ni45Mzc1LCJ5IjoyMDZ9LHsieCI6MzI0MS45Mzc1LCJ5IjoyMDZ9LHsieCI6MzM5Ni45Mzc1LCJ5IjoyMDZ9LHsieCI6MzQ2OS45NjA5Mzc1LCJ5IjoyMDZ9LHsieCI6MzU1Mi44NzI3MzU0MDg5ODI0LCJ5IjoxNzEuOTg4MjgxMjV9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M2040.558,245L2058.667,256.167C2076.776,267.333,2112.993,289.667,2138.085,300.833C2163.177,312,2177.143,312,2204.225,343.768C2231.308,375.536,2271.506,439.072,2291.605,470.84L2311.704,502.608" id="my-svg-L_V1_D1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_V1_D1_0" data-points="W3sieCI6MjA0MC41NTgxNTE1MzMwMTg5LCJ5IjoyNDV9LHsieCI6MjE0OS4yMTA5Mzc1LCJ5IjozMTJ9LHsieCI6MjE5MS4xMDkzNzUsInkiOjMxMn0seyJ4IjoyMzEzLjg0MjUyNTUwMTQ1OSwieSI6NTA1Ljk4ODI4MTI1fV0=" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M2476.109,556.988L2480.276,556.988C2484.443,556.988,2492.776,556.988,2501.109,556.988C2509.443,556.988,2517.776,556.988,2526.109,556.988C2534.443,556.988,2542.776,556.988,2550.443,556.988C2558.109,556.988,2565.109,556.988,2568.609,556.988L2572.109,556.988" id="my-svg-L_D1_W1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_D1_W1_0" data-points="W3sieCI6MjQ3Ni4xMDkzNzUsInkiOjU1Ni45ODgyODEyNX0seyJ4IjoyNTAxLjEwOTM3NSwieSI6NTU2Ljk4ODI4MTI1fSx7IngiOjI1MjYuMTA5Mzc1LCJ5Ijo1NTYuOTg4MjgxMjV9LHsieCI6MjU1MS4xMDkzNzUsInkiOjU1Ni45ODgyODEyNX0seyJ4IjoyNTc2LjEwOTM3NSwieSI6NTU2Ljk4ODI4MTI1fV0=" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M2836.109,556.988L2840.276,556.988C2844.443,556.988,2852.776,556.988,2862.814,556.988C2872.852,556.988,2884.594,556.988,2896.336,556.988C2908.078,556.988,2919.82,556.988,2929.275,557.059C2938.729,557.129,2945.896,557.269,2949.48,557.34L2953.063,557.41" id="my-svg-L_W1_H1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_W1_H1_0" data-points="W3sieCI6MjgzNi4xMDkzNzUsInkiOjU1Ni45ODgyODEyNX0seyJ4IjoyODYxLjEwOTM3NSwieSI6NTU2Ljk4ODI4MTI1fSx7IngiOjI4OTYuMzM1OTM3NSwieSI6NTU2Ljk4ODI4MTI1fSx7IngiOjI5MzEuNTYyNSwieSI6NTU2Ljk4ODI4MTI1fSx7IngiOjI5NTcuMDYyNSwieSI6NTU3LjQ4ODI4MTI1fV0=" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M3062.438,557.488L3066.521,557.405C3070.604,557.322,3078.771,557.155,3086.354,557.072C3093.938,556.988,3100.938,556.988,3104.438,556.988L3107.938,556.988" id="my-svg-L_H1_H2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H1_H2_0" data-points="W3sieCI6MzA2Mi40Mzc1LCJ5Ijo1NTcuNDg4MjgxMjV9LHsieCI6MzA4Ni45Mzc1LCJ5Ijo1NTYuOTg4MjgxMjV9LHsieCI6MzExMS45Mzc1LCJ5Ijo1NTYuOTg4MjgxMjV9XQ==" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/><path d="M3371.938,556.988L3376.104,556.988C3380.271,556.988,3388.604,556.988,3404.941,504.657C3421.279,452.326,3445.62,347.663,3474.217,283.877C3502.815,220.092,3535.668,197.184,3552.095,185.73L3568.522,174.276" id="my-svg-L_H2_Q2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H2_Q2_0" data-points="W3sieCI6MzM3MS45Mzc1LCJ5Ijo1NTYuOTg4MjgxMjV9LHsieCI6MzM5Ni45Mzc1LCJ5Ijo1NTYuOTg4MjgxMjV9LHsieCI6MzQ2OS45NjA5Mzc1LCJ5IjoyNDN9LHsieCI6MzU3MS44MDMyMjM4NTA4MDksInkiOjE3MS45ODgyODEyNX1d" data-look="classic" marker-end="url(#d3e19176a746b_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_R1_Q1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_R2_Q1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_R3_Q1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_R4_Q1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_Q1_T1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(829.859375, 309)"><g class="label" data-id="L_T1_B1_0" transform="translate(-12.453125, -12)"><foreignObject width="24.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>yes</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(2149.2109375, 114.98828125)"><g class="label" data-id="L_T1_Q2_0" transform="translate(-8.8984375, -12)"><foreignObject width="17.796875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>no</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_Q2_B2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B1_S1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B2_S1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S1_P1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P1_V1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(2896.3359375, 206)"><g class="label" data-id="L_V1_Q2_0" transform="translate(-10.2265625, -12)"><foreignObject width="20.453125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>fail</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(2149.2109375, 312)"><g class="label" data-id="L_V1_D1_0" transform="translate(-16.8984375, -12)"><foreignObject width="33.796875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>pass</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_D1_W1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_W1_H1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_H1_H2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(3444.67964, 351.70526)"><g class="label" data-id="L_H2_Q2_0" transform="translate(-48.0234375, -12)"><foreignObject width="96.046875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>needs rework</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="my-svg-flowchart-R1-0" data-look="classic" transform="translate(163, 70)"><rect class="basic label-container" style="" x="-115.3671875" y="-27" width="230.734375" height="54"/><g class="label" style="" transform="translate(-85.3671875, -12)"><rect/><foreignObject width="170.734375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>BU partner: new system</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-R2-1" data-look="classic" transform="translate(163, 174)"><rect class="basic label-container" style="" x="-112.703125" y="-27" width="225.40625" height="54"/><g class="label" style="" transform="translate(-82.703125, -12)"><rect/><foreignObject width="165.40625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>IR or hunt: visibility gap</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-R3-2" data-look="classic" transform="translate(163, 278)"><rect class="basic label-container" style="" x="-95.8125" y="-27" width="191.625" height="54"/><g class="label" style="" transform="translate(-65.8125, -12)"><rect/><foreignObject width="131.625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>CTI: coverage gap</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-R4-3" data-look="classic" transform="translate(163, 394)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Discovery: unmanaged asset</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Q1-4" data-look="classic" transform="translate(442.7265625, 226)"><polygon points="0,0 83.453125,0 83.453125,-39 0,-39 0,0 -8,0 91.453125,0 91.453125,-39 -8,-39 -8,0" class="label-container" transform="translate(-41.7265625,19.5)"/><g class="label" style="" transform="translate(-34.2265625, -12)"><rect/><foreignObject width="68.453125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>ING-REQ</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-T1-5" data-look="classic" transform="translate(667.4296875, 226)"><polygon points="124.9765625,0 249.953125,-124.9765625 124.9765625,-249.953125 0,-124.9765625" class="label-container" transform="translate(-124.4765625, 124.9765625)"/><g class="label" style="" transform="translate(-97.9765625, -12)"><rect/><foreignObject width="195.953125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Triage: known source type?</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-B1-6" data-look="classic" transform="translate(997.3125, 309)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Instance onboarding: apply template</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-Q2-7" data-look="classic" transform="translate(3598.9375, 151.98828125)"><polygon points="0,0 95.90625,0 95.90625,-39 0,-39 0,0 -8,0 103.90625,0 103.90625,-39 -8,-39 -8,0" class="label-container" transform="translate(-47.953125,19.5)"/><g class="label" style="" transform="translate(-40.453125, -12)"><rect/><foreignObject width="80.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>ING-BUILD</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-B2-8" data-look="classic" transform="translate(3834.890625, 188.98828125)"><rect class="basic label-container" style="" x="-130" y="-63" width="260" height="126"/><g class="label" style="" transform="translate(-100, -48)"><rect/><foreignObject width="200" height="96"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>New source type: collector, parser, OCSF mapping, enrichment, routing, retention tier</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-V1-9" data-look="classic" transform="translate(1977.3125, 206)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Validate: completeness, latency, volume vs budget</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-S1-10" data-look="classic" transform="translate(1332.3125, 568.98828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Deploy agent, sensor or cloud org export</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-P1-11" data-look="classic" transform="translate(1642.3125, 519.98828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Capacity and tenant: commercial, FedRAMP, OT</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-D1-12" data-look="classic" transform="translate(2346.109375, 556.98828125)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Map to ATT&amp;CK data components; enable or build detections</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-W1-13" data-look="classic" transform="translate(2706.109375, 556.98828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Runbooks updated; source live</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-H1-14" data-look="classic" transform="translate(3009.25, 556.98828125)"><polygon points="0,0 89.375,0 89.375,-39 0,-39 0,0 -8,0 97.375,0 97.375,-39 -8,-39 -8,0" class="label-container" transform="translate(-44.6875,19.5)"/><g class="label" style="" transform="translate(-37.1875, -12)"><rect/><foreignObject width="74.375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>ING-HLTH</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-H2-15" data-look="classic" transform="translate(3241.9375, 556.98828125)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Silence, drift or volume anomaly: fix or escalate</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="my-svg-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="my-svg-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs></svg></div><p class="dg-hint">Wide diagram: scroll sideways on a phone.</p>
+<h2 id="steps">Steps</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Owner</th>
+<th>Input</th>
+<th>Output</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Submit request (system, owner, data class CUI/ITAR/classified/OT, volume estimate, use cases)</td>
+<td>Requester</td>
+<td>Form</td>
+<td>ING-REQ ticket</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Triage: priority, tenant, known or new type, cost estimate</td>
+<td>F11</td>
+<td>Ticket</td>
+<td>Decision</td>
+<td>2 business days</td>
+</tr>
+<tr>
+<td>3a</td>
+<td>Instance onboarding from template</td>
+<td>F11 + F10</td>
+<td>Known type</td>
+<td>Live source</td>
+<td>5 business days</td>
+</tr>
+<tr>
+<td>3b</td>
+<td>New source build: collector, parser, OCSF mapping, enrichment (asset, identity, geo, CTI), routing, retention</td>
+<td>F11</td>
+<td>New type</td>
+<td>Pipeline as code (PR)</td>
+<td>20 business days</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Deploy collection: agent, sensor, API, org-level cloud export, OT passive tap with one-way gateway</td>
+<td>F10</td>
+<td>Change approved</td>
+<td>Data flowing</td>
+<td>Within the step 3 window</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Validate: field completeness ≥ 95%, latency &lt; 5 min, volume within ±20% of estimate</td>
+<td>F11</td>
+<td>Sample</td>
+<td>Pass/fail</td>
+<td>2 days</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Coverage: map to ATT&amp;CK data components; enable or build detections</td>
+<td>F05</td>
+<td>Live source</td>
+<td>Coverage update; detections</td>
+<td>10 days</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Watch readiness: runbooks updated, source in the health dashboard</td>
+<td>F01 + F11</td>
+<td>—</td>
+<td>Source "in service"</td>
+<td>2 days</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Operate: health alerts (silence &gt; 1 h for critical sources), schema drift, cost</td>
+<td>F11</td>
+<td>Health signals</td>
+<td>ING-HLTH tickets</td>
+<td>Critical ack 30 min, 24x7</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Review: quarterly value vs cost; move tiers or retire</td>
+<td>F11 + F05</td>
+<td>Usage stats</td>
+<td>Decision</td>
+<td>Quarterly</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="queues">Queues</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Queue</th>
+<th>Owner</th>
+<th>Entry</th>
+<th>Priorities</th>
+<th>Exit</th>
+<th>SLA</th>
+<th>WIP limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ING-REQ</td>
+<td>F11 lead</td>
+<td>Any request with a data owner</td>
+<td>P1 incident-driven; P2 regulated (CUI, classified, OT safety); P3 standard</td>
+<td>Triaged</td>
+<td>2 days (P1: 4 h)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ING-BUILD</td>
+<td>F11</td>
+<td>New source type or rework</td>
+<td>As above</td>
+<td>Validated pipeline</td>
+<td>20 days (P1: 3 days)</td>
+<td>3 per engineer</td>
+</tr>
+<tr>
+<td>ENG-SENS</td>
+<td>F10</td>
+<td>Agent or sensor deployment</td>
+<td>P1 IR; P2 discovery of unmanaged assets; P3 roll-out</td>
+<td>Data flowing</td>
+<td>P1 same day; P3 per plan</td>
+<td>Wave-based</td>
+</tr>
+<tr>
+<td>ING-HLTH</td>
+<td>F11 on-call</td>
+<td>Automated health alert</td>
+<td>Critical source; standard</td>
+<td>Restored or accepted</td>
+<td>Critical 30 min ack, 4 h restore</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="classified-and-ot-variants">Classified and OT variants</h2>
+<ul>
+<li><strong>Classified (F13):</strong> the same steps run inside each accreditation boundary, using standalone tools. Step 1 needs the ISSM's approval, and the parser and change go through the system's configuration management. No data leaves the boundary.</li>
+<li><strong>Isolated OT sites (F12):</strong> collection is store-and-forward. Health thresholds allow for scheduled link windows; for the 3 air-gapped sites, "silence" means a missed monthly collection.</li>
+</ul>
+<h2 id="metrics">Metrics</h2>
+<p>Sources in service vs planned; median days request → live; % critical sources healthy; ingest cost per TB; ATT&amp;CK data-component coverage (MITRE §7.1, §10.3).</p>
+<h2 id="models-and-tiers">Models and tiers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Model A</th>
+<th>Model B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who runs it</td>
+<td>One pipeline team</td>
+<td>The Global SOC runs the pipeline platform; the Government and OT SOCs each run onboarding for their own tenants with Global templates</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Poor</th>
+<th>Sufficient</th>
+<th>Platinum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingest</td>
+<td>~25 TB/day; crown jewels first</td>
+<td>~40 TB/day</td>
+<td>~60 TB/day; full</td>
+</tr>
+<tr>
+<td>New-type build SLA</td>
+<td>30 days</td>
+<td>20 days</td>
+<td>10 days</td>
+</tr>
+<tr>
+<td>Health monitoring</td>
+<td>Business hours, critical sources only</td>
+<td>24x7 critical; business hours rest</td>
+<td>24x7 all</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="30-functional-view.html"><small>Previous</small>Functional view</a><a href="32-workflow-monitoring.html" style="text-align:right"><small>Next</small>Workflow: 24x7 monitoring</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

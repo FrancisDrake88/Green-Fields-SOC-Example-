@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparison · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html" class="on">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html" class="on">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="how-model-a-and-model-b-differ">How Model A and Model B differ</h1>
+<p><strong>Direction (Andrew, 15 Dec 2026):</strong> both <strong>Model A (centralised)</strong> and <strong>Model B (hierarchical)</strong> are developed in full, each at the poor, sufficient and platinum tiers. They are not ranked against each other. <strong>Model C (federated) is rejected:</strong> all IT is shared, it costs the most, and it has the weakest incident authority. It stays documented for the record.</p>
+<h2 id="headcount-and-run-cost-by-tier">Headcount and run cost by tier</h2>
+<p>Generated by <code>model/soc_model.py</code>. USD millions per year, steady state.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Poor FTE</th>
+<th>Poor $M/yr</th>
+<th>Sufficient FTE</th>
+<th>Sufficient $M/yr</th>
+<th>Platinum FTE</th>
+<th>Platinum $M/yr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: Centralised, US multi-site</td>
+<td>456</td>
+<td>143</td>
+<td>656</td>
+<td>235</td>
+<td>878</td>
+<td>354</td>
+</tr>
+<tr>
+<td>B: Hierarchical hub and spoke</td>
+<td>461</td>
+<td>147</td>
+<td>667</td>
+<td>242</td>
+<td>896</td>
+<td>366</td>
+</tr>
+<tr>
+<td>C: Coordinating + federated BU SOCs</td>
+<td>496</td>
+<td>164</td>
+<td>712</td>
+<td>269</td>
+<td>955</td>
+<td>405</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="characteristics-profile">Characteristics profile</h2>
+<p>This explains how the models behave. It is not used to choose between A and B. Each criterion is scored 1 (weak) to 5 (strong). The weights show the relative importance of each criterion to an enterprise with this risk profile, for anyone who wants a single number.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Indicative weight</th>
+<th>What it measures</th>
+<th>Why it matters here</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incident authority</td>
+<td>20%</td>
+<td>One chain of command able to direct containment across the whole estate during a major incident</td>
+<td>The first failure point in large-enterprise incidents is "who decides". MITRE lists strong authority as a core benefit of centralisation</td>
+<td>MITRE §2, §3.3, §3.3.8</td>
+</tr>
+<tr>
+<td>Government compliance fit</td>
+<td>20%</td>
+<td>How cleanly the structure maps to CUI, ITAR, NISPOM and classified boundaries, and how easy it is to evidence for CMMC, DCSA and agency ATOs</td>
+<td>Loss of contract eligibility or facility clearance is an existential revenue risk for the government BU</td>
+<td>32 CFR 170, 32 CFR 117, 22 CFR 120</td>
+</tr>
+<tr>
+<td>BU and OT context</td>
+<td>15%</td>
+<td>How close analysts are to business, site and OT knowledge</td>
+<td>Context drives detection quality and safe OT response. Weighted below authority because liaisons and forward teams can partly offset it</td>
+<td>MITRE §3.1.1, §3.1.5, Table 5; NIST SP 800-82r3</td>
+</tr>
+<tr>
+<td>Cost efficiency</td>
+<td>15%</td>
+<td>Run cost and headcount for equal capability</td>
+<td>Run cost is set mainly by tier, not model: A and B differ by about 3% within a tier</td>
+<td><code>model/soc_model.py</code></td>
+</tr>
+<tr>
+<td>Talent depth</td>
+<td>10%</td>
+<td>Ability to concentrate scarce specialists, offer career paths and retain staff</td>
+<td>The skills market is tight; fragmentation thins expertise</td>
+<td>MITRE §3.1.4, §4.3</td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td>10%</td>
+<td>Continuity if a site, team or leader is lost</td>
+<td>A and B both use multi-site US floors, so this rarely separates them</td>
+<td>MITRE §3.7</td>
+</tr>
+<tr>
+<td>Speed to stand up</td>
+<td>10%</td>
+<td>Time to initial operating capability</td>
+<td>CMMC Phase 2 is live, but both models phase the Government unit first</td>
+<td>DoD CMMC phase-in</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scores-and-evidence">Scores and evidence</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Why the scores differ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incident authority</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>A: one line. B: one director, but subordinate leads have autonomy. C: governance only, no line authority</td>
+</tr>
+<tr>
+<td>Government compliance fit</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>B: the Government SOC has its own authority, FSO line and cleared leadership. A: it is a cell inside a ~600-person organisation. C: the shared IT core sits outside the Government SOC</td>
+</tr>
+<tr>
+<td>BU and OT context</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>B and C have dedicated OT units. A relies on an OT cell and forward teams</td>
+</tr>
+<tr>
+<td>Cost efficiency</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>A is cheapest. B costs about $8M/yr more. C costs about $35M/yr more (sufficient tier)</td>
+</tr>
+<tr>
+<td>Talent depth</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>Specialists are pooled in A, mostly pooled in B, and fragmented in C</td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>Three US floors in A and B</td>
+</tr>
+<tr>
+<td>Speed to stand up</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>B needs two extra leadership structures; C needs five</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="phasing-both-models">Phasing (both models)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Months</th>
+<th>Delivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0–6</td>
+<td>Charter and authorities; AO appointed; leadership hires; <strong>asset and shadow-IT/OT discovery</strong>; EDR rollout; IAM and firewall operations transferred in; SOC space allocated in an existing DC-cluster SCIF; Government CUI and classified watch</td>
+</tr>
+<tr>
+<td>1</td>
+<td>6–18</td>
+<td>24x7 enterprise watch (Texas + West Coast); SIEM/SOAR at scale; classified watch; OT passive monitoring at priority sites; CTI; VM; ATO/ATC process live</td>
+</tr>
+<tr>
+<td>2</td>
+<td>18–30</td>
+<td>OT unit at full scope, including isolated sites; hunting; red and purple team; classified collection extended to all SCIF clusters. Model B only: Government and OT SOCs formally stood up</td>
+</tr>
+<tr>
+<td>3</td>
+<td>30–36+</td>
+<td>Near-real-time classified monitoring (platinum); SAP-dedicated cell; deception, data science; independent maturity assessment (MITRE §10.2)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="12-model-c-federated.html"><small>Previous</small>Model C: Federated</a><a href="30-functional-view.html" style="text-align:right"><small>Next</small>Functional view</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

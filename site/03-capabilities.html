@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capability requirements · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html" class="on">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html" class="on">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="capability-requirements">Capability requirements</h1>
+<p>The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps to NIST CSF 2.0. "Target" is the maturity level expected 36 months in: B = baseline, I = intermediate, A = advanced (after MITRE Table 4 and §3.4.2). The same capabilities apply to all three models; <a href="02-model-selection.html#the-three-models">the model pages</a> show who delivers them.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Capability (MITRE Table 1)</th>
+<th>CSF 2.0</th>
+<th>Target</th>
+<th>Requirement summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Incident triage, analysis and response</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Real-time alert monitoring and triage</td>
+<td>DE.AE, DE.CM</td>
+<td>A</td>
+<td>24x7, US persons; SOAR enrichment on 100% of alerts; separate classified watch in the DC SCIF cluster covering ~150 systems in 50 SCIFs</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Incident reporting acceptance</td>
+<td>DE.AE-06, RS.MA</td>
+<td>A</td>
+<td>Phone, portal and email intake from staff, BUs, government customers and third parties</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Incident analysis and investigation</td>
+<td>RS.AN</td>
+<td>A</td>
+<td>Scope, root cause and confidence statements; ATT&amp;CK-tagged</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Containment, eradication and recovery</td>
+<td>RS.MI, RC.RP</td>
+<td>A</td>
+<td>Pre-authorised containment actions in the charter (MITRE §2.1)</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Incident coordination</td>
+<td>RS.MA, RS.CO</td>
+<td>A</td>
+<td>Major-incident management; DFARS 72h, SEC and CIRCIA fact packs</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Forensic artifact analysis</td>
+<td>RS.AN-03</td>
+<td>A</td>
+<td>Chain of custody; 90-day image retention for DFARS</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Malware analysis</td>
+<td>RS.AN</td>
+<td>I</td>
+<td>Static and dynamic analysis; DC3 submission</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Fly-away incident response</td>
+<td>RS.MA</td>
+<td>I</td>
+<td>Deployable kits for construction sites, labs and training centres</td>
+</tr>
+<tr>
+<td><strong>CTI, hunting and analytics</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C9</td>
+<td>CTI collection, processing and fusion</td>
+<td>ID.RA-02</td>
+<td>A</td>
+<td><strong>Collection outsourced to Mandiant</strong>; the internal team fuses it with internal telemetry in the TIP, integrated with SIEM, SOAR and EDR</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>CTI analysis and production</td>
+<td>ID.RA-03</td>
+<td>A</td>
+<td>Mandiant supplies finished intelligence; the internal team owns PIRs per BU and turns external intelligence into enterprise-specific assessments, detections and hunt hypotheses</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>CTI sharing and distribution</td>
+<td>ID.RA-02</td>
+<td>I</td>
+<td>ND-ISAC, DIBNet, CISA, TLP-governed</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Threat hunting</td>
+<td>DE.AE</td>
+<td>A</td>
+<td>Hypothesis-driven, ATT&amp;CK-mapped hunts; results become detections</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>Sensor and analytics tuning</td>
+<td>DE.CM</td>
+<td>A</td>
+<td>Detection lifecycle with false-positive budget</td>
+</tr>
+<tr>
+<td>C14</td>
+<td>Custom analytics and detection creation</td>
+<td>DE.AE</td>
+<td>A</td>
+<td>Detection-as-code, CI-tested, versioned</td>
+</tr>
+<tr>
+<td>C15</td>
+<td>Data science and machine learning</td>
+<td>DE.AE</td>
+<td>I</td>
+<td>Anomaly models for insider threat and OT</td>
+</tr>
+<tr>
+<td><strong>Expanded SOC operations</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C16</td>
+<td>Attack simulation and assessments</td>
+<td>ID.IM-02</td>
+<td>A</td>
+<td>Red team, purple team, BAS, adversary emulation</td>
+</tr>
+<tr>
+<td>C17</td>
+<td>Deception</td>
+<td>DE.CM</td>
+<td>I</td>
+<td>Honeytokens and decoys in R&amp;D and government enclaves</td>
+</tr>
+<tr>
+<td>C18</td>
+<td>Insider threat</td>
+<td>DE.CM-03</td>
+<td>A</td>
+<td>Required for cleared contractors (32 CFR 117); UEBA; joint with HR, Legal, FSO; separated team (MITRE §3.3.3)</td>
+</tr>
+<tr>
+<td><strong>Vulnerability management</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C19</td>
+<td>Asset mapping and composite inventory</td>
+<td>ID.AM</td>
+<td>A</td>
+<td><strong>Day-1 priority (shadow IT and OT unknown).</strong> Passive network, cloud-API, EASM and OT discovery feed one asset source of truth that assigns a SOC owner to every asset (MITRE §3.3.8)</td>
+</tr>
+<tr>
+<td>C20</td>
+<td>Vulnerability scanning</td>
+<td>ID.RA-01</td>
+<td>A</td>
+<td>Authenticated scanning, EASM, cloud and container scanning</td>
+</tr>
+<tr>
+<td>C21</td>
+<td>Vulnerability assessment</td>
+<td>ID.RA</td>
+<td>I</td>
+<td>Pen testing of applications and OT</td>
+</tr>
+<tr>
+<td>C22</td>
+<td>Vulnerability report intake</td>
+<td>ID.RA-08</td>
+<td>I</td>
+<td>Coordinated vulnerability disclosure (CVD) programme</td>
+</tr>
+<tr>
+<td>C23</td>
+<td>Vulnerability research and disclosure</td>
+<td>ID.RA</td>
+<td>B</td>
+<td>Limited; R&amp;D product security only</td>
+</tr>
+<tr>
+<td>C24</td>
+<td>Patching and mitigation tracking</td>
+<td>PR.PS-02</td>
+<td>I</td>
+<td>SOC tracks and escalates; IT owners patch</td>
+</tr>
+<tr>
+<td><strong>Tools, architecture and engineering</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C25</td>
+<td>Sensing and SOC enclave architecture</td>
+<td>PR.IR</td>
+<td>A</td>
+<td>Segregated SOC enclave (MITRE §8.6)</td>
+</tr>
+<tr>
+<td>C26</td>
+<td>Network security capability engineering</td>
+<td>DE.CM-01</td>
+<td>A</td>
+<td>NDR, DNS, proxy and email telemetry</td>
+</tr>
+<tr>
+<td>C27</td>
+<td>Endpoint security capability engineering</td>
+<td>DE.CM-09</td>
+<td>A</td>
+<td>EDR on 100% of endpoints and servers</td>
+</tr>
+<tr>
+<td>C28</td>
+<td>Cloud security capability engineering</td>
+<td>DE.CM</td>
+<td>A</td>
+<td>CNAPP; cloud-native logs</td>
+</tr>
+<tr>
+<td>C29</td>
+<td>Mobile security capability engineering</td>
+<td>DE.CM</td>
+<td>I</td>
+<td>MDM/MTD telemetry</td>
+</tr>
+<tr>
+<td>C30</td>
+<td>OT security capability engineering</td>
+<td>DE.CM</td>
+<td>A</td>
+<td>Passive OT monitoring for BMS, fuel and site control systems; no active scanning without the asset owner</td>
+</tr>
+<tr>
+<td>C31</td>
+<td>SOC infrastructure O&amp;M</td>
+<td>PR.PS</td>
+<td>A</td>
+<td>Build and run the SOC environment: SIEM, SOAR, data platform SRE. Separate teams for sensor/EDR deployment and ingestion pipelines</td>
+</tr>
+<tr>
+<td>C32</td>
+<td>Custom tool development</td>
+<td>—</td>
+<td>I</td>
+<td>Automation engineering</td>
+</tr>
+<tr>
+<td><strong>Situational awareness, communications, training</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C33</td>
+<td>Situational awareness and communications</td>
+<td>GV.RR, RS.CO</td>
+<td>A</td>
+<td>Daily summary; BU dashboards; board reporting (MITRE S9)</td>
+</tr>
+<tr>
+<td>C34</td>
+<td>Metrics</td>
+<td>GV.OV</td>
+<td>A</td>
+<td>MITRE §10.3 metric set</td>
+</tr>
+<tr>
+<td>C35</td>
+<td>Training and exercises</td>
+<td>PR.AT</td>
+<td>A</td>
+<td>Tabletop exercises with executives and BUs (MITRE §11.8)</td>
+</tr>
+<tr>
+<td>C36</td>
+<td>Process improvement</td>
+<td>ID.IM</td>
+<td>A</td>
+<td>Post-incident reviews and maturity assessment</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scope extensions (outside MITRE Table 1, confirmed in v0.3)</strong> |||||
+| C37 | Governance, risk and compliance | GV.OC, GV.RM, GV.PO | A | CMMC, NISPOM, FedRAMP/agency ATOs; ISSM/ISSO for classified systems; audit evidence |
+| C38 | IAM operations | PR.AA | A | Joiner-mover-leaver, IGA, PAM and access reviews for 100k+ users and 20k+ cloud accounts |
+| C40 | BU security partnering and project assurance | GV.RR, GV.SC, PR.PS | I | BISO per BU; security-by-design reviews and assurance on BU-led IT, OT, construction and R&amp;D projects; security requirements in project gates |
+| C41 | Security accreditation (ATO/ATC) | GV.RM, ID.RA, GV.OV | A | Independent assessment; internal AO sign-off; packages for DCSA, agency and IC AOs (<a href="13-accreditation.html">details</a>) |
+| C39 | Network security operations | PR.IR, PR.PS | A | Firewall, proxy and WAF rule operations, including OT firewalls at sites |</p>
+<p>ATT&amp;CK coverage is measured against the Enterprise and ICS matrices. Coverage priorities are set by CTI, not by matrix completeness.</p><div class="pager"><a href="08-open-questions.html"><small>Previous</small>Open questions</a><a href="04-roles-and-levels.html" style="text-align:right"><small>Next</small>Roles and levels</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

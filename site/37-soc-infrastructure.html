@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOC infrastructure (3 data centres) · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html" class="on">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html" class="on">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="soc-infrastructure-on-prem-three-data-centres-shared-virtualisation-layer">SOC infrastructure: on-prem, three data centres, shared virtualisation layer</h1>
+<p><strong>Direction (Andrew, 15 Dec 2026):</strong> a VMware-like shared working layer for the SOC environment, at least three data centre sites for redundancy, on-prem for the cyber network.</p>
+<p><strong>Design in one line:</strong> three independent US data centres, each running the same software-defined stack (virtualisation, software-defined storage, networking), joined by a dedicated cyber WAN. Data is replicated across sites at the application layer, so losing any one site loses no data and no capability.</p>
+<h2 id="sites">Sites</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Location (estimate)</th>
+<th>Why</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DC-1</td>
+<td>Dallas–Fort Worth, TX</td>
+<td>Next to the primary ops floor; central US; low hazard</td>
+<td>Primary for enterprise workloads</td>
+</tr>
+<tr>
+<td>DC-2</td>
+<td>Northern Virginia (Ashburn)</td>
+<td>Next to the Government SOC and the DC SCIF cluster; carrier density</td>
+<td>Primary for the CUI workload domain</td>
+</tr>
+<tr>
+<td>DC-3</td>
+<td>Phoenix, AZ</td>
+<td>Western coverage for the West Coast floor; outside West Coast seismic zones; different power grid</td>
+<td>Third replica, quorum, DR</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three are US-only colocation facilities with US-person-only access to the SOC cages. Inter-site latency is about 25–60 ms, so there are <strong>no stretched clusters</strong>. Each site is its own failure domain, and replication is asynchronous or application-aware.</p>
+<h2 id="architecture">Architecture</h2>
+<div class="dg"><svg id="d5dcf1322547f" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 2516px; background-color: white;" viewBox="0 0 2516 584" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#d5dcf1322547f{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#d5dcf1322547f .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d5dcf1322547f .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d5dcf1322547f .error-icon{fill:#552222;}#d5dcf1322547f .error-text{fill:#552222;stroke:#552222;}#d5dcf1322547f .edge-thickness-normal{stroke-width:1px;}#d5dcf1322547f .edge-thickness-thick{stroke-width:3.5px;}#d5dcf1322547f .edge-pattern-solid{stroke-dasharray:0;}#d5dcf1322547f .edge-thickness-invisible{stroke-width:0;fill:none;}#d5dcf1322547f .edge-pattern-dashed{stroke-dasharray:3;}#d5dcf1322547f .edge-pattern-dotted{stroke-dasharray:2;}#d5dcf1322547f .marker{fill:#333333;stroke:#333333;}#d5dcf1322547f .marker.cross{stroke:#333333;}#d5dcf1322547f svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#d5dcf1322547f p{margin:0;}#d5dcf1322547f .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#d5dcf1322547f .cluster-label text{fill:#333;}#d5dcf1322547f .cluster-label span{color:#333;}#d5dcf1322547f .cluster-label span p{background-color:transparent;}#d5dcf1322547f .label text,#d5dcf1322547f span{fill:#333;color:#333;}#d5dcf1322547f .node rect,#d5dcf1322547f .node circle,#d5dcf1322547f .node ellipse,#d5dcf1322547f .node polygon,#d5dcf1322547f .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#d5dcf1322547f .rough-node .label text,#d5dcf1322547f .node .label text,#d5dcf1322547f .image-shape .label,#d5dcf1322547f .icon-shape .label{text-anchor:middle;}#d5dcf1322547f .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#d5dcf1322547f .rough-node .label,#d5dcf1322547f .node .label,#d5dcf1322547f .image-shape .label,#d5dcf1322547f .icon-shape .label{text-align:center;}#d5dcf1322547f .node.clickable{cursor:pointer;}#d5dcf1322547f .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#d5dcf1322547f .arrowheadPath{fill:#333333;}#d5dcf1322547f .edgePaths .path{stroke:#333333;stroke-width:1px;}#d5dcf1322547f .flowchart-link{stroke:#333333;fill:none;}#d5dcf1322547f .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#d5dcf1322547f .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#d5dcf1322547f .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#d5dcf1322547f .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#d5dcf1322547f .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#d5dcf1322547f .cluster text{fill:#333;}#d5dcf1322547f .cluster span{color:#333;}#d5dcf1322547f .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#d5dcf1322547f .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#d5dcf1322547f div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#d5dcf1322547f .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#d5dcf1322547f rect.text{fill:none;stroke-width:0;}#d5dcf1322547f .icon-shape,#d5dcf1322547f .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#d5dcf1322547f .icon-shape p,#d5dcf1322547f .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#d5dcf1322547f .icon-shape .label rect,#d5dcf1322547f .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#d5dcf1322547f .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#d5dcf1322547f .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#d5dcf1322547f .node .neo-node{stroke:#9370DB;}#d5dcf1322547f [data-look="neo"].node rect,#d5dcf1322547f [data-look="neo"].cluster rect,#d5dcf1322547f [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d5dcf1322547f [data-look="neo"].swimlane.cluster rect{filter:none;}#d5dcf1322547f [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#d5dcf1322547f [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d5dcf1322547f [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#d5dcf1322547f [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d5dcf1322547f [data-look="neo"].node circle .state-start{fill:#000000;}#d5dcf1322547f [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d5dcf1322547f [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d5dcf1322547f :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="my-svg_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="my-svg_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M803.277,86L803.277,92.167C803.277,98.333,803.277,110.667,826.098,122.831C848.919,134.994,894.56,146.989,917.381,152.986L940.201,158.983" id="my-svg-L_FLOORS_WAN_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_FLOORS_WAN_0" data-points="W3sieCI6ODAzLjI3NzM0Mzc1LCJ5Ijo4Nn0seyJ4Ijo4MDMuMjc3MzQzNzUsInkiOjEyM30seyJ4Ijo5NDQuMDcwMTMyNzE0NDM1MiwieSI6MTYwfV0=" data-look="classic" marker-end="url(#d5dcf1322547f_flowchart-v2-pointEnd)"/><path d="M1113.277,86L1113.277,92.167C1113.277,98.333,1113.277,110.667,1120.232,122.576C1127.186,134.484,1141.094,145.969,1148.048,151.711L1155.002,157.453" id="my-svg-L_CORP_WAN_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_CORP_WAN_0" data-points="W3sieCI6MTExMy4yNzczNDM3NSwieSI6ODZ9LHsieCI6MTExMy4yNzczNDM3NSwieSI6MTIzfSx7IngiOjExNTguMDg2ODY5MTE2MTA4OCwieSI6MTYwfV0=" data-look="classic" marker-end="url(#d5dcf1322547f_flowchart-v2-pointEnd)"/><path d="M1402.723,74L1402.723,82.167C1402.723,90.333,1402.723,106.667,1395.768,120.576C1388.814,134.484,1374.906,145.969,1367.952,151.711L1360.998,157.453" id="my-svg-L_OTG_WAN_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_OTG_WAN_0" data-points="W3sieCI6MTQwMi43MjI2NTYyNSwieSI6NzR9LHsieCI6MTQwMi43MjI2NTYyNSwieSI6MTIzfSx7IngiOjEzNTcuOTEzMTMwODgzODkxMiwieSI6MTYwfV0=" data-look="classic" marker-end="url(#d5dcf1322547f_flowchart-v2-pointEnd)"/><path d="M1258,325L1258,329.167C1258,333.333,1258,341.667,1258,349.333C1258,357,1258,364,1258,367.5L1258,371" id="my-svg-L_WAN_SITE_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_WAN_SITE_0" data-points="W3sieCI6MTI1OCwieSI6MzI1fSx7IngiOjEyNTgsInkiOjM1MH0seyJ4IjoxMjU4LCJ5IjozNzV9XQ==" data-look="classic" marker-end="url(#d5dcf1322547f_flowchart-v2-pointEnd)"/><path d="M1692.168,86L1692.168,92.167C1692.168,98.333,1692.168,110.667,1669.763,123C1647.358,135.333,1602.549,147.667,1580.144,153.833L1557.739,160" id="my-svg-L_SCIF_WAN_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SCIF_WAN_0" data-points="W3sieCI6MTY5Mi4xNjc5Njg3NSwieSI6ODZ9LHsieCI6MTY5Mi4xNjc5Njg3NSwieSI6MTIzfSx7IngiOjE1NTcuNzM5MzkyNjUxNjczNiwieSI6MTYwfV0=" data-look="classic"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_FLOORS_WAN_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1113.27734375, 123)"><g class="label" data-id="L_CORP_WAN_0" transform="translate(-66.25, -12)"><foreignObject width="132.5" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>one-way collectors</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_OTG_WAN_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_WAN_SITE_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1692.16796875, 123)"><g class="label" data-id="L_SCIF_WAN_0" transform="translate(-49.8203125, -12)"><foreignObject width="99.640625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>no connection</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(0, 367)"><g class="clusters"><g class="cluster" id="my-svg-SITE" data-look="classic"><rect style="" x="8" y="8" width="2500" height="201"/><g class="cluster-label" transform="translate(1170.3984375, 8)"><foreignObject width="175.203125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>Each site: identical stack</p></span></div></foreignObject></g></g></g><g class="edgePaths"/><g class="edgeLabels"/><g class="nodes"><g class="node default" id="my-svg-flowchart-MGMT-9" data-look="classic" transform="translate(173, 108.5)"><rect class="basic label-container" style="" x="-130" y="-63" width="260" height="126"/><g class="label" style="" transform="translate(-100, -48)"><rect/><foreignObject width="200" height="96"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Management domain: virtualisation manager, SDN controller, backup, monitoring</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-WD1-10" data-look="classic" transform="translate(483, 108.5)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Workload domain: SOC tools: SOAR, case, TIP, UEBA, GRC, BAS</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-WD2-11" data-look="classic" transform="translate(793, 108.5)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Workload domain: data platform: hot search nodes, stream pipeline</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-WD3-12" data-look="classic" transform="translate(1103, 108.5)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Workload domain: analyst VDI</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-WD4-13" data-look="classic" transform="translate(1413, 108.5)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Workload domain: CUI/ITAR, separate admins, US persons</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-WD5-14" data-look="classic" transform="translate(1723, 108.5)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Workload domain: OT partition, one-way ingress</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-OBJ-15" data-look="classic" transform="translate(2033, 108.5)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"/><g class="label" style="" transform="translate(-100, -36)"><rect/><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Object storage: warm and cold tiers, erasure coded across 3 sites</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-IMM-16" data-look="classic" transform="translate(2343, 108.5)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Immutable backup vault + offline copy</p></span></div></foreignObject></g></g></g></g><g class="root" transform="translate(900.625, 152)"><g class="clusters"><g class="cluster" id="my-svg-WAN" data-look="classic"><rect style="" x="8" y="8" width="698.75" height="165"/><g class="cluster-label" transform="translate(102.8828125, 8)"><foreignObject width="508.984375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>Cyber WAN: dedicated, dual carrier, encrypted, separate from corporate</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M192.645,79.558L198.253,77.965C203.862,76.372,215.079,73.186,226.272,71.593C237.464,70,248.63,70,254.214,70L259.797,70" id="my-svg-L_DC1_DC2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_DC1_DC2_0" data-points="W3sieCI6MTg4Ljc5Njg3NSwieSI6ODAuNjUwNjMzNDU1MDEzOTZ9LHsieCI6MjI2LjI5Njg3NSwieSI6NzB9LHsieCI6MjYzLjc5Njg3NSwieSI6NzB9XQ==" data-look="classic" marker-start="url(#d5dcf1322547f_flowchart-v2-pointStart)" marker-end="url(#d5dcf1322547f_flowchart-v2-pointEnd)"/><path d="M443.094,70L448.677,70C454.26,70,465.427,70,476.617,71.51C487.806,73.02,499.019,76.041,504.625,77.551L510.231,79.061" id="my-svg-L_DC2_DC3_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_DC2_DC3_0" data-points="W3sieCI6NDM5LjA5Mzc1LCJ5Ijo3MH0seyJ4Ijo0NzYuNTkzNzUsInkiOjcwfSx7IngiOjUxNC4wOTM3NSwieSI6ODAuMTAxODMyOTkzODkwMDF9XQ==" data-look="classic" marker-start="url(#d5dcf1322547f_flowchart-v2-pointStart)" marker-end="url(#d5dcf1322547f_flowchart-v2-pointEnd)"/><path d="M510.231,122.939L504.625,124.449C499.019,125.959,487.806,128.98,461.342,130.49C434.878,132,393.161,132,351.445,132C309.729,132,268.013,132,241.546,130.407C215.079,128.814,203.862,125.628,198.253,124.035L192.645,122.442" id="my-svg-L_DC3_DC1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_DC3_DC1_0" data-points="W3sieCI6NTE0LjA5Mzc1LCJ5IjoxMjEuODk4MTY3MDA2MTA5OTl9LHsieCI6NDc2LjU5Mzc1LCJ5IjoxMzJ9LHsieCI6MzUxLjQ0NTMxMjUsInkiOjEzMn0seyJ4IjoyMjYuMjk2ODc1LCJ5IjoxMzJ9LHsieCI6MTg4Ljc5Njg3NSwieSI6MTIxLjM0OTM2NjU0NDk4NjA0fV0=" data-look="classic" marker-start="url(#d5dcf1322547f_flowchart-v2-pointStart)" marker-end="url(#d5dcf1322547f_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_DC1_DC2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_DC2_DC3_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_DC3_DC1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="my-svg-flowchart-DC1-0" data-look="classic" transform="translate(117.1484375, 101)"><rect class="basic label-container" style="" x="-71.6484375" y="-27" width="143.296875" height="54"/><g class="label" style="" transform="translate(-41.6484375, -12)"><rect/><foreignObject width="83.296875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>DC-1 Texas</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-DC2-1" data-look="classic" transform="translate(351.4453125, 70)"><rect class="basic label-container" style="" x="-87.6484375" y="-27" width="175.296875" height="54"/><g class="label" style="" transform="translate(-57.6484375, -12)"><rect/><foreignObject width="115.296875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>DC-2 N. Virginia</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-DC3-2" data-look="classic" transform="translate(591.671875, 101)"><rect class="basic label-container" style="" x="-77.578125" y="-27" width="155.15625" height="54"/><g class="label" style="" transform="translate(-47.578125, -12)"><rect/><foreignObject width="95.15625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>DC-3 Arizona</p></span></div></foreignObject></g></g></g></g><g class="node default" id="my-svg-flowchart-FLOORS-17" data-look="classic" transform="translate(803.27734375, 47)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Ops floors: Texas, West Coast, NoVA</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-CORP-19" data-look="classic" transform="translate(1113.27734375, 47)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Corporate network and cloud: telemetry in</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-OTG-21" data-look="classic" transform="translate(1402.72265625, 47)"><rect class="basic label-container" style="" x="-109.4453125" y="-27" width="218.890625" height="54"/><g class="label" style="" transform="translate(-79.4453125, -12)"><rect/><foreignObject width="158.890625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>OT one-way gateways</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-SCIF-25" data-look="classic" transform="translate(1692.16796875, 47)"><rect class="basic label-container" style="" x="-130" y="-39" width="260" height="78"/><g class="label" style="" transform="translate(-100, -24)"><rect/><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>Classified systems in 50 SCIFs</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="my-svg-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="my-svg-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs></svg></div><p class="dg-hint">Wide diagram: scroll sideways on a phone.</p>
+<h2 id="shared-virtualisation-layer">Shared virtualisation layer</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Design</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hypervisor and management</td>
+<td>VMware Cloud Foundation <strong>or equivalent</strong> (Nutanix AHV, Red Hat OpenShift Virtualization). One manager per site, federated view across sites</td>
+<td>Broadcom VCF is about $350–400 per core per year at list, with a 16-core-per-CPU minimum (Redress Compliance, 2026). Keep a second platform qualified to limit lock-in</td>
+</tr>
+<tr>
+<td>Workload domains</td>
+<td>Management, SOC tools, data platform, VDI, CUI/ITAR, OT: separate clusters per site</td>
+<td>The CUI domain has its own admin realm and US-person administrators</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Hyperconverged NVMe for VMs and hot data; S3-compatible object storage for warm and cold</td>
+<td>Object erasure-coded across 3 sites</td>
+</tr>
+<tr>
+<td>Networking</td>
+<td>Spine-leaf per site; micro-segmentation; dedicated DCI</td>
+<td>No route to corporate AD; corporate traffic only through collectors and approved SOAR API paths</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>SOC identity realm (MITRE §8.6) with replicas at all 3 sites; phishing-resistant MFA; PAM</td>
+<td>Break-glass accounts and offline runbooks at every site</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>Kubernetes on the virtualisation layer for pipeline and detection services</td>
+<td>GitOps, from the same repo as detection-as-code</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-resilience">Data resilience</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Placement</th>
+<th>Site-loss behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingest buffer</td>
+<td>Replicated message queue across 3 sites</td>
+<td>No loss; collectors fail over to surviving sites</td>
+</tr>
+<tr>
+<td>Hot search (90 days)</td>
+<td>2 searchable copies, never both in the same site</td>
+<td>Search continues from the surviving copy; re-replicates</td>
+</tr>
+<tr>
+<td>Warm (12 months) and cold (3+ years)</td>
+<td>Object storage erasure-coded across 3 sites</td>
+<td>Readable with one site down</td>
+</tr>
+<tr>
+<td>SOAR, case, TIP, GRC databases</td>
+<td>Primary at one site, asynchronous replicas at the other two</td>
+<td>Failover ≤ 1 h; RPO ≤ 5 min</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Immutable vault at each site plus a monthly offline copy (3-2-1-1-0)</td>
+<td>Recovery from ransomware of the SOC itself</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resilience-targets-by-tier">Resilience targets by tier</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Poor</th>
+<th>Sufficient</th>
+<th>Platinum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sites</td>
+<td>3, minimal headroom</td>
+<td>3; each sized to carry 50% of peak, so any two carry 100%</td>
+<td>3 sized to survive two-site loss at 50% capacity, plus a 4th standby site</td>
+</tr>
+<tr>
+<td>Hot copies</td>
+<td>1 searchable + object</td>
+<td>2 searchable</td>
+<td>3 searchable (one per site)</td>
+</tr>
+<tr>
+<td>Watch RTO after site loss</td>
+<td>4 h, degraded search</td>
+<td>≤ 1 h, full capability</td>
+<td>≤ 15 min, automatic</td>
+</tr>
+<tr>
+<td>RPO</td>
+<td>1 h</td>
+<td>≤ 5 min</td>
+<td>~0 for ingest; ≤ 1 min for tools</td>
+</tr>
+<tr>
+<td>DR test</td>
+<td>Annual tabletop</td>
+<td>Annual live site failover</td>
+<td>Quarterly live failover</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizing-sufficient-tier-estimates">Sizing (sufficient tier, estimates)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Basis</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingest</td>
+<td><a href="05-technology.html">Technology</a></td>
+<td>40 TB/day</td>
+</tr>
+<tr>
+<td>Hot data (90 days)</td>
+<td>40 TB/day × 90 × 0.5 compression/index × 2 copies</td>
+<td>~3.6 PB NVMe</td>
+</tr>
+<tr>
+<td>Warm and cold object</td>
+<td>12 months warm + 3 years cold at ~0.15 compression, ×1.5 erasure overhead</td>
+<td>~10 PB usable, ~15 PB raw</td>
+</tr>
+<tr>
+<td>Data platform nodes</td>
+<td>~1 TB/day per node per copy</td>
+<td>~90</td>
+</tr>
+<tr>
+<td>Pipeline nodes</td>
+<td>Stream processing and queue</td>
+<td>~30</td>
+</tr>
+<tr>
+<td>Tool and management hosts</td>
+<td>SOAR, case, TIP, UEBA, GRC, BAS, management, identity</td>
+<td>~45</td>
+</tr>
+<tr>
+<td>VDI hosts</td>
+<td>~650 users, ~50 per host, N+1 per site</td>
+<td>~27</td>
+</tr>
+<tr>
+<td>Object storage nodes</td>
+<td>~0.5 PB raw each</td>
+<td>~30</td>
+</tr>
+<tr>
+<td><strong>Total servers</strong></td>
+<td></td>
+<td><strong>~220 (~75 per site)</strong></td>
+</tr>
+<tr>
+<td>Licensed cores</td>
+<td>~190 virtualised hosts × 64 cores</td>
+<td>~12,000</td>
+</tr>
+<tr>
+<td>Racks and power</td>
+<td>~10 racks per site at ~15 kW</td>
+<td>~150 kW per site</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cost-included-in-the-cost-model">Cost (included in the cost model)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>$M/yr (sufficient)</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware (~$14M capex over 5 years)</td>
+<td>2.8</td>
+<td>Servers ~$7.7M, object storage ~$2.3M, network and security ~$4M</td>
+</tr>
+<tr>
+<td>Virtualisation licences</td>
+<td>3.0</td>
+<td>~12,000 cores at ~$250 per core net of enterprise discount (list $350–400)</td>
+</tr>
+<tr>
+<td>Hardware support</td>
+<td>2.0</td>
+<td>~15% of capex</td>
+</tr>
+<tr>
+<td>Colocation (3 sites × ~10 racks)</td>
+<td>1.1</td>
+<td>~$3k per rack per month</td>
+</tr>
+<tr>
+<td>Cyber WAN</td>
+<td>1.5</td>
+<td>Dual-carrier DCI between DCs plus links to ops floors and the SCIF cluster</td>
+</tr>
+<tr>
+<td>Backup vault and offline copies</td>
+<td>0.5</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>~11</strong></td>
+<td>Poor ~7, platinum ~16</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>People:</strong> a new <strong>SOC infrastructure</strong> team (virtualisation, storage, network, DC operations) of ~22 FTE at the sufficient tier: 18 enterprise and 4 US-person CUI-domain administrators. Remote hands come from the colocation provider.</p>
+<p><strong>Effect on other components:</strong> SIEM/data-lake software is now licensed for on-prem use, and its line in the cost model drops to $2.5M / $4M / $6M by tier. SaaS-only tools (EDR consoles, email security) stay SaaS; where they hold CUI they must be FedRAMP Moderate or equivalent (DFARS 7012).</p>
+<h2 id="model-differences">Model differences</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Model A</th>
+<th>Model B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ownership</td>
+<td>One infrastructure team runs all 3 sites</td>
+<td>The Global SOC runs the 3 sites; the Government SOC administers the CUI workload domain; the OT SOC administers the OT domain</td>
+</tr>
+<tr>
+<td>Ops floors</td>
+<td>Texas, West Coast, NoVA all on the cyber WAN</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="36-value-stream-maps.html"><small>Previous</small>Value stream maps</a><a href="38-chargeback.html" style="text-align:right"><small>Next</small>Chargeback option</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC operating model canvas</title>
+<meta name="claude:search" content="A one-page Operating Model Canvas for a greenfield, fully in-house Security Operations Centre, laid out for A3 landscape printing. It sets out the value proposition and the POLISM elements: value chain, organisation, locations, information systems, suppliers and management system. Similar to a business model canvas or target operating model one-pager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#555b63,#9aa7a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#c9cdd1,#2c3a3d);--tint:light-dark(#eef5f5,#122023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.38 Inter,system-ui,sans-serif;overflow-x:clip}
+.sheet{max-width:1680px;margin:0 auto;padding:16px max(16px,1.6vw)}
+header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 28px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+h1{font:400 clamp(28px,3vw,44px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
+header p{margin:0;color:var(--mute)}
+header .as{font-size:13px;color:var(--ink)}
+header .as b{color:var(--teal)}
+.grid{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1.15fr);grid-template-areas:"sup loc loc org org vp" "sup vc vc vc vc vp" "sup inf inf mgt mgt vp"}
+section{border:1px solid var(--rule);padding:10px 12px;background:var(--bg)}
+h2{font:700 15px/1.2 Inter,sans-serif;margin:0 0 6px;color:var(--teal)}
+h2 small{font-weight:400;color:var(--mute);font-size:13px}
+h3{font:600 13px/1.3 Inter,sans-serif;margin:8px 0 2px}
+ul{margin:0;padding-left:16px}li{margin:1px 0}
+.sup{grid-area:sup}.loc{grid-area:loc}.org{grid-area:org}.vc{grid-area:vc;background:var(--tint)}.inf{grid-area:inf}.mgt{grid-area:mgt}
+.vp{grid-area:vp;background:var(--teal);color:#fff;border-color:var(--teal)}
+.vp h2,.vp h3{color:#fff}.vp .big{font:400 19px/1.25 "Libre Caslon Text",Georgia,serif;margin:4px 0 10px}
+:root[data-theme=dark] .vp,.vp{color:light-dark(#fff,#0d1416)}
+.vp h2,.vp h3{color:inherit}
+.chain{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:4px 0 8px}
+.step{position:relative;background:var(--bg);border:1px solid var(--rule);padding:8px 14px 8px 10px;margin-right:10px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.step b{display:block;color:var(--teal);font-size:14px}
+.step span{display:block;color:var(--mute);font-size:13px}
+.under{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.under div{border-top:2px solid var(--teal);padding-top:4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+.org .tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0}
+.org .tree div{border:1px solid var(--rule);padding:4px 6px;font-size:13px;line-height:1.25}
+.org .tree .top{grid-column:1/-1;text-align:center;background:var(--tint);font-weight:600}
+.org .tree .sp{background:var(--tint)}
+footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px;border-top:1px solid var(--rule);padding-top:6px}
+.ref{color:var(--mute);font-size:13px}
+.vp .ref{color:inherit;opacity:.85}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"vp vp" "vc vc" "org loc" "inf mgt" "sup sup"}header{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));row-gap:6px}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"vp" "vc" "org" "loc" "inf" "mgt" "sup"}.under,.cols{grid-template-columns:minmax(0,1fr)}.org .tree{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@page{size:A3 landscape;margin:7mm}
+@media print{:root{color-scheme:light}section{padding:5px 8px}.grid{gap:5px}h2{font-size:10.5pt;margin-bottom:3px}h3{margin:4px 0 1px}li{margin:0}header{padding-bottom:6px;margin-bottom:6px}.chain{margin:2px 0 4px}.step{padding:5px 12px 5px 8px}.vp .big{font-size:13pt;margin:2px 0 6px}footer{margin-top:4px;padding-top:4px}body{font-size:8.3pt;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{max-width:none;padding:0}h1{font-size:24pt}.grid{grid-template-columns:1fr 1.15fr 1.15fr 1.15fr 1.15fr 1.15fr;grid-template-areas:"sup loc loc org org vp" "sup vc vc vc vc vp" "sup inf inf mgt mgt vp"}header{grid-template-columns:1.3fr 1fr}.chain{grid-template-columns:repeat(7,1fr)}.under{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr 1fr}.org .tree{grid-template-columns:repeat(4,1fr)}.step span,.ref,footer,.org .tree div,h2 small,header .as{font-size:8pt}}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:10px 14px;border-radius:999px;background:#0b5d63;color:#fff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px #0003" class="noprint">Full site</a><style>@media print{.noprint{display:none}}</style>
+<div class="sheet">
+<header>
+ <div>
+  <h1>Security Operations Centre: operating model canvas</h1>
+  <p>Target state, draft v0.6 (15 Dec 2026). Two models developed in full at three cost tiers: A centralised, B hierarchical. Greenfield, fully in-house SOC for a US multinational, 100k+ employees: R&amp;D, construction, training and government programmes. Format: Campbell, Gutierrez &amp; Lancelott, <i>Operating Model Canvas</i> (POLISM + value proposition).</p>
+ </div>
+ <p class="as"><b>Confirmed:</b> 350k+ endpoints, 50k+ servers, 20k+ cloud accounts; all IT shared, with unknown shadow IT and OT; DoD and civilian work, classified in several BUs; ITAR across BUs; large OT estate (BMS on every site, fuel); 80% of staff in the US (West Coast, Texas, Florida, Washington, Northeast); the SOC owns all cyber security functions, including GRC, IAM operations and firewall operations; ~100 major OT sites plus ~100 BMS-only sites, some isolated with their own power and water treatment; 50 existing SCIFs across the full profile (Secret to TS/SCI and SAP), clustered around DC. <b>Assumed:</b> US-listed (SEC 8-K Item 1.05); ~150 classified systems.</p>
+</header>
+
+<div class="grid">
+
+<section class="sup">
+ <h2>Suppliers <small>inputs and relationships</small></h2>
+ <p class="ref">Every service is delivered by employees, except CTI collection (Mandiant). Suppliers provide technology, intelligence and assurance.</p>
+ <h3>Strategic (few, deep, multi-year)</h3>
+ <ul><li>SIEM / data lake software; virtualisation platform; colocation (3 DCs); cyber WAN carriers</li><li>EDR/XDR vendor</li><li>OT network monitoring vendor</li><li>Cloud providers: org-level telemetry for 20k+ accounts; GovCloud for CUI</li></ul>
+ <h3>Intelligence and sharing</h3>
+ <ul><li>Mandiant: outsourced CTI collection and finished intelligence; internal CTI and hunting contextualise it</li><li>ISACs: ND-ISAC (defence industrial base), IT-ISAC, sector bodies for construction</li><li>Government: DoD DC3 / DIBNet (72-hour reporting), CISA, FBI</li></ul>
+ <h3>Assurance and surge</h3>
+ <ul><li>C3PAO for CMMC Level 2 assessment</li><li>Independent SOC maturity assessment, annual (MITRE S10.2)</li><li>IR retainer kept for surge capacity only, and because cyber insurers usually require one</li><li>Outside breach counsel and forensic-privilege arrangements</li></ul>
+ <h3>Talent pipeline</h3>
+ <ul><li>Training and certification providers (GIAC, OffSec, vendor academies)</li><li>University and veteran programmes (MITRE S4.2)</li></ul>
+ <p class="ref">Tool: supplier matrix (Campbell). MITRE S3.5 explains when to build or buy; here, in-house is a given.</p>
+</section>
+
+<section class="loc">
+ <h2>Locations <small>where the work happens; US only, because of ITAR</small></h2>
+ <div class="cols">
+ <ul>
+  <li><b>Texas.</b> Primary 24x7 ops floor; DC-1; OT hub; existing SCIFs.</li>
+  <li><b>DC cluster (~30 of 50 SCIFs).</b> Government SOC and classified ops centre in an existing SCIF. Runs the CUI and classified watches.</li>
+  <li><b>West Coast.</b> Second floor covering 14:00 to 24:00 ET; R&amp;D and cloud context.</li>
+ </ul>
+ <ul>
+  <li><b>OT sites.</b> Forward teams in Florida, the Northeast and the West. Isolated sites use store-and-forward monitoring and trained local responders.</li>
+  <li><b>The 20% of staff outside the US.</b> Forward responders only, with no ITAR access.</li>
+  
+ </ul>
+ </div>
+ <p class="ref">Tool: locations footprint. SOC-occupied SCIFs by tier: 1 / 2 / 3 of the 50 existing.</p>
+</section>
+
+<section class="org">
+ <h2>Organisation <small>people and structure</small></h2>
+ <div class="tree">
+  <div class="top">SOC Director (reports to CISO; written charter, MITRE S2). Model A: one SOC with Government and OT cells. Model B: Global SOC + Government SOC + OT/Construction SOC.</div>
+  <div>Cyber Defence Ops: 24x7 triage, IR, forensics, malware</div>
+  <div>Threat Intel (contextualisation) &amp; Hunting</div>
+  <div>Detection &amp; Analytics Engineering, data science</div>
+  <div>Offensive &amp; Assurance: red/purple team, BAS</div>
+  <div>Security Engineering: SOC platform, sensors and EDR, data pipelines</div>
+  <div>Vulnerability, Exposure &amp; Asset Discovery</div>
+  <div>Security Services: GRC, IAM ops, network security ops</div>
+  <div>BU security partners and Accreditation (ATO/ATC sign-off)</div>
+  <div class="sp">Government SOC: TS/SCI-cleared; ~150 systems in 50 SCIFs</div>
+  <div class="sp">OT/Construction SOC: ~200 sites, including power and water</div>
+ </div>
+ <ul>
+  <li>Headcount (poor / sufficient / platinum): <b>Model A 456 / 656 / 878 FTE</b>, about $143M / $235M / $354M a year; <b>Model B 461 / 667 / 896 FTE</b>, about $147M / $242M / $366M a year (estimates).</li>
+  <li>Roles follow NICE Framework work roles (NIST SP 800-181r1). Career bands L1 Associate to L5 Head.</li>
+  <li>IAM and firewall admins have no access to SOC tools (separation of duties). Insider-threat analysts are kept separate (MITRE S3.3.3).</li>
+  <li>SOC governance, metrics, training and communications have their own team (MITRE Table 1).</li>
+ </ul>
+</section>
+
+<section class="vc">
+ <h2>Value chain <small>work that delivers the proposition; NIST CSF 2.0 and SP 800-61r3</small></h2>
+ <div class="chain">
+  <div class="step"><b>Know</b><span>Discover shadow IT and OT first, then crown jewels and the threat model (MITRE S1; CSF ID)</span></div>
+  <div class="step"><b>Collect</b><span>Onboard telemetry and measure coverage (MITRE S7)</span></div>
+  <div class="step"><b>Detect</b><span>Detections as code, mapped to ATT&amp;CK (MITRE S8; CSF DE)</span></div>
+  <div class="step"><b>Triage</b><span>24x7 alert monitoring, SOAR enrichment, reports from staff</span></div>
+  <div class="step"><b>Respond</b><span>Investigate, contain, eradicate; forensics and malware analysis (MITRE S5; CSF RS)</span></div>
+  <div class="step"><b>Recover</b><span>Restore service, report to regulators and customers (CSF RC)</span></div>
+  <div class="step"><b>Improve</b><span>Post-incident review, hunting, purple team, BAS (MITRE S11)</span></div>
+ </div>
+ <div class="under">
+  <div><b>Threat intelligence feeds every stage.</b> Intelligence requirements come from BU risk owners (MITRE S6).</div>
+  <div><b>Exposure management.</b> Scan, prioritise and track remediation (MITRE Table 1, VM); work tickets go to IT owners.</div>
+  <div><b>Reporting and disclosure.</b> DFARS 72-hour report, DCSA (NISPOM), agency clauses, SEC materiality support, CIRCIA when in force.</div>
+  <div><b>Communication.</b> Shift handover, BU situation reports, executive and board briefings (MITRE S9).</div>
+ </div>
+ <p class="ref">Tool: value chain map. Shared IT and OT monitoring in one SOC gives faster response (MITRE S3.1.5).</p>
+</section>
+
+<section class="inf">
+ <h2>Information <small>systems and data</small></h2>
+ <div class="cols">
+ <ul>
+  <li>On-prem across 3 DCs (TX, VA, AZ): shared virtualisation layer, cyber WAN; survives loss of any site. SIEM 25 to 60 TB/day; enterprise, CUI and OT domains. Classified stays in its boundaries.</li>
+  <li>SOAR and case management as the system of record (MITRE S8.4 to 8.5)</li>
+  <li>EDR/XDR on 350k endpoints and 50k servers; identity threat detection</li>
+  <li>NDR at egress and data centres; passive OT monitoring with one-way egress; store-and-forward at isolated sites</li>
+  <li>Cloud posture and runtime tooling (CNAPP); email security</li>
+ </ul>
+ <ul>
+  <li>Threat intelligence platform; UEBA; IGA and PAM; GRC platform; firewall policy management</li>
+  <li>Vulnerability scanning, external attack surface management, asset inventory as single source of truth</li>
+  <li>BAS, deception, isolated forensics and malware lab</li>
+  <li>SOC enclave segregated from corporate IT, with PAM and out-of-band communications (MITRE S8.6)</li>
+  <li>Data: ATT&amp;CK coverage map, playbooks, metrics warehouse</li>
+ </ul>
+ </div>
+ <p class="ref">Tool: high-level IT blueprint.</p>
+</section>
+
+<section class="mgt">
+ <h2>Management system <small>planning, performance, risk, people</small></h2>
+ <div class="cols">
+ <ul>
+  <li><b>Governance.</b> SOC charter; CISO-chaired council monthly; quarterly BU risk reviews; internal AO signs ATO/ATC.</li>
+  <li><b>Planning.</b> Annual threat-informed plan, 3-year roadmap, zero-based budget.</li>
+  <li><b>Performance.</b> MTTD, MTTR, ATT&amp;CK coverage, escalation accuracy, telemetry health, analyst load (MITRE S10.3).</li>
+  <li><b>Crisis.</b> Severity matrix linked to enterprise crisis management and the SEC disclosure committee.</li>
+ </ul>
+ <ul>
+  <li><b>Compliance.</b> CMMC, DFARS 7012, NISPOM, ICD 705/503, ITAR, agency ATOs, SEC 1.05, IEC 62443/SP 800-82.</li>
+  <li><b>Improvement.</b> Post-incident reviews; quarterly purple team; annual SOC-CMM or MITRE-based maturity assessment.</li>
+  <li><b>People.</b> NICE-aligned career ladder; protected training time; rotation between ops, hunting and engineering to retain staff (MITRE S4.3).</li>
+ </ul>
+ </div>
+ <p class="ref">Tools: management calendar, scorecard, decision grid.</p>
+</section>
+
+<section class="vp">
+ <h2>Value proposition</h2>
+ <p class="big">Detect, contain and recover from cyber attacks across IT, cloud, OT and government enclaves before they become material business events. Runs 24x7, is measured, and can be audited.</p>
+ <h3>Beneficiaries</h3>
+ <ul><li>Board, CEO, SEC disclosure committee</li><li>CISO, CIO, General Counsel</li><li>BU presidents: R&amp;D, Construction, Training, Government</li><li>Government customers and contracting officers</li><li>Employees, partners, insurers</li></ul>
+ <h3>What they get</h3>
+ <ul><li>One accountable 24x7 defence function</li><li>Protection for intellectual property and export-controlled data</li><li>Clearance and accreditation kept across 50 SCIFs</li><li>Safe OT: BMS, fuel, on-site power and water</li><li>No unknown assets: shadow IT and OT brought under management</li><li>Facts for disclosure decisions within hours, not days</li></ul>
+ <h3>Targets (placeholders)</h3>
+ <ul><li>Critical incidents: detect in under 1 hour, contain in under 4 hours</li><li>Telemetry coverage of crown jewels: 100%</li><li>ATT&amp;CK coverage of priority techniques: 70% or more</li><li>Regulatory reports filed on time: 100%</li></ul>
+ <p class="ref">Mapped to NIST CSF 2.0: Govern, Detect, Respond, Recover.</p>
+</section>
+
+</div>
+
+<footer>
+ <span>Sources: operatingmodelcanvas.com; MITRE, <i>11 Strategies of a World-Class Cybersecurity Operations Center</i> (2022), Strategies 1 to 11; NIST CSF 2.0 (2024); NIST SP 800-61r3 (2025); NIST SP 800-181r1 (NICE); MITRE ATT&amp;CK; 32 CFR Part 170 (CMMC); 32 CFR Part 117 (NISPOM); ICD 705; NIST SP 800-82r3; DFARS 252.204-7012; SEC Form 8-K Item 1.05.</span>
+ <span>Targets and costs are estimates. Full design and cost model: docs/ in the repository.</span>
+</footer>
+</div>
+</body>
+</html>

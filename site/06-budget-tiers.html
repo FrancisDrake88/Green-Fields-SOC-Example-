@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budget tiers · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html" class="on">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html" class="on">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="budget-tiers-poor-sufficient-platinum">Budget tiers: poor, sufficient, platinum</h1>
+<p>Every model is costed at three tiers. The figures are <strong>steady-state annual run cost</strong>. Capital build (ops floors, initial deployment and data migration; no SCIF construction since 50 SCIFs exist) is excluded: allow roughly 30 to 50% of one year's run cost over the first two years (estimate).</p>
+<h2 id="what-each-tier-buys">What each tier buys</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Poor</th>
+<th>Sufficient</th>
+<th>Platinum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intent</td>
+<td>Meets legal and contract minimums; accepts detection gaps</td>
+<td>Target design: MITRE Table 1 at the maturity set in <a href="03-capabilities.html">capabilities</a></td>
+<td>Advanced across Table 1; redundancy everywhere</td>
+</tr>
+<tr>
+<td>24x7 watch</td>
+<td>Minimum 2 seats per pool (MITRE §3.6); heavy reliance on SOAR</td>
+<td>3–4 seats enterprise; 2 per Government pool; 3 OT</td>
+<td>Extra seats; dedicated OT seats per region</td>
+</tr>
+<tr>
+<td>Telemetry</td>
+<td>~25 TB/day; crown jewels, identity, EDR, edge</td>
+<td>~40 TB/day; broad coverage</td>
+<td>~60 TB/day; full coverage</td>
+</tr>
+<tr>
+<td>Shadow IT/OT discovery</td>
+<td>Passive and EASM only</td>
+<td>Active programme with BU attestations</td>
+<td>Continuous, with automated quarantine of unknown assets</td>
+</tr>
+<tr>
+<td>CTI and hunting</td>
+<td>Consumes feeds; ad hoc hunts</td>
+<td>Own PIRs; hunt programme</td>
+<td>Dedicated adversary-tracking cells; classified CTI</td>
+</tr>
+<tr>
+<td>Offensive</td>
+<td>Annual third-party-style pen tests run in-house</td>
+<td>Red + purple team; BAS</td>
+<td>Full-time adversary emulation per BU; OT red team</td>
+</tr>
+<tr>
+<td>Deception, data science</td>
+<td>None</td>
+<td>Targeted</td>
+<td>Enterprise-wide</td>
+</tr>
+<tr>
+<td>Classified monitoring (50 existing SCIFs)</td>
+<td>SOC classified ops centre in 1 DC-cluster SCIF; other SCIFs rely on local ISSO audit review sent to the SOC weekly</td>
+<td>SOC presence in 2 SCIFs (DC cluster + Texas); classified WAN collection from all SCIFs where approved; cleared forward analysts per cluster</td>
+<td>3 SOC SCIFs (adds West Coast); near-real-time collection from all SCIFs; SAP-dedicated cell</td>
+</tr>
+<tr>
+<td>OT sites monitored</td>
+<td>~50 major</td>
+<td>~100 major + ~100 BMS</td>
+<td>All, with redundant links to isolated sites</td>
+</tr>
+<tr>
+<td>BU security partners</td>
+<td>1 BISO per BU; reviews of major projects only</td>
+<td>BISO per BU + project security engineers in every major project</td>
+<td>Embedded engineer per large programme</td>
+</tr>
+<tr>
+<td>Accreditation (ATO/ATC)</td>
+<td>Government ATOs first; internal ATC backlog accepted</td>
+<td>All ATOs and ATCs on cycle</td>
+<td>Continuous ATO with automated evidence</td>
+</tr>
+<tr>
+<td>GRC, IAM ops, network security ops</td>
+<td>Compliance minimum; manual access reviews</td>
+<td>Automated IGA, PAM everywhere; policy-as-code firewalls</td>
+<td>Continuous control monitoring</td>
+</tr>
+<tr>
+<td>Risk accepted</td>
+<td>Slow detection of advanced actors; OT blind spots; key-person risk</td>
+<td>Residual OT and shadow-IT gaps</td>
+<td>Lowest</td>
+</tr>
+<tr>
+<td>CMMC / DCSA fit</td>
+<td>Pass is achievable but fragile; ISSO coverage thin across 50 SCIFs</td>
+<td>Comfortable</td>
+<td>Comfortable, with margin</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="summary-run-cost-usd-millions-per-year-steady-state">Summary (run cost, USD millions per year, steady state)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Poor FTE</th>
+<th>Poor $M/yr</th>
+<th>Sufficient FTE</th>
+<th>Sufficient $M/yr</th>
+<th>Platinum FTE</th>
+<th>Platinum $M/yr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: Centralised, US multi-site</td>
+<td>456</td>
+<td>143</td>
+<td>656</td>
+<td>235</td>
+<td>878</td>
+<td>354</td>
+</tr>
+<tr>
+<td>B: Hierarchical hub and spoke</td>
+<td>461</td>
+<td>147</td>
+<td>667</td>
+<td>242</td>
+<td>896</td>
+<td>366</td>
+</tr>
+<tr>
+<td>C: Coordinating + federated BU SOCs</td>
+<td>496</td>
+<td>164</td>
+<td>712</td>
+<td>269</td>
+<td>955</td>
+<td>405</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="breakdown-by-model-and-tier">Breakdown by model and tier</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Tier</th>
+<th>FTE</th>
+<th>Cleared</th>
+<th>People</th>
+<th>Training</th>
+<th>Technology</th>
+<th>Facilities and SCIF</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Poor</td>
+<td>456</td>
+<td>100</td>
+<td>89</td>
+<td>2.7</td>
+<td>48</td>
+<td>2.4</td>
+<td><strong>143</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td>Sufficient</td>
+<td>656</td>
+<td>142</td>
+<td>147</td>
+<td>7.9</td>
+<td>76</td>
+<td>3.6</td>
+<td><strong>235</strong></td>
+</tr>
+<tr>
+<td>A</td>
+<td>Platinum</td>
+<td>878</td>
+<td>187</td>
+<td>222</td>
+<td>15.8</td>
+<td>111</td>
+<td>5.1</td>
+<td><strong>354</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Poor</td>
+<td>461</td>
+<td>106</td>
+<td>90</td>
+<td>2.8</td>
+<td>51</td>
+<td>3.0</td>
+<td><strong>147</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Sufficient</td>
+<td>667</td>
+<td>153</td>
+<td>150</td>
+<td>8.0</td>
+<td>80</td>
+<td>4.4</td>
+<td><strong>242</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Platinum</td>
+<td>896</td>
+<td>203</td>
+<td>227</td>
+<td>16.1</td>
+<td>117</td>
+<td>6.2</td>
+<td><strong>366</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Poor</td>
+<td>496</td>
+<td>106</td>
+<td>97</td>
+<td>3.0</td>
+<td>61</td>
+<td>4.2</td>
+<td><strong>164</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Sufficient</td>
+<td>712</td>
+<td>153</td>
+<td>159</td>
+<td>8.5</td>
+<td>96</td>
+<td>6.0</td>
+<td><strong>269</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Platinum</td>
+<td>955</td>
+<td>203</td>
+<td>241</td>
+<td>17.2</td>
+<td>139</td>
+<td>8.4</td>
+<td><strong>405</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="key-parameters">Key parameters</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Poor</th>
+<th>Sufficient</th>
+<th>Platinum</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loaded cost per FTE</td>
+<td>$185,000</td>
+<td>$210,000</td>
+<td>$235,000</td>
+<td>BLS median $129,180 (May 2025), seniority and metro uplift, x1.35 overhead</td>
+</tr>
+<tr>
+<td>Cleared-staff premium</td>
+<td>25%</td>
+<td>30%</td>
+<td>35%</td>
+<td>Estimate; rises with TS/SCI share</td>
+</tr>
+<tr>
+<td>SCIFs</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>$0.6M/yr each, amortised</td>
+</tr>
+<tr>
+<td>Data platform software (SIEM/lake, on-prem licence) ($M/yr)</td>
+<td>2.5</td>
+<td>4.0</td>
+<td>6.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>On-prem SOC infrastructure: 3 DCs, virtualisation layer, storage, cyber WAN, colo ($M/yr)</td>
+<td>7.0</td>
+<td>11.0</td>
+<td>16.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>EDR/XDR (400k endpoints+servers) ($M/yr)</td>
+<td>18.0</td>
+<td>22.0</td>
+<td>28.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>NDR + OT monitoring ($M/yr)</td>
+<td>4.0</td>
+<td>10.0</td>
+<td>16.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>IAM, GRC and network security management tooling ($M/yr)</td>
+<td>5.0</td>
+<td>8.0</td>
+<td>12.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>Outsourced CTI: Mandiant intelligence subscription + analyst services (estimate, not a quote) ($M/yr)</td>
+<td>2.0</td>
+<td>3.5</td>
+<td>5.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>Classified enclave monitoring tooling (~150 systems in 50 SCIFs) ($M/yr)</td>
+<td>2.0</td>
+<td>4.0</td>
+<td>6.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>Other tooling (SOAR, TIP, CNAPP, ITDR, VM, EASM, BAS, UEBA, deception) ($M/yr)</td>
+<td>8.0</td>
+<td>14.0</td>
+<td>22.0</td>
+<td>See comment in script</td>
+</tr>
+<tr>
+<td>Tech multiplier by model</td>
+<td>A 1.00</td>
+<td>B 1.05</td>
+<td>C 1.25</td>
+<td>Extra instances and tenants</td>
+</tr>
+</tbody>
+</table></div>
+<p>Change the parameters in <code>model/soc_model.py</code> and re-run <code>python3 model/soc_model.py</code> to update every page.</p><div class="pager"><a href="05-technology.html"><small>Previous</small>Technology and systems</a><a href="09-government-and-ot.html" style="text-align:right"><small>Next</small>Classified and OT design</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

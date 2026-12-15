@@ -13,7 +13,7 @@ nav_order: 11
 One SOC Director keeps single authority. Subordinate SOC leads have operational autonomy.
 
 **Re-test with v0.2 answers:** the Government SOC needs cleared and SCIF-capable elements. Classified work spans several BUs, so the Government SOC is organised by **classification level, not by BU**. It runs two watch pools:
-1. A CUI/ITAR pool on the FedRAMP tenant.
+1. A CUI/ITAR pool in the on-prem CUI enclave.
 2. A classified pool, based in the DC SCIF cluster, covering ~150 accredited systems across 50 existing SCIFs. Collection runs over approved classified networks where they exist; elsewhere local ISSOs run audit reviews. The ISSM stays accountable for each system under 32 CFR 117.
 
 ## Structure

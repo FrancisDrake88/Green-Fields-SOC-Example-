@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classified and OT design · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html" class="on">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html" class="on">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="classified-path-and-otutility-sites">Classified path and OT/utility sites</h1>
+<p>Applies to all models. In Model B it is delivered by the Government SOC and the OT/Construction SOC.</p>
+<h2 id="classified-50-existing-scifs-v05">Classified: 50 existing SCIFs (v0.5)</h2>
+<p><strong>Given (Andrew, 15 Dec 2026):</strong> 50 existing SCIFs across the full profile (collateral Secret/TS, TS/SCI, SAP), clustered around DC. The phased build path in v0.4 is withdrawn: facilities and accesses already exist. The SOC's job is to bring the classified estate under consistent monitoring, response and accreditation.</p>
+<h3 id="estimated-estate">Estimated estate</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cluster</th>
+<th>SCIFs</th>
+<th>Classified systems (~3 per SCIF)</th>
+<th>SOC presence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DC / NoVA / MD</td>
+<td>~30</td>
+<td>~90</td>
+<td>Classified ops centre (all tiers)</td>
+</tr>
+<tr>
+<td>Texas</td>
+<td>6</td>
+<td>~18</td>
+<td>Continuity and second ops position (sufficient and above)</td>
+</tr>
+<tr>
+<td>West Coast</td>
+<td>5</td>
+<td>~15</td>
+<td>Third SOC SCIF (platinum)</td>
+</tr>
+<tr>
+<td>Florida</td>
+<td>4</td>
+<td>~12</td>
+<td>Forward cleared analyst</td>
+</tr>
+<tr>
+<td>Northeast</td>
+<td>3</td>
+<td>~9</td>
+<td>Forward cleared analyst</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>2</td>
+<td>~6</td>
+<td>Remote via ISSO</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>50</strong></td>
+<td><strong>~150</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="operating-pattern">Operating pattern</h3>
+<ul>
+<li><strong>Hub in the DC cluster.</strong> A classified operations centre in an existing SCIF runs the classified watch: 25 FTE at the sufficient tier, about 2–3 seats 24x7.</li>
+<li><strong>Collection.</strong> Logs come over approved classified WANs where they exist; audit-log review by local ISSOs where they do not (DAAPM audit requirements). Tooling is standalone per accreditation boundary, and nothing crosses domains without approval.</li>
+<li><strong>Response.</strong> Cleared IR (16 FTE) is deployable to any cluster. Programme security officers and customer procedures govern each incident; the SOC supplies analysts and evidence.</li>
+<li><strong>Accreditation.</strong> ~150 classified systems on a 3-year cycle, plus ConMon, so Government accreditation rises to 20 FTE and ISSM/ISSO to 25 FTE (<a href="13-accreditation.html">accreditation</a>).</li>
+<li><strong>Insider threat.</strong> NISPOM insider threat programme (32 CFR 117.7(d)) at this scale: 5 cleared analysts working with the ITPSO.</li>
+<li><strong>Workforce.</strong> Mostly TS/SCI; the cleared premium is set at 25 / 30 / 35% by tier.</li>
+</ul>
+<h2 id="ot-and-utility-sites">OT and utility sites</h2>
+<p>Scope (confirmed): <strong>50–100 major OT sites</strong> and <strong>about 100 BMS-only sites</strong>. Some major sites are <strong>isolated</strong> and run their own <strong>power generation and water treatment</strong>.</p>
+<h3 id="site-classes">Site classes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Count</th>
+<th>Examples</th>
+<th>Monitoring pattern</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Major, connected</td>
+<td>~60 (estimate)</td>
+<td>Plants, large job sites, fuel</td>
+<td>Passive sensor at Purdue levels 1–3; one-way egress to the OT SOC; 24x7 alerting</td>
+<td>OT SOC remote, plus forward team</td>
+</tr>
+<tr>
+<td>Major, isolated</td>
+<td>~15 (estimate: 10 LEO satellite, 5 cellular; 3 effectively air-gapped)</td>
+<td>Remote sites with power and water treatment</td>
+<td>Local sensor with on-site storage and <strong>store-and-forward</strong> over satellite or cellular; local alarm panel; periodic full collection</td>
+<td>Trained site OT engineer as first responder; fly-away team; local manual fallback</td>
+</tr>
+<tr>
+<td>BMS-only</td>
+<td>~100</td>
+<td>Offices, campuses</td>
+<td>Lightweight sensor or BMS vendor logs via gateway; business-hours triage, 24x7 for critical alarms</td>
+<td>Remote; facilities team on site</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li><strong>Safety first.</strong> Containment on OT needs the site operator's agreement. Playbooks follow NIST SP 800-82r3 and ISA/IEC 62443.</li>
+<li><strong>Water treatment.</strong> Estimated: no site is a community water system, so SDWA §1433 (AWIA 2018) does not apply. Follow EPA/CISA water-sector guidance anyway.</li>
+<li><strong>Power generation.</strong> Estimated: generation is islanded and not part of the bulk electric system, so NERC CIP does not apply.</li>
+<li><strong>Discovery first.</strong> Passive asset discovery at every major site in Phase 1; no active scanning without the asset owner.</li>
+<li><strong>Disconnected operations.</strong> Isolated sites must be able to detect, alarm and recover without the SOC. They keep a local copy of their playbooks and offline backups of configurations.</li>
+</ul>
+<h3 id="headcount-effect-model-b-sufficient-tier">Headcount effect (Model B, sufficient tier)</h3>
+<p>OT/Construction SOC: 30 OT engineering and site-support staff, enough for a forward team per region plus isolated-site rotation, and 12 OT incident responders. Figures are in <a href="11-model-b-hierarchical.html">Model B</a>.</p><div class="pager"><a href="06-budget-tiers.html"><small>Previous</small>Budget tiers</a><a href="13-accreditation.html" style="text-align:right"><small>Next</small>Accreditation (ATO/ATC)</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

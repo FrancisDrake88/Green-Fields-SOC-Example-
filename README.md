@@ -52,3 +52,9 @@ Unknown quantities are estimated from the enterprise's size and logged in [`docs
 1. Operating Model Canvas (Campbell, Gutierrez, Lancelott 2017): value proposition plus POLISM (Processes, Organisation, Locations, Information, Suppliers, Management system).
 2. MITRE *11 Strategies of a World-Class Cybersecurity Operations Center* (2022) for SOC models, functions, staffing and tooling.
 3. NIST CSF 2.0, NIST SP 800-61r3, NICE Framework, MITRE ATT&CK for capability, process and workforce mapping.
+
+## Website and pitch
+
+- `site/`: full phone-friendly website built from `docs/` (`python3 model/build_site.py --mmdc <path to mmdc>`). Open `site/index.html`.
+- `docs/pitch/index.html`: five Cs executive pitch (Context, Challenge, Choices, Cost, Commitment).
+- `model/project_demand.py`: FTE needed for new BU projects by volume, tier and complexity; writes into the chargeback page.

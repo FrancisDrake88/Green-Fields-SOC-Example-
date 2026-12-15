@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOC investment pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b);--warn:light-dark(#9a4a12,#f0a46b)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 24px}
+.kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font:700 clamp(30px,8vw,46px)/1.1 "Libre Caslon Text",Georgia,serif;margin:10px 0 14px;text-wrap:balance}
+.lede{font-size:18px;color:var(--mute);margin:0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-weight:500;font-size:15px;background:var(--card)}
+nav a b{color:var(--acc)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.num{font:700 15px Inter;color:var(--acc);letter-spacing:.08em}
+h2{font:700 clamp(24px,6.5vw,32px)/1.15 "Libre Caslon Text",Georgia,serif;margin:4px 0 6px}
+.claim{font-size:18px;font-weight:600;margin:0 0 16px;text-wrap:pretty}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:0 0 14px}li{margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat .v{font:700 26px/1.1 Inter;color:var(--acc);font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--mute);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--acc2);color:var(--acc);margin-bottom:8px}
+.tag.no{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.bars{margin:18px 0}
+.row{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;margin:0 0 10px;font-size:14px}
+.row .k{color:var(--mute)}
+.track{position:relative;height:30px}
+.bar{height:14px;border-radius:4px;background:var(--acc)}
+.bar.b{background:color-mix(in srgb,var(--acc) 55%,transparent);margin-top:2px}
+.bv{font-size:13px;font-variant-numeric:tabular-nums;color:var(--fg);margin-top:2px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);vertical-align:-1px;margin-right:6px}
+.legend i.b{background:color-mix(in srgb,var(--acc) 55%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:8px 0 14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.ask{counter-reset:a;list-style:none;padding:0}
+.ask li{counter-increment:a;position:relative;padding:14px 14px 14px 52px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.ask li::before{content:counter(a);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.ask b{display:block}
+.note{font-size:13px;color:var(--mute)}
+.callout{border-left:3px solid var(--warn);padding:4px 0 4px 14px;margin:16px 0;font-size:15px}
+.refs{font-size:13px;color:var(--mute)}.refs li{margin:0 0 6px}
+a{color:var(--acc)}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.top{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}.row{grid-template-columns:120px 1fr}}
+@media print{nav,.top{display:none}section{break-inside:avoid-page}body{background:#fff;color:#000}}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:10px 14px;border-radius:999px;background:#0b5d63;color:#fff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px #0003" class="noprint">Full site</a><style>@media print{.noprint{display:none}}</style>
+<div class="wrap">
+<header>
+  <div class="kick">Board / C-suite pitch · Draft v0.1 · Dec 2026</div>
+  <h1>Build an in-house Security Operations Centre</h1>
+  <p class="lede">One SOC to see, decide on and contain cyber risk across 350k endpoints, government programmes and 175 operational sites. Five points: context, challenge, choices, cost, commitment.</p>
+  <nav aria-label="Sections">
+    <a href="#context"><b>1</b>Context</a><a href="#challenge"><b>2</b>Challenge</a><a href="#choices"><b>3</b>Choices</a><a href="#cost"><b>4</b>Cost</a><a href="#commitment"><b>5</b>Commitment</a>
+  </nav>
+</header>
+
+<main>
+<section id="context">
+  <div class="num">1 · CONTEXT</div>
+  <h2>Where we are</h2>
+  <p class="claim">We are a large US defence and government contractor with a digital estate that has outgrown ad hoc security.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">100k+</div><div class="l">employees, 80% US</div></div>
+    <div class="stat"><div class="v">350k</div><div class="l">endpoints, plus 50k servers</div></div>
+    <div class="stat"><div class="v">20k</div><div class="l">cloud accounts</div></div>
+    <div class="stat"><div class="v">~175</div><div class="l">OT and building-system sites</div></div>
+  </div>
+  <ul>
+    <li>DoD and civilian government work, some of it classified, across 50 SCIFs. ITAR applies across all business units.</li>
+    <li>R&amp;D, construction and training businesses share one IT estate. The amount of shadow IT and OT is unknown.</li>
+    <li>Some sites are isolated and run their own power and water treatment.</li>
+  </ul>
+</section>
+
+<section id="challenge">
+  <div class="num">2 · CHALLENGE</div>
+  <h2>Why act now</h2>
+  <p class="claim">Regulators and customers now set fixed reporting deadlines. We can't meet them without a function that watches and responds around the clock.</p>
+  <div class="card"><span class="tag">72 hours</span><h3>DoD cyber incident reporting</h3><p>DFARS 252.204-7012 sets a 72-hour deadline for reporting incidents involving covered defence information.</p></div>
+  <div class="card"><span class="tag">4 business days</span><h3>SEC material incident disclosure</h3><p>Form 8-K Item 1.05 must be filed within 4 business days of deciding an incident is material.</p></div>
+  <div class="card"><span class="tag">Contract eligibility</span><h3>CMMC Phase 2 from 10 Nov 2026</h3><p>A Level 2 third-party assessment is now a condition of winning DoD contracts that involve CUI. Incident response and audit controls are assessed.</p></div>
+  <div class="card"><span class="tag">Unknown exposure</span><h3>We can't protect what we can't see</h3><p>Shadow IT and OT across 175 sites, some of them isolated and running safety-critical utilities.</p></div>
+  <p class="callout">Without a SOC, every serious incident is handled ad hoc. That means slower containment, a higher chance of missing a reporting deadline, and weaker evidence for CMMC and SEC.</p>
+</section>
+
+<section id="choices">
+  <div class="num">3 · CHOICES</div>
+  <h2>Two viable designs</h2>
+  <p class="claim">Both models run every cyber function in-house. They differ in where authority and analysts sit, not in what is covered.</p>
+  <div class="card"><span class="tag">Model A</span><h3>Centralised</h3><p>One SOC with a primary and a secondary operations floor. Government and OT are specialist teams inside it. Simplest command, lowest cost, one data platform.</p></div>
+  <div class="card"><span class="tag">Model B</span><h3>Hierarchical</h3><p>A central SOC sets direction and runs the platform. Subordinate SOCs for Government (cleared) and OT sit under it. Clearer separation for classified work, at slightly higher cost.</p></div>
+  <div class="card"><span class="tag no">Rejected</span><h3>Model C: federated BU SOCs</h3><p>About $35M a year more than A. With shared IT, it blurs who owns each asset (MITRE §3.3.8).</p></div>
+  <p>Each model is priced at three funding tiers:</p>
+  <ul>
+    <li><b>Poor:</b> follow-the-sun cover with gaps, top-secret only, priority OT sites.</li>
+    <li><b>Sufficient:</b> full 24x7, TS/SCI plus SAP, all major OT sites.</li>
+    <li><b>Platinum:</b> deeper hunting, red team and full OT coverage.</li>
+  </ul>
+</section>
+
+<section id="cost">
+  <div class="num">4 · COST</div>
+  <h2>What it costs</h2>
+  <p class="claim">About $235–242M a year at the sufficient tier. The funding tier moves the cost far more than the choice of model does.</p>
+  <div class="bars" role="img" aria-label="Annual run cost by tier: Model A 143, 235, 354 million; Model B 147, 242, 366 million">
+    <div class="row"><div class="k">Poor</div><div><div class="bar" style="width:39%"></div><div class="bar b" style="width:40%"></div><div class="bv">A $143M · B $147M</div></div></div>
+    <div class="row"><div class="k">Sufficient</div><div><div class="bar" style="width:64%"></div><div class="bar b" style="width:66%"></div><div class="bv">A $235M · B $242M</div></div></div>
+    <div class="row"><div class="k">Platinum</div><div><div class="bar" style="width:97%"></div><div class="bar b" style="width:100%"></div><div class="bv">A $354M · B $366M</div></div></div>
+    <div class="legend"><span><i></i>Model A</span><span><i class="b"></i>Model B</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Annual, sufficient tier</th><th>Model A</th><th>Model B</th></tr></thead>
+    <tbody>
+      <tr><td>Staff (FTE)</td><td>656</td><td>667</td></tr>
+      <tr><td>Total run cost</td><td>$235M</td><td>$242M</td></tr>
+      <tr><td>Of which: 3-site on-prem infrastructure</td><td colspan="2" style="text-align:right">~$11M</td></tr>
+      <tr><td>Offset: BU project chargeback (option)</td><td colspan="2" style="text-align:right">~$22M</td></tr>
+    </tbody>
+  </table>
+  <p class="note">These are estimates from the project's cost model, using loaded salaries of $185–235k per FTE with a 25–35% premium for cleared staff. They are not quotes. Chargeback covers project work only; incidents and monitoring are never charged to BUs.</p>
+</section>
+
+<section id="commitment">
+  <div class="num">5 · COMMITMENT</div>
+  <h2>What we need from you</h2>
+  <p class="claim">Five decisions, so that hiring and building can start next quarter.</p>
+  <ol class="ask">
+    <li><b>Choose Model A or B</b>Both are fully designed; the decision turns on how separate we want classified operations to be.</li>
+    <li><b>Choose the funding tier</b>We advise the sufficient tier as the minimum that meets the 72-hour, 4-business-day and CMMC obligations.</li>
+    <li><b>Give the SOC containment authority</b>Pre-approve the SOC to isolate hosts and accounts and to cut network links without waiting for the business.</li>
+    <li><b>Set the risk appetite</b>Define the "acceptable" level that incident response works down to, and who accepts the remaining risk.</li>
+    <li><b>Approve phasing and funding</b>Foundation in months 0–12, full 24x7 and Government in months 12–24, and all OT sites and maturity in months 24–36. Decide central funding versus chargeback.</li>
+  </ol>
+</section>
+
+<section id="refs">
+  <div class="num">SOURCES</div>
+  <ul class="refs">
+    <li>MITRE, <a href="https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center">11 Strategies of a World-Class Cybersecurity Operations Center</a> (2022), §3.3, §3.6.</li>
+    <li><a href="https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.">DFARS 252.204-7012</a>: 72-hour reporting.</li>
+    <li><a href="https://www.sec.gov/files/form8-k.pdf">SEC Form 8-K</a>, Item 1.05.</li>
+    <li><a href="https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170">32 CFR Part 170</a>: CMMC programme.</li>
+    <li>Full design, cost model and assumptions: <a href="https://github.com/FrancisDrake88/Green-Fields-SOC-Example-">project repository</a>.</li>
+  </ul>
+</section>
+</main>
+<footer>Draft for discussion. All figures are estimates. <a class="top" href="#">Back to top ↑</a></footer>
+</div>
+</body>
+</html>
