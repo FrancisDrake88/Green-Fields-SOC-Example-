@@ -31,23 +31,23 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 440 | 132 | 638 | 218 | 858 | 330 |
-| B: Hierarchical hub and spoke | 445 | 136 | 649 | 225 | 876 | 342 |
-| C: Coordinating + federated BU SOCs | 483 | 152 | 698 | 250 | 940 | 379 |
+| A: Centralised, US multi-site | 439 | 134 | 634 | 221 | 851 | 333 |
+| B: Hierarchical hub and spoke | 444 | 138 | 645 | 228 | 869 | 345 |
+| C: Coordinating + federated BU SOCs | 480 | 154 | 691 | 253 | 929 | 382 |
 
 ## Breakdown by model and tier
 
 | Model | Tier | FTE | Cleared | People | Training | Technology | Facilities and SCIF | Total |
 |---|---|---|---|---|---|---|---|---|
-| A | Poor | 440 | 97 | 86 | 2.6 | 41 | 2.4 | **132** |
-| A | Sufficient | 638 | 139 | 143 | 7.7 | 64 | 3.6 | **218** |
-| A | Platinum | 858 | 184 | 217 | 15.4 | 93 | 5.1 | **330** |
-| B | Poor | 445 | 103 | 87 | 2.7 | 43 | 3.0 | **136** |
-| B | Sufficient | 649 | 150 | 146 | 7.8 | 67 | 4.4 | **225** |
-| B | Platinum | 876 | 200 | 222 | 15.8 | 98 | 6.2 | **342** |
-| C | Poor | 483 | 103 | 94 | 2.9 | 51 | 4.2 | **152** |
-| C | Sufficient | 698 | 150 | 156 | 8.4 | 80 | 6.0 | **250** |
-| C | Platinum | 940 | 200 | 237 | 16.9 | 116 | 8.4 | **379** |
+| A | Poor | 439 | 97 | 86 | 2.6 | 43 | 2.4 | **134** |
+| A | Sufficient | 634 | 138 | 142 | 7.6 | 68 | 3.6 | **221** |
+| A | Platinum | 851 | 182 | 215 | 15.3 | 98 | 5.1 | **333** |
+| B | Poor | 444 | 103 | 87 | 2.7 | 45 | 3.0 | **138** |
+| B | Sufficient | 645 | 149 | 145 | 7.7 | 71 | 4.4 | **228** |
+| B | Platinum | 869 | 198 | 221 | 15.6 | 103 | 6.2 | **345** |
+| C | Poor | 480 | 103 | 94 | 2.9 | 54 | 4.2 | **154** |
+| C | Sufficient | 691 | 149 | 154 | 8.3 | 84 | 6.0 | **253** |
+| C | Platinum | 929 | 198 | 235 | 16.7 | 122 | 8.4 | **382** |
 
 ## Key parameters
 
@@ -60,6 +60,7 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 | EDR/XDR (400k endpoints+servers) ($M/yr) | 18.0 | 22.0 | 28.0 | See comment in script |
 | NDR + OT monitoring ($M/yr) | 4.0 | 10.0 | 16.0 | See comment in script |
 | IAM, GRC and network security management tooling ($M/yr) | 5.0 | 8.0 | 12.0 | See comment in script |
+| Outsourced CTI: Mandiant intelligence subscription + analyst services (estimate, not a quote) ($M/yr) | 2.0 | 3.5 | 5.0 | See comment in script |
 | Classified enclave monitoring tooling (~150 systems in 50 SCIFs) ($M/yr) | 2.0 | 4.0 | 6.0 | See comment in script |
 | Other tooling (SOAR, TIP, CNAPP, ITDR, VM, EASM, BAS, UEBA, deception) ($M/yr) | 8.0 | 14.0 | 22.0 | See comment in script |
 | Tech multiplier by model | A 1.00 | B 1.05 | C 1.25 | Extra instances and tenants |

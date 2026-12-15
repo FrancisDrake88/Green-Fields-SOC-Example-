@@ -26,6 +26,7 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | A12 | Estimated parameters | Estimated | Non-US footprint, FCL, isolated sites, transfers and more: see the [estimates table](08-open-questions.md) | Logged per item |
 | A13 | Accreditation | Confirmed | Internal ATO/ATC sign-off (RMF); package preparation for government AOs | ~25 FTE ([accreditation](13-accreditation.md)) |
 | A14 | Options | Confirmed | Develop A and B; C rejected | [Comparison](20-comparison.md) |
+| A15 | CTI sourcing | Confirmed | **CTI collection and finished intelligence outsourced to Mandiant.** Internal CTI (PIRs, contextualisation, fusion with internal telemetry, sharing) and threat hunting stay in-house | Internal CTI ~40% smaller; hunting +2; ~$3.5M/yr subscription (estimate) |
 | A8 | Budget | Confirmed | Cost each model at **poor / sufficient / platinum** tiers | [Budget tiers](06-budget-tiers.md) |
 | A9 | US-listed public company | Assumed | SEC 8-K Item 1.05 applies | Disclosure process |
 

@@ -9,3 +9,5 @@ aux_links:
 footer_content: "Draft. Sources listed on each page and in References."
 exclude:
   - canvas/README.md
+mermaid:
+  version: "10.9.1"

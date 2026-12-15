@@ -19,8 +19,8 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | C7 | Malware analysis | RS.AN | I | Static and dynamic analysis; DC3 submission |
 | C8 | Fly-away incident response | RS.MA | I | Deployable kits for construction sites, labs and training centres |
 | **CTI, hunting and analytics** |||||
-| C9 | CTI collection, processing and fusion | ID.RA-02 | A | TIP integrated with SIEM, SOAR and EDR |
-| C10 | CTI analysis and production | ID.RA-03 | A | Priority intelligence requirements per BU; adversary profiles for DIB-targeting groups |
+| C9 | CTI collection, processing and fusion | ID.RA-02 | A | **Collection outsourced to Mandiant**; the internal team fuses it with internal telemetry in the TIP, integrated with SIEM, SOAR and EDR |
+| C10 | CTI analysis and production | ID.RA-03 | A | Mandiant supplies finished intelligence; the internal team owns PIRs per BU and turns external intelligence into enterprise-specific assessments, detections and hunt hypotheses |
 | C11 | CTI sharing and distribution | ID.RA-02 | I | ND-ISAC, DIBNet, CISA, TLP-governed |
 | C12 | Threat hunting | DE.AE | A | Hypothesis-driven, ATT&CK-mapped hunts; results become detections |
 | C13 | Sensor and analytics tuning | DE.CM | A | Detection lifecycle with false-positive budget |

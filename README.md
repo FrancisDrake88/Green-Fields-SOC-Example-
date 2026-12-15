@@ -21,8 +21,13 @@ Status: **draft v0.5**. Models A and B both developed in full at poor / sufficie
 | [`docs/12-model-c-federated.md`](docs/12-model-c-federated.md) | Model C: coordinating SOC with federated BU SOCs (rejected) |
 | [`docs/13-accreditation.md`](docs/13-accreditation.md) | ATO/ATC accreditation function |
 | [`docs/20-comparison.md`](docs/20-comparison.md) | How A and B differ; characteristics profile |
+| [`docs/30-functional-view.md`](docs/30-functional-view.md) | Functions, interaction map, handoff matrix |
+| [`docs/31-workflow-ingestion.md`](docs/31-workflow-ingestion.md) … [`34`](docs/34-workflow-bu-project.md) | Workflows: ingestion, 24x7 monitoring, incident response, new BU project (swimlanes, queues, SLAs) |
+| [`docs/35-tech-map.md`](docs/35-tech-map.md) | Tech map: architecture, data flows, tool-to-function map |
+| [`docs/36-value-stream-maps.md`](docs/36-value-stream-maps.md) | Lean value stream maps for the four workflows ([A3 PDF](docs/vsm/soc-value-stream-maps-A3.pdf)) |
 | [`docs/08-open-questions.md`](docs/08-open-questions.md) | Questions to close |
 | [`docs/references.md`](docs/references.md) | Sources |
+| [`model/vsm.py`](model/vsm.py) | Value stream map generator (SVG + A3 print page) |
 | [`model/soc_model.py`](model/soc_model.py) | Parametric headcount and cost model; run `python3 model/soc_model.py` to regenerate the tables |
 
 ## Website

@@ -17,7 +17,7 @@ FUNCS = [  # key, label, poor multiplier, platinum multiplier
     ("ir", "Incident response (T2-T3)", 0.7, 1.3),
     ("mim", "Major incident management", 0.7, 1.3),
     ("fm", "Forensics and malware", 0.5, 1.4),
-    ("cti", "Cyber threat intelligence", 0.5, 1.5),
+    ("cti", "Threat intelligence contextualisation (collection outsourced)", 0.5, 1.5),
     ("hunt", "Threat hunting", 0.33, 1.6),
     ("det", "Detection engineering and data science", 0.7, 1.4),
     ("off", "Offensive and assurance (red, purple, BAS)", 0.4, 1.6),
@@ -40,8 +40,8 @@ MODELS = {
     "A": {
         "name": "Centralised, US multi-site",
         "units": {
-            "Core": [13, 11, 40, 30, 6, 11, 13, 13, 24, 19, 8, 3, 31, 24, 18, 14, 0, 30, 35, 25, 20, 12],
-            "Government cell": [2, 2, 25, 16, 2, 3, 4, 3, 3, 3, 5, 1, 4, 4, 3, 3, 0, 25, 4, 3, 4, 20],
+            "Core": [13, 11, 40, 30, 6, 11, 8, 15, 24, 19, 8, 3, 31, 24, 18, 14, 0, 30, 35, 25, 20, 12],
+            "Government cell": [2, 2, 25, 16, 2, 3, 3, 3, 3, 3, 5, 1, 4, 4, 3, 3, 0, 25, 4, 3, 4, 20],
             "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 6, 2, 28, 3, 2, 6, 6, 2],
         },
         "cleared": ["Government cell"],
@@ -50,8 +50,8 @@ MODELS = {
     "B": {
         "name": "Hierarchical hub and spoke",
         "units": {
-            "Global SOC": [12, 10, 40, 30, 6, 10, 12, 12, 22, 18, 8, 3, 30, 22, 18, 14, 0, 30, 35, 25, 20, 12],
-            "Government SOC": [4, 4, 25, 16, 2, 4, 5, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20],
+            "Global SOC": [12, 10, 40, 30, 6, 10, 7, 14, 22, 18, 8, 3, 30, 22, 18, 14, 0, 30, 35, 25, 20, 12],
+            "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20],
             "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 3, 6, 2, 30, 3, 2, 6, 6, 2],
         },
         "cleared": ["Government SOC"],
@@ -60,9 +60,9 @@ MODELS = {
     "C": {
         "name": "Coordinating + federated BU SOCs",
         "units": {
-            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 8, 6, 4, 10, 3, 2, 4, 6, 2, 4, 0, 14, 20, 10, 4, 6],
-            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 6, 8, 14, 3, 5, 1, 18, 12, 12, 8, 0, 8, 15, 10, 10, 6],
-            "Government SOC": [4, 4, 25, 16, 2, 4, 5, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20],
+            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 4, 6, 4, 10, 3, 2, 4, 6, 2, 4, 0, 14, 20, 10, 4, 6],
+            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 4, 8, 14, 3, 5, 1, 18, 12, 12, 8, 0, 8, 15, 10, 10, 6],
+            "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20],
             "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 6, 8, 3, 32, 4, 3, 8, 8, 3],
             "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 3, 3, 2, 0, 3, 3, 3, 4, 1],
         },
@@ -91,6 +91,7 @@ TECH = {
     "EDR/XDR (400k endpoints+servers)": (18.0, 22.0, 28.0),  # $45 / $55 / $70 per asset
     "NDR + OT monitoring": (4.0, 10.0, 16.0),          # enterprise NDR ~$3M + OT: poor 50 major; suff 75 major @~$60k + 100 BMS @~$15k + ~$0.5M backhaul for 15 isolated sites; plat higher spec
     "IAM, GRC and network security management tooling": (5.0, 8.0, 12.0),
+    "Outsourced CTI: Mandiant intelligence subscription + analyst services (estimate, not a quote)": (2.0, 3.5, 5.0),
     "Classified enclave monitoring tooling (~150 systems in 50 SCIFs)": (2.0, 4.0, 6.0),  # IGA, PAM, GRC platform, firewall policy mgmt; excludes firewall hardware
     "Other tooling (SOAR, TIP, CNAPP, ITDR, VM, EASM, BAS, UEBA, deception)": (8.0, 14.0, 22.0),
 }
