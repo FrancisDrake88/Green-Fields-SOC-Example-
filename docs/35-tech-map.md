@@ -5,7 +5,7 @@ nav_order: 35
 
 # Tech map
 
-Vendor-neutral. Component detail and sizing are in [technology](05-technology.md). Shown at the sufficient tier for both models; [model differences](#model-differences) are below.
+Vendor-neutral. Component detail and sizing are in [technology](05-technology.md); data centres, the virtualisation layer and the cyber WAN are in [SOC infrastructure](37-soc-infrastructure.md). Shown at the sufficient tier for both models; [model differences](#model-differences) are below.
 
 ## Architecture and data flow
 
@@ -32,9 +32,9 @@ flowchart LR
     P2["Enrichment: asset inventory, identity, CTI, geo"]
     P3["Tiering: hot, warm, cold"]
   end
-  subgraph PLAT["Data platform (partitioned)"]
-    D1["Commercial tenant"]
-    D2["FedRAMP / GovCloud tenant: CUI, ITAR"]
+  subgraph PLAT["Data platform: on-prem, 3 data centres"]
+    D1["Enterprise domain"]
+    D2["CUI/ITAR domain"]
     D3["OT partition"]
   end
   subgraph ANA["Analytics"]
@@ -109,7 +109,7 @@ flowchart TB
 | NDR | F10 | F01, F02, F04 | Ingestion, Monitoring, IR |
 | Passive OT sensors, one-way gateway, store-and-forward | F12 / F10 | F12, F02 | Ingestion, Monitoring, IR, BU project (sites) |
 | Pipeline (routing, OCSF, enrichment) | F11 | F05, F09 | Ingestion |
-| SIEM / data lake (3 partitions) | F09 | F01–F07 | All |
+| SIEM / data lake (on-prem, 3 DCs, 3 workload domains) | F09 | F01–F07 | All |
 | SOAR | F09 | F01, F02 | Monitoring, IR |
 | Case management | F09 | F01, F02, F07 | Monitoring, IR |
 | TIP (ingests Mandiant intelligence via API) | F03 | F05, F04, F02 | Monitoring, IR |
@@ -145,6 +145,6 @@ flowchart TB
 
 | | Model A | Model B |
 |---|---|---|
-| Platform | One platform, three partitions, one admin team | Same platform; Government and OT SOCs administer their own partitions; Global owns the core and licensing |
+| Platform | One on-prem platform across 3 DCs, three workload domains, one admin team | Same platform; Government and OT SOCs administer their own partitions; Global owns the core and licensing |
 | SOAR playbooks | One library | Shared library plus unit-specific playbooks, tenant-scoped |
 | Case management | One instance; Gov cases restricted by attribute | One instance, separate workspaces per SOC |

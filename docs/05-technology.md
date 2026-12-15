@@ -32,7 +32,7 @@ Vendor-neutral. The same stack serves all models; [model pages](02-model-selecti
 ## Design principles
 
 0. **Classified systems are monitored inside their accredited boundary** with standalone tooling, operated by cleared Government SOC staff. Data does not leave except through approved transfer.
-1. **One data platform, logically partitioned.** Government CUI telemetry goes to a FedRAMP Moderate (or equivalent) tenant in a US-only region, accessible only to US persons. Everything else goes to the commercial tenant. Search runs across both, controlled by access policy.
+1. **On-prem data platform across three data centres** on a shared virtualisation layer ([SOC infrastructure](37-soc-infrastructure.md)). It is partitioned into workload domains: enterprise, CUI/ITAR (US-person admins) and OT. SaaS-only tools that hold CUI must be FedRAMP Moderate or equivalent.
 2. **Detection-as-code.** Rules live in git, are tested in CI against emulation data, and are mapped to ATT&CK.
 3. **Tiered retention.** Indicative: 90 days hot, 12 months warm, 3+ years cold/archive. CUI forensic images are kept for at least 90 days (DFARS 7012(e)). Contract terms may extend this.
 4. **Automate before hiring.** Run SOAR enrichment on every alert. Pre-approved containment for commodity incidents (MITRE §8.5).

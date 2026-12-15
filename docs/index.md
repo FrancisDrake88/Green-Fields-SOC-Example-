@@ -10,8 +10,8 @@ Draft v0.5, 15 December 2026. Assumes 50 existing SCIFs across the full classifi
 ## Bottom line
 
 - **Two models, each developed in full at three cost tiers** (poor, sufficient, platinum):
-  - **[Model A, centralised](10-model-a-centralised.md):** one SOC organisation with cleared Government and OT cells. 439 / 634 / 851 FTE.
-  - **[Model B, hierarchical](11-model-b-hierarchical.md):** a Global SOC with a cleared Government SOC (across 50 existing SCIFs) and an OT/Construction SOC under it. 444 / 645 / 869 FTE.
+  - **[Model A, centralised](10-model-a-centralised.md):** one SOC organisation with cleared Government and OT cells. 456 / 656 / 878 FTE.
+  - **[Model B, hierarchical](11-model-b-hierarchical.md):** a Global SOC with a cleared Government SOC (across 50 existing SCIFs) and an OT/Construction SOC under it. 461 / 667 / 896 FTE.
 - **Tier drives cost far more than model.** Within a tier, A and B differ by about 3%. See the table below and [how they differ](20-comparison.md).
 - **Model C, federated, is rejected.** IT is shared, it costs the most, and it has the weakest authority.
 - **US-only SOC** because of ITAR across the BUs. 24x7 from Texas, NoVA and the West Coast.
@@ -21,9 +21,9 @@ Draft v0.5, 15 December 2026. Assumes 50 existing SCIFs across the full classifi
 <!-- BEGIN:summary -->
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 439 | 134 | 634 | 221 | 851 | 333 |
-| B: Hierarchical hub and spoke | 444 | 138 | 645 | 228 | 869 | 345 |
-| C: Coordinating + federated BU SOCs | 480 | 154 | 691 | 253 | 929 | 382 |
+| A: Centralised, US multi-site | 456 | 143 | 656 | 235 | 878 | 354 |
+| B: Hierarchical hub and spoke | 461 | 147 | 667 | 242 | 896 | 366 |
+| C: Coordinating + federated BU SOCs | 496 | 164 | 712 | 269 | 955 | 405 |
 <!-- END:summary -->
 
 All figures are estimates from the parametric model in `model/soc_model.py`. See [budget tiers](06-budget-tiers.md) for what each tier buys.
@@ -33,5 +33,5 @@ All figures are estimates from the parametric model in `model/soc_model.py`. See
 1. [A3 Operating Model Canvas](canvas/): print landscape on A3.
 2. Building blocks: [assumptions](01-assumptions.md), [model selection](02-model-selection.md), [capabilities](03-capabilities.md), [roles and levels](04-roles-and-levels.md), [technology](05-technology.md), [budget tiers](06-budget-tiers.md), [classified and OT design](09-government-and-ot.md), [accreditation](13-accreditation.md).
 3. Designs: [Model A](10-model-a-centralised.md), [Model B](11-model-b-hierarchical.md), [Model C](12-model-c-federated.md).
-4. Operating model detail: [functional view](30-functional-view.md); workflows for [ingestion](31-workflow-ingestion.md), [24x7 monitoring](32-workflow-monitoring.md), [incident response](33-workflow-incident-response.md) and [new BU projects](34-workflow-bu-project.md); [tech map](35-tech-map.md); [value stream maps](36-value-stream-maps.md).
+4. Operating model detail: [functional view](30-functional-view.md); workflows for [ingestion](31-workflow-ingestion.md), [24x7 monitoring](32-workflow-monitoring.md), [incident response](33-workflow-incident-response.md) and [new BU projects](34-workflow-bu-project.md); [tech map](35-tech-map.md); [SOC infrastructure: 3 data centres](37-soc-infrastructure.md); [value stream maps](36-value-stream-maps.md).
 5. [Comparison](20-comparison.md), [open questions](08-open-questions.md), [references](references.md).

@@ -31,23 +31,23 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 439 | 134 | 634 | 221 | 851 | 333 |
-| B: Hierarchical hub and spoke | 444 | 138 | 645 | 228 | 869 | 345 |
-| C: Coordinating + federated BU SOCs | 480 | 154 | 691 | 253 | 929 | 382 |
+| A: Centralised, US multi-site | 456 | 143 | 656 | 235 | 878 | 354 |
+| B: Hierarchical hub and spoke | 461 | 147 | 667 | 242 | 896 | 366 |
+| C: Coordinating + federated BU SOCs | 496 | 164 | 712 | 269 | 955 | 405 |
 
 ## Breakdown by model and tier
 
 | Model | Tier | FTE | Cleared | People | Training | Technology | Facilities and SCIF | Total |
 |---|---|---|---|---|---|---|---|---|
-| A | Poor | 439 | 97 | 86 | 2.6 | 43 | 2.4 | **134** |
-| A | Sufficient | 634 | 138 | 142 | 7.6 | 68 | 3.6 | **221** |
-| A | Platinum | 851 | 182 | 215 | 15.3 | 98 | 5.1 | **333** |
-| B | Poor | 444 | 103 | 87 | 2.7 | 45 | 3.0 | **138** |
-| B | Sufficient | 645 | 149 | 145 | 7.7 | 71 | 4.4 | **228** |
-| B | Platinum | 869 | 198 | 221 | 15.6 | 103 | 6.2 | **345** |
-| C | Poor | 480 | 103 | 94 | 2.9 | 54 | 4.2 | **154** |
-| C | Sufficient | 691 | 149 | 154 | 8.3 | 84 | 6.0 | **253** |
-| C | Platinum | 929 | 198 | 235 | 16.7 | 122 | 8.4 | **382** |
+| A | Poor | 456 | 100 | 89 | 2.7 | 48 | 2.4 | **143** |
+| A | Sufficient | 656 | 142 | 147 | 7.9 | 76 | 3.6 | **235** |
+| A | Platinum | 878 | 187 | 222 | 15.8 | 111 | 5.1 | **354** |
+| B | Poor | 461 | 106 | 90 | 2.8 | 51 | 3.0 | **147** |
+| B | Sufficient | 667 | 153 | 150 | 8.0 | 80 | 4.4 | **242** |
+| B | Platinum | 896 | 203 | 227 | 16.1 | 117 | 6.2 | **366** |
+| C | Poor | 496 | 106 | 97 | 3.0 | 61 | 4.2 | **164** |
+| C | Sufficient | 712 | 153 | 159 | 8.5 | 96 | 6.0 | **269** |
+| C | Platinum | 955 | 203 | 241 | 17.2 | 139 | 8.4 | **405** |
 
 ## Key parameters
 
@@ -56,7 +56,8 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 | Loaded cost per FTE | $185,000 | $210,000 | $235,000 | BLS median $129,180 (May 2025), seniority and metro uplift, x1.35 overhead |
 | Cleared-staff premium | 25% | 30% | 35% | Estimate; rises with TS/SCI share |
 | SCIFs | 1 | 2 | 3 | $0.6M/yr each, amortised |
-| Data platform (SIEM/lake) ($M/yr) | 3.8 | 6.0 | 9.0 | See comment in script |
+| Data platform software (SIEM/lake, on-prem licence) ($M/yr) | 2.5 | 4.0 | 6.0 | See comment in script |
+| On-prem SOC infrastructure: 3 DCs, virtualisation layer, storage, cyber WAN, colo ($M/yr) | 7.0 | 11.0 | 16.0 | See comment in script |
 | EDR/XDR (400k endpoints+servers) ($M/yr) | 18.0 | 22.0 | 28.0 | See comment in script |
 | NDR + OT monitoring ($M/yr) | 4.0 | 10.0 | 16.0 | See comment in script |
 | IAM, GRC and network security management tooling ($M/yr) | 5.0 | 8.0 | 12.0 | See comment in script |

@@ -33,6 +33,7 @@ FUNCS = [  # key, label, poor multiplier, platinum multiplier
     ("net", "Network security operations (firewall, proxy, WAF)", 0.8, 1.2),
     ("bisp", "BU security partners and project security engineers", 0.5, 1.5),
     ("acc", "Security accreditation (ATO/ATC assessment and sign-off)", 0.7, 1.3),
+    ("infra", "SOC infrastructure (virtualisation, storage, network, 3 data centres)", 0.8, 1.2),
 ]
 
 # Sufficient-tier FTE by unit, in FUNCS order.
@@ -40,9 +41,9 @@ MODELS = {
     "A": {
         "name": "Centralised, US multi-site",
         "units": {
-            "Core": [13, 11, 40, 30, 6, 11, 8, 15, 24, 19, 8, 3, 31, 24, 18, 14, 0, 30, 35, 25, 20, 12],
-            "Government cell": [2, 2, 25, 16, 2, 3, 3, 3, 3, 3, 5, 1, 4, 4, 3, 3, 0, 25, 4, 3, 4, 20],
-            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 6, 2, 28, 3, 2, 6, 6, 2],
+            "Core": [13, 11, 40, 30, 6, 11, 8, 15, 24, 19, 8, 3, 31, 24, 18, 14, 0, 30, 35, 25, 20, 12, 18],
+            "Government cell": [2, 2, 25, 16, 2, 3, 3, 3, 3, 3, 5, 1, 4, 4, 3, 3, 0, 25, 4, 3, 4, 20, 4],
+            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 6, 2, 28, 3, 2, 6, 6, 2, 0],
         },
         "cleared": ["Government cell"],
         "tech_factor": 1.00, "floors_sites": 3,
@@ -50,9 +51,9 @@ MODELS = {
     "B": {
         "name": "Hierarchical hub and spoke",
         "units": {
-            "Global SOC": [12, 10, 40, 30, 6, 10, 7, 14, 22, 18, 8, 3, 30, 22, 18, 14, 0, 30, 35, 25, 20, 12],
-            "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20],
-            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 3, 6, 2, 30, 3, 2, 6, 6, 2],
+            "Global SOC": [12, 10, 40, 30, 6, 10, 7, 14, 22, 18, 8, 3, 30, 22, 18, 14, 0, 30, 35, 25, 20, 12, 18],
+            "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20, 4],
+            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 3, 6, 2, 30, 3, 2, 6, 6, 2, 0],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.05, "floors_sites": 4,
@@ -60,11 +61,11 @@ MODELS = {
     "C": {
         "name": "Coordinating + federated BU SOCs",
         "units": {
-            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 4, 6, 4, 10, 3, 2, 4, 6, 2, 4, 0, 14, 20, 10, 4, 6],
-            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 4, 8, 14, 3, 5, 1, 18, 12, 12, 8, 0, 8, 15, 10, 10, 6],
-            "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20],
-            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 6, 8, 3, 32, 4, 3, 8, 8, 3],
-            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 3, 3, 2, 0, 3, 3, 3, 4, 1],
+            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 4, 6, 4, 10, 3, 2, 4, 6, 2, 4, 0, 14, 20, 10, 4, 6, 6],
+            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 4, 8, 14, 3, 5, 1, 18, 12, 12, 8, 0, 8, 15, 10, 10, 6, 8],
+            "Government SOC": [4, 4, 25, 16, 2, 4, 4, 4, 4, 4, 5, 1, 5, 5, 3, 3, 0, 25, 4, 3, 4, 20, 4],
+            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 6, 8, 3, 32, 4, 3, 8, 8, 3, 3],
+            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 3, 3, 2, 0, 3, 3, 3, 4, 1, 0],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.25, "floors_sites": 6,
@@ -87,7 +88,8 @@ TRAINING_PER_FTE = {"Poor": 6_000, "Sufficient": 12_000, "Platinum": 18_000}
 # Technology run cost, USD millions per year, before the model's tech_factor.
 TECH = {
     #                        Poor  Suff  Plat
-    "Data platform (SIEM/lake)": (3.8, 6.0, 9.0),     # 25 / 40 / 60 TB/day at ~$150k per TB/day/yr
+    "Data platform software (SIEM/lake, on-prem licence)": (2.5, 4.0, 6.0),  # 25 / 40 / 60 TB/day; infrastructure costed separately
+    "On-prem SOC infrastructure: 3 DCs, virtualisation layer, storage, cyber WAN, colo": (7.0, 11.0, 16.0),  # see docs/37
     "EDR/XDR (400k endpoints+servers)": (18.0, 22.0, 28.0),  # $45 / $55 / $70 per asset
     "NDR + OT monitoring": (4.0, 10.0, 16.0),          # enterprise NDR ~$3M + OT: poor 50 major; suff 75 major @~$60k + 100 BMS @~$15k + ~$0.5M backhaul for 15 isolated sites; plat higher spec
     "IAM, GRC and network security management tooling": (5.0, 8.0, 12.0),
