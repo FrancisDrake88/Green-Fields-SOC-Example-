@@ -9,7 +9,7 @@ Applies to all models. In Model B it is delivered by the Government SOC and the 
 
 ## Classified: phased path to TS/SCI and SAP
 
-Assumes there are **no existing SCIFs** and a goal to support **top-level US government work** (TS/SCI and SAP). Each step needs a government sponsor: SCIFs and SCI access are accredited against contracts, not built speculatively.
+Assumes a **Secret facility clearance today**, a few TS programmes worked at customer sites, **no SCIFs of its own**, and a goal to support **top-level US government work** (TS/SCI and SAP). Each step needs a government sponsor: SCIFs and SCI access are accredited against contracts, not built speculatively.
 
 | Phase | Level | Facilities | Systems authorisation | Workforce | Gate |
 |---|---|---|---|---|---|
@@ -32,15 +32,15 @@ Scope (confirmed): **50–100 major OT sites** and **about 100 BMS-only sites**.
 
 | Class | Count | Examples | Monitoring pattern | Response |
 |---|---|---|---|---|
-| Major, connected | ~40–80 | Plants, large job sites, fuel | Passive sensor at Purdue levels 1–3; one-way egress to the OT SOC; 24x7 alerting | OT SOC remote, plus forward team |
-| Major, isolated | ~10–20 (to confirm) | Remote sites with power and water treatment | Local sensor with on-site storage and **store-and-forward** over satellite or cellular; local alarm panel; periodic full collection | Trained site OT engineer as first responder; fly-away team; local manual fallback |
+| Major, connected | ~60 (estimate) | Plants, large job sites, fuel | Passive sensor at Purdue levels 1–3; one-way egress to the OT SOC; 24x7 alerting | OT SOC remote, plus forward team |
+| Major, isolated | ~15 (estimate: 10 LEO satellite, 5 cellular; 3 effectively air-gapped) | Remote sites with power and water treatment | Local sensor with on-site storage and **store-and-forward** over satellite or cellular; local alarm panel; periodic full collection | Trained site OT engineer as first responder; fly-away team; local manual fallback |
 | BMS-only | ~100 | Offices, campuses | Lightweight sensor or BMS vendor logs via gateway; business-hours triage, 24x7 for critical alarms | Remote; facilities team on site |
 
 ### Requirements
 
 - **Safety first.** Containment on OT needs the site operator's agreement. Playbooks follow NIST SP 800-82r3 and ISA/IEC 62443.
-- **Water treatment.** Check whether any site counts as a community water system under SDWA §1433 (AWIA 2018 risk and resilience assessment). Most private on-site treatment will not, but follow EPA/CISA water-sector guidance anyway.
-- **Power generation.** On-site generation is unlikely to fall under NERC CIP unless it is connected to the bulk electric system. Confirm per site.
+- **Water treatment.** Estimated: no site is a community water system, so SDWA §1433 (AWIA 2018) does not apply. Follow EPA/CISA water-sector guidance anyway.
+- **Power generation.** Estimated: generation is islanded and not part of the bulk electric system, so NERC CIP does not apply.
 - **Discovery first.** Passive asset discovery at every major site in Phase 1; no active scanning without the asset owner.
 - **Disconnected operations.** Isolated sites must be able to detect, alarm and recover without the SOC. They keep a local copy of their playbooks and offline backups of configurations.
 

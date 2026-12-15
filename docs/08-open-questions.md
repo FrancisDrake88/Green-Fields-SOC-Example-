@@ -23,16 +23,25 @@ nav_order: 30
 | Q4 | Classification | Top-level US government work is the aspiration (path to TS/SCI, SAP) |
 | Q5 | OT sites | 50–100 major + ~100 BMS-only; some isolated with power and water treatment |
 
-## Still open
+## Estimated (Andrew, 15 Dec: "throw numbers at it")
 
-| # | Question | Current guess | Affects |
-|---|---|---|---|
-| Q2 | Where are the other 20% of staff (countries)? | Spread across EMEA/APAC | Forward IR, GDPR |
-| Q6 | Is the company US-listed (SEC rules)? | Yes | Disclosure process |
-| Q7 | Any civilian agency systems run on the agency's behalf? | Some | NIST 800-53 / ATO scope |
-| Q8 | Preferred tier or budget ceiling? | Sufficient | Recommendation |
-| Q9 | Current facility clearance (FCL) level, and is there a government sponsor for TS/SCI today? | Secret FCL; no TS/SCI sponsor yet | Classified phasing |
-| Q10 | How many isolated sites, and what backhaul do they have (satellite, cellular, none)? | 10–20; satellite | OT monitoring pattern |
-| Q11 | Does any site's water system supply the public, or does any generation connect to the grid? | No | AWIA, NERC CIP |
-| Q12 | How many IAM and firewall staff exist today, to transfer in rather than hire? | None assumed | Hiring plan, cost |
-| D1 | Confirm the scorecard weights in [comparison](20-comparison.md) | As shown | Recommendation |
+These are sized to the enterprise and treated as working assumptions. Correct any that are wrong. Future quantitative gaps are filled the same way and logged here.
+
+| # | Question | Estimate | Reasoning | Model effect |
+|---|---|---|---|---|
+| Q2 | Where are the other 20% of staff? | ~20k: UK/EU 10%, Middle East 4% (construction), India/APAC 6% | Typical footprint for US engineering, construction and government contractors | 4 forward responders (UK, Gulf, APAC) within Global IR; GDPR and local monitoring law |
+| Q6 | US-listed? | Yes | Size and federal contracting profile | SEC 8-K Item 1.05 process |
+| Q7 | Contractor-operated federal systems? | ~15 systems, NIST 800-53 Moderate, agency ATOs | Civilian agency work at this scale usually includes some hosted systems | Covered by Government GRC (10 FTE) |
+| Q8 | Preferred tier | Sufficient | Matches the risk profile (CUI, classified, OT) | Base case |
+| Q9 | Facility clearance and TS/SCI sponsor | Secret FCL held; a few TS programmes worked at customer sites; no TS/SCI sponsor yet, one expected within 24 months | "Classified on some projects" today, TS/SCI as an aspiration | Classified phases 1–2 in plan; phase 3 gated |
+| Q10 | Isolated sites and backhaul | 75 major OT sites, of which 15 isolated: 10 on LEO satellite, 5 cellular-only; 3 effectively air-gapped (manual collection monthly) | ~20% of major sites remote; LEO satellite now standard for remote sites | Store-and-forward pattern; ~$0.5M/yr backhaul inside OT tooling line |
+| Q11 | Public water or grid-connected generation? | No community water systems; generation islanded (not part of the bulk electric system) | Site systems serve the site only | AWIA §2013 and NERC CIP not applicable; follow IEC 62443 / SP 800-82r3 |
+| Q12 | IAM and firewall staff to transfer in | IT today holds ~25 IAM and ~20 network-security staff; ~60% transfer (21 IAM, 15 network) | Typical IT security admin ratio at 100k users | External hiring falls by ~36 FTE; run cost unchanged |
+
+## Decisions only Andrew can make
+
+| # | Decision | Default until told otherwise |
+|---|---|---|
+| D1 | Scorecard weights in [comparison](20-comparison.md) | As shown |
+| D2 | Model choice: B (recommended) or A | B |
+| D3 | Is the "BU security partner" reading of "steward non-cyber BU projects" right? | Yes |

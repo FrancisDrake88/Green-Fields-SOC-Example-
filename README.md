@@ -38,6 +38,8 @@ jekyll serve
 
 ## Method
 
+Unknown quantities are estimated from the enterprise's size and logged in [`docs/08-open-questions.md`](docs/08-open-questions.md). Only direction-setting decisions go back to the owner.
+
 1. Operating Model Canvas (Campbell, Gutierrez, Lancelott 2017): value proposition plus POLISM (Processes, Organisation, Locations, Information, Suppliers, Management system).
 2. MITRE *11 Strategies of a World-Class Cybersecurity Operations Center* (2022) for SOC models, functions, staffing and tooling.
 3. NIST CSF 2.0, NIST SP 800-61r3, NICE Framework, MITRE ATT&CK for capability, process and workforce mapping.

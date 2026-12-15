@@ -88,7 +88,7 @@ TECH = {
     #                        Poor  Suff  Plat
     "Data platform (SIEM/lake)": (3.8, 6.0, 9.0),     # 25 / 40 / 60 TB/day at ~$150k per TB/day/yr
     "EDR/XDR (400k endpoints+servers)": (18.0, 22.0, 28.0),  # $45 / $55 / $70 per asset
-    "NDR + OT monitoring": (4.0, 10.0, 16.0),          # poor: 50 major sites; suff: 100 major @~$60k + 100 BMS @~$15k; plat: higher spec, satellite backhaul
+    "NDR + OT monitoring": (4.0, 10.0, 16.0),          # enterprise NDR ~$3M + OT: poor 50 major; suff 75 major @~$60k + 100 BMS @~$15k + ~$0.5M backhaul for 15 isolated sites; plat higher spec
     "IAM, GRC and network security management tooling": (5.0, 8.0, 12.0),  # IGA, PAM, GRC platform, firewall policy mgmt; excludes firewall hardware
     "Other tooling (SOAR, TIP, CNAPP, ITDR, VM, EASM, BAS, UEBA, deception)": (8.0, 14.0, 22.0),
 }
