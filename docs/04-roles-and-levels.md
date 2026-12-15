@@ -49,10 +49,12 @@ MITRE §4.1–4.2 advises hiring for aptitude and growing staff internally. L1 i
 | SOC trainer / exercise lead | Governance | Cybersecurity Curriculum Development / Instruction | L3 | Cyber range, tabletops | — |
 | BU liaison | Governance | Cybersecurity Policy and Planning | L3–L4 | Business context, risk translation | — |
 
-## Government cell specifics
+## Workforce constraints (v0.2)
 
-- **US persons only** for ITAR and CUI systems. If classified programmes exist, a subset of staff needs clearances (A3). Budget for the time and cost of sponsorship.
-- Cross-train on NIST SP 800-171 r2 evidence and DFARS 7012 reporting.
+- **US persons for nearly every SOC role.** ITAR data sits across the BUs (A4).
+- **Government unit (~80 FTE at the sufficient tier): all cleared.** The classified pool needs clearances at the level of the programmes it supports. The CUI pool needs US persons and favourable suitability checks. Sponsorship takes months, so hire cleared people first and sponsor in parallel.
+- Cross-train on NIST SP 800-171 r2 evidence, DFARS 7012 reporting, and NISPOM (32 CFR 117) reporting to DCSA.
+- OT staff need site-safety induction and familiarity with BMS and fuel systems.
 
 ## Staffing rules used
 

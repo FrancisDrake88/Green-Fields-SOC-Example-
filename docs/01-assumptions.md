@@ -5,31 +5,42 @@ nav_order: 2
 
 # Assumptions and drivers
 
-Each assumption is a guess. Each has a matching question in [open questions](08-open-questions.md).
+v0.2 (15 Dec 2026): updated with Andrew's answers. "Confirmed" means stated by Andrew. "Assumed" is still a guess and is tracked in [open questions](08-open-questions.md).
 
 ## Organisation
 
-| # | Assumption | Design impact |
-|---|---|---|
-| A1 | ~110k employees; ~150k managed endpoints; ~8k servers; ~2k cloud accounts/subscriptions across AWS, Azure and GCP | Telemetry volume, roughly 8 to 15 TB/day ingest; triage staffing |
-| A2 | Four business lines: R&D, Construction, Training, Government programmes. Corporate IT is shared. | Model choice (MITRE §3.1.1) |
-| A3 | Government work includes DoD contracts that handle CUI; some ITAR-controlled technical data; possibly classified programmes on separately accredited systems | US-persons cell, GovCloud tenancy, DFARS reporting |
-| A4 | US-listed public company | SEC 8-K Item 1.05 materiality process |
-| A5 | ~35% of staff outside the US, mostly in EMEA and APAC | Follow-the-sun option, GDPR |
-| A6 | Construction sites and labs run OT/ICS: building management, site control systems, test rigs | OT monitoring cell (MITRE §7.7) |
-| A7 | SOC reports to the CISO with a written charter (MITRE §2.1). VM and red teaming sit inside the SOC. | Scope of functions |
-| A8 | No existing SOC; greenfield; 24 to 36 month build to target state | Phasing |
+| # | Item | Status | Value | Design impact |
+|---|---|---|---|---|
+| A1 | Scale | Confirmed | **350k+ endpoints, 50k+ servers, 20k+ cloud accounts**; 100k+ employees | Ingest roughly 30 to 60 TB/day; ~400 FTE at the sufficient tier |
+| A2 | IT estate | Confirmed | **All corporate IT shared** across BUs; **unknown shadow IT and OT** | Favours central models; asset discovery is a Day-1 capability |
+| A3 | Government work | Confirmed | **DoD and civilian agencies; classified work** on some projects in several BUs | Cleared staff, SCIF(s), two watch pools in the Government unit |
+| A4 | Export control | Confirmed | **ITAR data present across BUs**, not only in Government | US-persons-only SOC for most scope; offshore hubs dropped |
+| A5 | OT | Confirmed | **Large OT estate**: BMS on every site, fuel systems and more; many unknowns | Dedicated OT unit; passive discovery first |
+| A6 | Staff locations | Confirmed | **80% US**, split roughly evenly across West Coast, Texas, Florida, Washington and Northeast | US multi-site SOC |
+| A6a | "Washington" | Assumed | Washington, DC / Northern Virginia, since it fits the DoD and classified work | Government SOC and primary SCIF in NoVA |
+| A6b | Remaining 20% | Assumed | Outside the US, location unknown | Forward IR presence only |
+| A7 | Scope | Confirmed | **All cyber security functions** in the SOC, i.e. all of MITRE Table 1 including VM, pen test and insider threat | Full function set |
+| A7a | GRC, IAM administration, firewall rule operations | Assumed | Outside the SOC; the SOC engineers and monitors the controls | Headcount |
+| A8 | Budget | Confirmed | Cost each model at **poor / sufficient / platinum** tiers | [Budget tiers](06-budget-tiers.md) |
+| A9 | US-listed public company | Assumed | SEC 8-K Item 1.05 applies | Disclosure process |
 
 ## Regulatory drivers (verify with Legal)
 
 | Driver | Requirement relevant to the SOC | Source |
 |---|---|---|
-| CMMC 2.0 Level 2 | NIST SP 800-171 r2 controls including 3.6 Incident Response and 3.14 System Integrity. C3PAO certification is required in new DoD contracts from Phase 2, 10 Nov 2026. | 32 CFR Part 170; 48 CFR rule (DFARS 252.204-7021) |
+| CMMC 2.0 Level 2 | NIST SP 800-171 r2 incident response (3.6) and monitoring (3.14). C3PAO certification is required in new DoD contracts from Phase 2, 10 Nov 2026. | 32 CFR Part 170; DFARS 252.204-7021 |
 | DFARS 252.204-7012 | Report cyber incidents affecting covered defense information to DoD within **72 hours**; keep images for 90 days; submit malware to DC3 | DFARS 252.204-7012(c)–(e) |
-| ITAR | Only US persons may access export-controlled technical data. This rules out offshore analysts for those systems. | 22 CFR 120–130 |
-| SEC | Disclose a material cybersecurity incident on Form 8-K Item 1.05 within 4 business days of determining it is material; annual 10-K Item 1C | 17 CFR 229.106; SEC Release 33-11216 (2023) |
-| CIRCIA | 72-hour incident and 24-hour ransom-payment reporting for covered critical infrastructure entities. CISA's final rule is still pending; it was targeted for 2026. | 6 U.S.C. 681b; CISA |
-| FedRAMP | Cloud services storing federal or CUI data need FedRAMP Moderate or an equivalent authorisation | DFARS 7012(b)(2)(ii)(D) |
-| GDPR / state breach laws | Personal-data breach notification (72h to the EU supervisory authority) and lawful-basis rules for monitoring EU staff | GDPR Art. 33, Art. 88 |
+| NISPOM | Cleared contractor obligations: insider threat programme, reporting to DCSA, classified information system authorisation under the DCSA process | 32 CFR Part 117 |
+| Civilian agency contracts | Agency-specific clauses. For contractor-operated federal systems: NIST SP 800-53 controls, an agency ATO, and incident reporting on agency timelines | FISMA; contract clauses |
+| ITAR | Only US persons may access export-controlled technical data | 22 CFR 120–130 |
+| SEC | Form 8-K Item 1.05 within 4 business days of a materiality determination; 10-K Item 1C | 17 CFR 229.106; Release 33-11216 |
+| CIRCIA | 72-hour incident and 24-hour ransom-payment reporting for covered entities; final rule pending | 6 U.S.C. 681b |
+| FedRAMP | Cloud services holding CUI need FedRAMP Moderate or an equivalent authorisation | DFARS 7012(b)(2)(ii)(D) |
 
-The SOC has to deliver the facts for each of these clocks. Legal owns the notification decisions.
+## What the answers changed
+
+1. **Size roughly doubled.** Sufficient-tier headcount is now about 390 to 450, up from 200 to 230.
+2. **Offshore follow-the-sun is out.** ITAR across BUs means nearly all scope needs US persons. 24x7 runs from US sites in three time zones.
+3. **The Government unit needs cleared staff and SCIF space** in every model. It runs two watch pools, unclassified/CUI and classified, because classified systems are monitored inside their accredited boundary (32 CFR 117).
+4. **Discovery comes before detection.** Unknown shadow IT and OT make asset discovery (MITRE Table 1 C19) the first workstream.
+5. **Shared IT weakens Model C.** Federating SOCs over one shared estate creates the asset-ownership ambiguity MITRE warns about (§3.3.8).

@@ -2,7 +2,7 @@
 
 Design work for a fully in-house Security Operations Centre (SOC) at a US multinational with 100k+ employees, spanning R&D, construction, training and government programmes.
 
-Status: **draft v0.1, skeleton**. Numbers are informed estimates pending the open questions in [`docs/08-open-questions.md`](docs/08-open-questions.md).
+Status: **draft v0.2**, updated with first answers. Numbers are informed estimates pending the open questions in [`docs/08-open-questions.md`](docs/08-open-questions.md).
 
 ## Contents
 
@@ -14,12 +14,14 @@ Status: **draft v0.1, skeleton**. Numbers are informed estimates pending the ope
 | [`docs/03-capabilities.md`](docs/03-capabilities.md) | Capability requirements (MITRE Table 1, NIST CSF 2.0) |
 | [`docs/04-roles-and-levels.md`](docs/04-roles-and-levels.md) | Role catalogue, NICE mapping, seniority bands |
 | [`docs/05-technology.md`](docs/05-technology.md) | Reference technology stack |
-| [`docs/10-model-a-centralised.md`](docs/10-model-a-centralised.md) | Model A: large centralised, follow-the-sun |
+| [`docs/06-budget-tiers.md`](docs/06-budget-tiers.md) | Poor / sufficient / platinum headcount and run cost |
+| [`docs/10-model-a-centralised.md`](docs/10-model-a-centralised.md) | Model A: large centralised, US multi-site |
 | [`docs/11-model-b-hierarchical.md`](docs/11-model-b-hierarchical.md) | Model B: hierarchical hub and spoke |
 | [`docs/12-model-c-federated.md`](docs/12-model-c-federated.md) | Model C: coordinating SOC with federated BU SOCs |
 | [`docs/20-comparison.md`](docs/20-comparison.md) | Side-by-side comparison and recommendation |
 | [`docs/08-open-questions.md`](docs/08-open-questions.md) | Questions to close |
 | [`docs/references.md`](docs/references.md) | Sources |
+| [`model/soc_model.py`](model/soc_model.py) | Parametric headcount and cost model; run `python3 model/soc_model.py` to regenerate the tables |
 
 ## Website
 

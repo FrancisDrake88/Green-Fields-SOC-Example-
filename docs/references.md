@@ -18,3 +18,5 @@ nav_order: 40
 11. CISA. Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) rulemaking. <https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia>
 12. Cloud Security Alliance. *CMMC certification deadlines are coming soon*, Jul 2026. <https://cloudsecurityalliance.org/blog/2026/07/15/cmmc-certification-deadlines-are-coming-soon-here-s-what-that-means-for-you>
 13. Hunton Andrews Kurth. *CISA plans to finalize cyber incident reporting regulations in September 2026*. <https://www.hunton.com/privacy-and-cybersecurity-law-blog/cisa-plans-to-finalize-cyber-incident-reporting-regulations-in-september-2026>
+14. BLS. *Occupational Outlook Handbook: Information Security Analysts* (median pay $129,180, May 2025). <https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm>
+15. National Industrial Security Program Operating Manual (NISPOM), 32 CFR Part 117. <https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-D/part-117>

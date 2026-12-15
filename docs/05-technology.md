@@ -31,6 +31,7 @@ Vendor-neutral. The same stack serves all models; [model pages](02-model-selecti
 
 ## Design principles
 
+0. **Classified systems are monitored inside their accredited boundary** with standalone tooling, operated by cleared Government SOC staff. Data does not leave except through approved transfer.
 1. **One data platform, logically partitioned.** Government CUI telemetry goes to a FedRAMP Moderate (or equivalent) tenant in a US-only region, accessible only to US persons. Everything else goes to the commercial tenant. Search runs across both, controlled by access policy.
 2. **Detection-as-code.** Rules live in git, are tested in CI against emulation data, and are mapped to ATT&CK.
 3. **Tiered retention.** Indicative: 90 days hot, 12 months warm, 3+ years cold/archive. CUI forensic images are kept for at least 90 days (DFARS 7012(e)). Contract terms may extend this.
@@ -42,7 +43,8 @@ Vendor-neutral. The same stack serves all models; [model pages](02-model-selecti
 
 | Item | Estimate | Basis |
 |---|---|---|
-| Daily ingest | 8–15 TB/day | ~150k endpoints + cloud + network; industry rule of thumb, not MITRE |
-| Endpoints with EDR | ~150k + 8k servers | A1 |
-| OT sensors | 30–80 sites | A6, to confirm |
+| Daily ingest | 25 / 40 / 60 TB/day (poor / sufficient / platinum) | 350k endpoints, 50k servers, 20k cloud accounts; industry rule of thumb, not MITRE |
+| Endpoints with EDR | ~350k + 50k servers | A1 (confirmed) |
+| Cloud accounts | 20k+ | Org-level log aggregation per provider is mandatory; per-account onboarding does not scale |
+| OT monitored sites | 100 / 300 / 500+ | A5: BMS on every site; site count unknown |
 | SOAR playbooks at Year 1 | 40–60 | Top alert types |

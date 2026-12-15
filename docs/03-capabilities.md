@@ -10,7 +10,7 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | # | Capability (MITRE Table 1) | CSF 2.0 | Target | Requirement summary |
 |---|---|---|---|---|
 | **Incident triage, analysis and response** |||||
-| C1 | Real-time alert monitoring and triage | DE.AE, DE.CM | A | 24x7; SOAR enrichment on 100% of alerts; queue SLA by severity |
+| C1 | Real-time alert monitoring and triage | DE.AE, DE.CM | A | 24x7, US persons; SOAR enrichment on 100% of alerts; separate classified watch inside SCIF |
 | C2 | Incident reporting acceptance | DE.AE-06, RS.MA | A | Phone, portal and email intake from staff, BUs, government customers and third parties |
 | C3 | Incident analysis and investigation | RS.AN | A | Scope, root cause and confidence statements; ATT&CK-tagged |
 | C4 | Containment, eradication and recovery | RS.MI, RC.RP | A | Pre-authorised containment actions in the charter (MITRE §2.1) |
@@ -29,9 +29,9 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | **Expanded SOC operations** |||||
 | C16 | Attack simulation and assessments | ID.IM-02 | A | Red team, purple team, BAS, adversary emulation |
 | C17 | Deception | DE.CM | I | Honeytokens and decoys in R&D and government enclaves |
-| C18 | Insider threat | DE.CM-03 | I | UEBA; joint with HR, Legal and Security; separated team (MITRE §3.3.3) |
+| C18 | Insider threat | DE.CM-03 | A | Required for cleared contractors (32 CFR 117); UEBA; joint with HR, Legal, FSO; separated team (MITRE §3.3.3) |
 | **Vulnerability management** |||||
-| C19 | Asset mapping and composite inventory | ID.AM | A | One asset source of truth that assigns a SOC owner to every asset (MITRE §3.3.8) |
+| C19 | Asset mapping and composite inventory | ID.AM | A | **Day-1 priority (shadow IT and OT unknown).** Passive network, cloud-API, EASM and OT discovery feed one asset source of truth that assigns a SOC owner to every asset (MITRE §3.3.8) |
 | C20 | Vulnerability scanning | ID.RA-01 | A | Authenticated scanning, EASM, cloud and container scanning |
 | C21 | Vulnerability assessment | ID.RA | I | Pen testing of applications and OT |
 | C22 | Vulnerability report intake | ID.RA-08 | I | Coordinated vulnerability disclosure (CVD) programme |
@@ -43,7 +43,7 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | C27 | Endpoint security capability engineering | DE.CM-09 | A | EDR on 100% of endpoints and servers |
 | C28 | Cloud security capability engineering | DE.CM | A | CNAPP; cloud-native logs |
 | C29 | Mobile security capability engineering | DE.CM | I | MDM/MTD telemetry |
-| C30 | OT security capability engineering | DE.CM | I | Passive OT monitoring; no active scanning without the asset owner |
+| C30 | OT security capability engineering | DE.CM | A | Passive OT monitoring for BMS, fuel and site control systems; no active scanning without the asset owner |
 | C31 | SOC infrastructure O&M | PR.PS | A | SIEM, SOAR and data platform SRE |
 | C32 | Custom tool development | — | I | Automation engineering |
 | **Situational awareness, communications, training** |||||

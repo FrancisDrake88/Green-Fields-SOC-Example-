@@ -55,9 +55,9 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
 <header>
  <div>
   <h1>Security Operations Centre: operating model canvas</h1>
-  <p>Target state, draft v0.1 (15 Dec 2026). Greenfield, fully in-house SOC for a US multinational, 100k+ employees: R&amp;D, construction, training and government programmes. Format: Campbell, Gutierrez &amp; Lancelott, <i>Operating Model Canvas</i> (POLISM + value proposition).</p>
+  <p>Target state, draft v0.2 (15 Dec 2026). Recommended: Model B, hierarchical, sufficient tier. Greenfield, fully in-house SOC for a US multinational, 100k+ employees: R&amp;D, construction, training and government programmes. Format: Campbell, Gutierrez &amp; Lancelott, <i>Operating Model Canvas</i> (POLISM + value proposition).</p>
  </div>
- <p class="as"><b>Working assumptions, to confirm.</b> A1 ~150k managed endpoints, ~2k cloud accounts/subscriptions, OT on construction sites and labs. A2 Government work includes DoD CUI: CMMC Level 2 (32 CFR 170), DFARS 252.204-7012, ITAR; some classified work handled in separate accredited systems. A3 US-listed: SEC Form 8-K Item 1.05. A4 ~35% of staff outside the US. A5 SOC reports to the CISO with written authority. A6 Vulnerability management and red teaming sit inside the SOC.</p>
+ <p class="as"><b>Confirmed:</b> 350k+ endpoints, 50k+ servers, 20k+ cloud accounts; all IT shared, with unknown shadow IT and OT; DoD and civilian work, classified in several BUs; ITAR across BUs; large OT estate (BMS on every site, fuel); 80% of staff in the US (West Coast, Texas, Florida, Washington, Northeast); the SOC owns all cyber security functions. <b>Assumed:</b> "Washington" means DC/NoVA; US-listed (SEC 8-K Item 1.05); GRC and IAM administration sit outside the SOC.</p>
 </header>
 
 <div class="grid">
@@ -66,7 +66,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
  <h2>Suppliers <small>inputs and relationships</small></h2>
  <p class="ref">Every service is delivered by employees. Suppliers provide technology, intelligence and assurance, not operations.</p>
  <h3>Strategic (few, deep, multi-year)</h3>
- <ul><li>SIEM / security data lake platform</li><li>EDR/XDR vendor</li><li>OT network monitoring vendor</li><li>Cloud providers (native security telemetry; GovCloud for the CUI enclave)</li></ul>
+ <ul><li>SIEM / security data lake platform</li><li>EDR/XDR vendor</li><li>OT network monitoring vendor</li><li>Cloud providers: org-level telemetry for 20k+ accounts; GovCloud for CUI</li></ul>
  <h3>Intelligence and sharing</h3>
  <ul><li>Commercial CTI feeds (2 to 3)</li><li>ISACs: ND-ISAC (defence industrial base), IT-ISAC, sector bodies for construction</li><li>Government: DoD DC3 / DIBNet (72-hour reporting), CISA, FBI</li></ul>
  <h3>Assurance and surge</h3>
@@ -77,37 +77,37 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
 </section>
 
 <section class="loc">
- <h2>Locations <small>where the work happens</small></h2>
+ <h2>Locations <small>where the work happens; US only, because of ITAR</small></h2>
  <div class="cols">
  <ul>
-  <li><b>Primary ops floor, US.</b> Placed in the time zone with the most staff (MITRE Table 5). 24x7 core.</li>
-  <li><b>Secondary ops floor, US, in another region.</b> Continuity site, hot standby, US persons only.</li>
-  <li><b>Government enclave cell.</b> US persons; access-controlled room for CUI and ITAR work; SCIF access if classified programmes need it.</li>
+  <li><b>Texas.</b> Primary 24x7 ops floor; platform; OT hub; SCIF #2.</li>
+  <li><b>NoVA / DC.</b> Government SOC in SCIF #1: CUI pool and classified pool; continuity; executive liaison.</li>
+  <li><b>West Coast.</b> Second floor covering 14:00 to 24:00 ET; R&amp;D and cloud context.</li>
  </ul>
  <ul>
-  <li><b>EMEA and APAC hubs.</b> Daytime follow-the-sun shifts for non-ITAR scope, plus regional context and languages (MITRE S3.6).</li>
-  <li><b>Forward-deployed analysts and fly-away IR kits.</b> For large construction sites, R&amp;D campuses and training centres (MITRE S3.7, Table 1).</li>
-  <li><b>Hybrid remote.</b> Engineering, CTI and detection staff work remotely via SOC-enclave VDI.</li>
+  <li><b>Florida and Northeast.</b> Forward OT and IR teams with fly-away kits for sites (MITRE Table 1).</li>
+  <li><b>The 20% of staff outside the US.</b> Forward responders only, with no ITAR access. No offshore watch.</li>
+  <li>Watch spread across ET, CT and PT cuts the true night shift to about 6 hours (MITRE S3.6, Table 5).</li>
  </ul>
  </div>
- <p class="ref">Tool: locations footprint. Data residency: EU telemetry under GDPR, with transfers documented.</p>
+ <p class="ref">Tool: locations footprint. SCIF count by tier: poor 1, sufficient 2, platinum 3.</p>
 </section>
 
 <section class="org">
  <h2>Organisation <small>people and structure</small></h2>
  <div class="tree">
-  <div class="top">SOC Director (reports to CISO; written charter and authorities, MITRE S2)</div>
+  <div class="top">SOC Director (reports to CISO; written charter, MITRE S2). Model B: Global SOC + Government SOC + OT/Construction SOC</div>
   <div>Cyber Defence Ops: 24x7 triage, IR, forensics, malware</div>
   <div>Threat Intel &amp; Hunting</div>
   <div>Detection &amp; Analytics Engineering, data science</div>
   <div>Offensive &amp; Assurance: red/purple team, BAS</div>
   <div>SOC Platform Engineering</div>
-  <div>Vulnerability &amp; Exposure Mgmt</div>
-  <div class="sp">Government Enclave Cell (US persons)</div>
-  <div class="sp">OT / Construction Security Cell</div>
+  <div>Vulnerability, Exposure &amp; Asset Discovery</div>
+  <div class="sp">Government SOC: cleared, SCIF; CUI and classified watch</div>
+  <div class="sp">OT/Construction SOC: BMS, fuel, site systems</div>
  </div>
  <ul>
-  <li>Indicative <b>200 to 230 FTE</b>, depending on model (A ~200, B ~215, C ~230) and automation. A 24x7 seat costs about 4.8 to 5 FTE (MITRE S3.6, S4.5).</li>
+  <li>Model B: about <b>276 / 405 / 557 FTE</b> at the poor, sufficient and platinum tiers, costing about <b>$93M / $152M / $231M a year</b> to run (estimate). About 80 cleared staff at the sufficient tier.</li>
   <li>Roles follow NICE Framework work roles (NIST SP 800-181r1). Career bands L1 Associate to L5 Head.</li>
   <li>Business liaisons for R&amp;D, Construction, Training and Government. Insider-threat analysts are kept separate (MITRE S3.3.3).</li>
   <li>SOC governance, metrics, training and communications have their own team (MITRE Table 1).</li>
@@ -117,7 +117,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
 <section class="vc">
  <h2>Value chain <small>work that delivers the proposition; NIST CSF 2.0 and SP 800-61r3</small></h2>
  <div class="chain">
-  <div class="step"><b>Know</b><span>Assets, crown jewels, mission and threat model (MITRE S1; CSF ID)</span></div>
+  <div class="step"><b>Know</b><span>Discover shadow IT and OT first, then crown jewels and the threat model (MITRE S1; CSF ID)</span></div>
   <div class="step"><b>Collect</b><span>Onboard telemetry and measure coverage (MITRE S7)</span></div>
   <div class="step"><b>Detect</b><span>Detections as code, mapped to ATT&amp;CK (MITRE S8; CSF DE)</span></div>
   <div class="step"><b>Triage</b><span>24x7 alert monitoring, SOAR enrichment, reports from staff</span></div>
@@ -128,7 +128,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
  <div class="under">
   <div><b>Threat intelligence feeds every stage.</b> Intelligence requirements come from BU risk owners (MITRE S6).</div>
   <div><b>Exposure management.</b> Scan, prioritise and track remediation (MITRE Table 1, VM); work tickets go to IT owners.</div>
-  <div><b>Reporting and disclosure.</b> DFARS 72-hour report, SEC materiality decision support, CIRCIA when in force, state breach laws.</div>
+  <div><b>Reporting and disclosure.</b> DFARS 72-hour report, DCSA (NISPOM), agency clauses, SEC materiality support, CIRCIA when in force.</div>
   <div><b>Communication.</b> Shift handover, BU situation reports, executive and board briefings (MITRE S9).</div>
  </div>
  <p class="ref">Tool: value chain map. Shared IT and OT monitoring in one SOC gives faster response (MITRE S3.1.5).</p>
@@ -138,9 +138,9 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
  <h2>Information <small>systems and data</small></h2>
  <div class="cols">
  <ul>
-  <li>SIEM and security data lake, tiered hot, warm and cold. The CUI enclave runs on a FedRAMP Moderate or equivalent tenant.</li>
+  <li>SIEM and data lake at 25 to 60 TB/day by tier, partitioned into commercial, FedRAMP (CUI) and OT. Classified systems are monitored standalone inside their accredited boundary.</li>
   <li>SOAR and case management as the system of record (MITRE S8.4 to 8.5)</li>
-  <li>EDR/XDR on 100% of endpoints and servers; identity threat detection</li>
+  <li>EDR/XDR on 350k endpoints and 50k servers; identity threat detection</li>
   <li>NDR at egress, data centres and cloud; passive OT monitoring</li>
   <li>Cloud posture and runtime tooling (CNAPP); email security</li>
  </ul>
@@ -165,7 +165,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
   <li><b>Crisis.</b> Severity matrix linked to enterprise crisis management and the SEC disclosure committee.</li>
  </ul>
  <ul>
-  <li><b>Compliance.</b> NIST SP 800-171 (CMMC Level 2), DFARS 7012, ITAR, SEC Item 1.05, GDPR.</li>
+  <li><b>Compliance.</b> CMMC Level 2 (NIST SP 800-171), DFARS 7012, NISPOM (32 CFR 117), ITAR, agency ATOs, SEC Item 1.05.</li>
   <li><b>Improvement.</b> Post-incident reviews; quarterly purple team; annual SOC-CMM or MITRE-based maturity assessment.</li>
   <li><b>People.</b> NICE-aligned career ladder; protected training time; rotation between ops, hunting and engineering to retain staff (MITRE S4.3).</li>
  </ul>
@@ -179,7 +179,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
  <h3>Beneficiaries</h3>
  <ul><li>Board, CEO, SEC disclosure committee</li><li>CISO, CIO, General Counsel</li><li>BU presidents: R&amp;D, Construction, Training, Government</li><li>Government customers and contracting officers</li><li>Employees, partners, insurers</li></ul>
  <h3>What they get</h3>
- <ul><li>One accountable 24x7 defence function</li><li>Protection for intellectual property and export-controlled data</li><li>Contract eligibility kept: CMMC Level 2 and DFARS 7012 incident handling</li><li>Safe OT on construction sites and labs</li><li>Facts for disclosure decisions within hours, not days</li></ul>
+ <ul><li>One accountable 24x7 defence function</li><li>Protection for intellectual property and export-controlled data</li><li>Contract and clearance eligibility kept: CMMC, DFARS 7012, NISPOM</li><li>Safe OT: BMS, fuel and site systems</li><li>No unknown assets: shadow IT and OT brought under management</li><li>Facts for disclosure decisions within hours, not days</li></ul>
  <h3>Targets (placeholders)</h3>
  <ul><li>Critical incidents: detect in under 1 hour, contain in under 4 hours</li><li>Telemetry coverage of crown jewels: 100%</li><li>ATT&amp;CK coverage of priority techniques: 70% or more</li><li>Regulatory reports filed on time: 100%</li></ul>
  <p class="ref">Mapped to NIST CSF 2.0: Govern, Detect, Respond, Recover.</p>
@@ -188,8 +188,8 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
 </div>
 
 <footer>
- <span>Sources: operatingmodelcanvas.com; MITRE, <i>11 Strategies of a World-Class Cybersecurity Operations Center</i> (2022), Strategies 1 to 11; NIST CSF 2.0 (2024); NIST SP 800-61r3 (2025); NIST SP 800-181r1 (NICE); MITRE ATT&amp;CK; 32 CFR Part 170 (CMMC); DFARS 252.204-7012; SEC Form 8-K Item 1.05.</span>
- <span>The A-numbered assumptions and the targets are informed guesses for validation.</span>
+ <span>Sources: operatingmodelcanvas.com; MITRE, <i>11 Strategies of a World-Class Cybersecurity Operations Center</i> (2022), Strategies 1 to 11; NIST CSF 2.0 (2024); NIST SP 800-61r3 (2025); NIST SP 800-181r1 (NICE); MITRE ATT&amp;CK; 32 CFR Part 170 (CMMC); 32 CFR Part 117 (NISPOM); DFARS 252.204-7012; SEC Form 8-K Item 1.05.</span>
+ <span>Targets and costs are estimates. Full design and cost model: docs/ in the repository.</span>
 </footer>
 </div>
 </body>

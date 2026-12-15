@@ -5,49 +5,29 @@ nav_order: 30
 
 # Open questions
 
-Answer inline or by issue. Each answer replaces an assumption, and the affected pages are listed against it.
+## Answered (v0.2, 15 Dec 2026)
 
-## Scope and organisation
+| # | Question | Answer |
+|---|---|---|
+| O1 | Scale | 350k+ endpoints, 50k+ servers, 20k+ cloud accounts |
+| O2 | Shared or separate IT | All shared; unknown shadow IT and OT |
+| G1/G3 | Government work | DoD and civilian; classified on some projects and BUs |
+| G4 | ITAR outside Government BU | Yes |
+| T1/T2 | OT | Large: BMS on every site, fuel and more; many unknowns |
+| O3/P2 | Staff locations | 80% US, roughly even across West Coast, Texas, Florida, Washington, Northeast |
+| O5 | SOC scope | All cyber security functions |
+| P1 | Budget | Cost at poor / sufficient / platinum |
 
-| # | Question | Current guess | Affects |
-|---|---|---|---|
-| O1 | Employees, managed endpoints, servers and cloud accounts? | 110k / 150k / 8k / 2k | Sizing, all models |
-| O2 | Are the four BUs on shared corporate IT, or separate IT estates and legal entities? | Shared corporate IT | Model choice |
-| O3 | Headcount split by BU and by region (US / EMEA / APAC / other)? | 65% US, 35% non-US | Locations, follow-the-sun |
-| O4 | Where does the SOC report: CISO, CIO, or a CSO with physical security as well? | CISO | Authority (MITRE S2) |
-| O5 | Inside the SOC or outside: vulnerability management, pen testing, insider threat, IAM operations, firewall operations? | VM, pen test, insider threat in; IAM and firewalls out | Functions, headcount |
-
-## Government
-
-| # | Question | Current guess | Affects |
-|---|---|---|---|
-| G1 | Which contract types: DoD (CUI), civilian agencies (FedRAMP/FISMA), DOE, other? | DoD CUI | Regulatory table |
-| G2 | Required CMMC level(s), and current certification status? | Level 2, not yet certified | Phasing |
-| G3 | Any classified programmes? Does the SOC have any role in them, or does a separate ISSM team run them? | Yes; separate ISSM | Government SOC scope |
-| G4 | Is ITAR or EAR technical data present outside the government BU, e.g. R&D? | Yes, in R&D | US-persons scope |
-| G5 | Any contract requirement for an organisationally separate SOC? | No | Model C weight |
-
-## OT and construction
+## Still open
 
 | # | Question | Current guess | Affects |
 |---|---|---|---|
-| T1 | Number of active construction sites and permanent OT sites? | 30–80 | OT sizing |
-| T2 | OT in scope: site control systems, BMS, lab rigs, client-owned systems? | Own systems only | Scope, liability |
-| T3 | Is any work for critical-infrastructure clients that would bring CIRCIA into play? | Possibly | Reporting |
-
-## Operating parameters
-
-| # | Question | Current guess | Affects |
-|---|---|---|---|
-| P1 | Budget envelope (opex and capex) and fully loaded cost per FTE by region? | Not set | Cost comparison |
-| P2 | Hiring constraints: US-only roles, offshore allowed, union or works-council rules in the EU? | Offshore allowed except government work | Locations |
-| P3 | Existing tooling contracts to keep (EDR, SIEM, cloud)? | None | Technology |
-| P4 | Target date for initial operating capability? | 12 months | Phasing |
-| P5 | Any IR retainer or insurer conditions? | Insurer requires a retainer | Suppliers |
-
-## Decision weighting
-
-| # | Question | Current guess | Affects |
-|---|---|---|---|
+| Q1 | Is "Washington" DC/NoVA or Washington State? | DC/NoVA | Government SOC and SCIF site |
+| Q2 | Where are the other 20% of staff (countries)? | Spread across EMEA/APAC | Forward IR, GDPR, local law |
+| Q3 | Does "all cyber security functions" include GRC, IAM administration and firewall rule operations? | No: the SOC engineers and monitors, but does not administer | ~40–80 FTE swing |
+| Q4 | Highest classification level and roughly how many classified systems or programmes? Are any SCIFs already available? | Secret; existing facilities unknown | SCIF count, cleared headcount |
+| Q5 | Number of sites with OT (BMS/fuel), and is client-owned OT in scope? | ~300 sites; own OT only | OT tier costs |
+| Q6 | Is the company US-listed (SEC rules)? | Yes | Disclosure process |
+| Q7 | Any civilian agency systems run on the agency's behalf (contractor-operated federal systems)? | Some | NIST 800-53 / ATO scope |
+| Q8 | Is there a preferred tier, or a budget ceiling? | Sufficient | Recommendation |
 | D1 | Confirm the scorecard weights in [comparison](20-comparison.md) | As shown | Recommendation |
-| D2 | Appetite for follow-the-sun versus US-only 24x7? | Follow-the-sun | Locations, cost |
