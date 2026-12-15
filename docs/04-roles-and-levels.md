@@ -1,0 +1,62 @@
+---
+title: Roles and levels
+nav_order: 5
+---
+
+# Roles, skills and levels
+
+The role catalogue is common to all models. Work-role names follow the NICE Framework Components v2.0.0 (NIST, March 2025).
+
+## Seniority bands
+
+| Band | Title pattern | Experience | Scope | Target mix |
+|---|---|---|---|---|
+| L1 | Associate analyst / engineer | 0–2 yrs | Runbook execution; triage | 20–25% |
+| L2 | Analyst / engineer | 2–5 yrs | Independent investigation and build work | 35% |
+| L3 | Senior | 5–8 yrs | Complex cases; mentors; owns a domain | 25% |
+| L4 | Lead / principal | 8+ yrs | Technical authority; cross-team design | 10% |
+| L5 | Manager / head | Leadership | People, budget, stakeholders | 5–8% |
+
+MITRE §4.1–4.2 advises hiring for aptitude and growing staff internally. L1 is the main intake, and promotion to L2 is expected within 18–24 months. Rotation between ops, hunting and engineering supports retention (MITRE §4.3).
+
+## Role catalogue
+
+| Role | Function | NICE work role | Bands | Core skills | Example certifications |
+|---|---|---|---|---|---|
+| SOC Director | Leadership | Executive Cybersecurity Leadership | L5+ | Ops leadership, crisis management, board communication | CISSP, CISM |
+| Function head | Leadership | Program Management; Cybersecurity Policy and Planning | L5 | Function delivery, budget | — |
+| Shift / watch lead | Ops | Defensive Cybersecurity | L3–L4 | Queue management, escalation judgement, handover | GCIH |
+| Triage analyst (T1) | Ops | Defensive Cybersecurity | L1–L2 | SIEM/EDR use, phishing analysis, ATT&CK basics | Security+, GCIA, BTL1 |
+| Incident analyst / responder (T2–T3) | Ops | Incident Response | L2–L4 | Host and network forensics, cloud IR, scripting | GCIH, GCFA, GCFE |
+| Major incident manager | Ops | Incident Response | L4 | Coordination, regulatory clocks, executive comms | — |
+| Forensic analyst | Ops | Digital Forensics | L2–L4 | Disk and memory forensics, chain of custody | GCFA, GCFE, EnCE |
+| Malware analyst | Ops | Threat Analysis | L3–L4 | Reverse engineering, sandboxing | GREM |
+| CTI analyst | CTI | Threat Analysis | L2–L4 | Intelligence cycle, adversary tracking, writing | GCTI |
+| Threat hunter | Hunting | Defensive Cybersecurity; Threat Analysis | L3–L4 | Hypothesis design, query languages, data analysis | GCIA, GCFA |
+| Detection engineer | Detection | Defensive Cybersecurity | L2–L4 | Sigma/KQL/SPL, detection-as-code, testing | — |
+| Data scientist | Detection | Data Science (Data/AI category) | L3–L4 | Anomaly detection, Python, feature engineering | — |
+| SOAR / automation engineer | Platform | Software Development | L2–L4 | Python, APIs, playbook design | — |
+| Platform / SIEM engineer | Platform | Infrastructure Support | L2–L4 | Data pipelines, SIEM administration, cloud infrastructure | Vendor certifications |
+| Security architect (SOC) | Platform | Cybersecurity Architecture | L4 | Sensing architecture, enclave design | — |
+| OT security analyst / engineer | OT cell | Defensive Cybersecurity (OT) | L2–L4 | ICS protocols, Purdue model, safety culture | GICSP, GRID |
+| Red team operator | Offensive | Vulnerability Analysis; Exploitation Analysis | L3–L4 | Adversary emulation, C2, evasion | OSCP, OSEP, CRTO |
+| Purple team / BAS engineer | Offensive | Vulnerability Analysis | L2–L3 | Emulation plans, detection validation | — |
+| Vulnerability analyst | VM | Vulnerability Analysis | L1–L3 | Scanning, risk scoring (CVSS/EPSS/KEV) | — |
+| Pen tester | VM / Offensive | Vulnerability Analysis | L2–L4 | Web, application, cloud and OT testing | OSCP, GPEN |
+| Insider threat analyst | Insider | Insider Threat Analysis | L2–L4 | UEBA, HR/Legal process, privacy | — |
+| Deception engineer | Expanded ops | Defensive Cybersecurity | L3 | Decoy design | — |
+| SOC governance / metrics analyst | Governance | Program Management | L2–L3 | Metrics, reporting, audit evidence | — |
+| SOC trainer / exercise lead | Governance | Cybersecurity Curriculum Development / Instruction | L3 | Cyber range, tabletops | — |
+| BU liaison | Governance | Cybersecurity Policy and Planning | L3–L4 | Business context, risk translation | — |
+
+## Government cell specifics
+
+- **US persons only** for ITAR and CUI systems. If classified programmes exist, a subset of staff needs clearances (A3). Budget for the time and cost of sponsorship.
+- Cross-train on NIST SP 800-171 r2 evidence and DFARS 7012 reporting.
+
+## Staffing rules used
+
+- One 24x7 seat ≈ **4.8 FTE**; minimum **2 analysts on shift** (MITRE §3.6, §4.5).
+- Follow-the-sun daytime seat (8h × 7d per hub) ≈ **1.6 FTE per hub**.
+- Triage to advanced-analysis ratio of about **3:1 to 5:1** in headcount (MITRE §4.5).
+- Automation reduces triage headcount but adds engineering headcount (MITRE §4.5, §8.5).

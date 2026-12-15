@@ -1,0 +1,20 @@
+---
+title: References
+nav_order: 40
+---
+
+# References
+
+1. Campbell, A., Gutierrez, M., Lancelott, M. *Operating Model Canvas*. Van Haren, 2017. <https://operatingmodelcanvas.com/>
+2. Knerler, K., Parker, I., Zimmerman, C. *11 Strategies of a World-Class Cybersecurity Operations Center*. MITRE, 2022. Section references in these pages (§x.y) point here.
+3. NIST. *The NIST Cybersecurity Framework (CSF) 2.0*. NIST CSWP 29, Feb 2024. <https://doi.org/10.6028/NIST.CSWP.29>
+4. NIST. *Incident Response Recommendations and Considerations for Cybersecurity Risk Management*. SP 800-61 Rev. 3, Apr 2025. <https://doi.org/10.6028/NIST.SP.800-61r3>
+5. NIST. *Workforce Framework for Cybersecurity (NICE Framework)*. SP 800-181 Rev. 1, and NICE Framework Components v2.0.0, Mar 2025. <https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center>
+6. MITRE ATT&CK (Enterprise and ICS). <https://attack.mitre.org/>
+7. NIST. *Protecting Controlled Unclassified Information in Nonfederal Systems*. SP 800-171 Rev. 2. <https://doi.org/10.6028/NIST.SP.800-171r2>
+8. DoD. CMMC Program, 32 CFR Part 170. <https://dodcio.defense.gov/CMMC/About/>
+9. DFARS 252.204-7012, *Safeguarding Covered Defense Information and Cyber Incident Reporting*. <https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.>
+10. SEC. *Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure*. Release 33-11216, Jul 2023. <https://www.sec.gov/rules/final/2023/33-11216.pdf>
+11. CISA. Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) rulemaking. <https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia>
+12. Cloud Security Alliance. *CMMC certification deadlines are coming soon*, Jul 2026. <https://cloudsecurityalliance.org/blog/2026/07/15/cmmc-certification-deadlines-are-coming-soon-here-s-what-that-means-for-you>
+13. Hunton Andrews Kurth. *CISA plans to finalize cyber incident reporting regulations in September 2026*. <https://www.hunton.com/privacy-and-cybersecurity-law-blog/cisa-plans-to-finalize-cyber-incident-reporting-regulations-in-september-2026>
