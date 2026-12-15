@@ -141,6 +141,7 @@ def build(mmdc, pp):
         meta, text = front((DOCS / p).read_text())
         titles[p] = meta.get("title", p)
         bodies[p] = text
+    rendered = []
     for n, p in enumerate(order):
         text = bodies[p]
         blocks = []
@@ -163,6 +164,7 @@ def build(mmdc, pp):
         nxt = order[n+1] if n + 1 < len(order) else None
         pager = '<div class="pager">' + (f'<a href="{out_name(prev)}"><small>Previous</small>{html.escape(titles[prev])}</a>' if prev else "") + \
                 (f'<a href="{out_name(nxt)}" style="text-align:right"><small>Next</small>{html.escape(titles[nxt])}</a>' if nxt else "") + "</div>"
+        rendered.append((p, h))
         nav = nav_html(p, titles)
         page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(titles[p])} · Greenfield SOC</title>{FONTS}<style>{CSS}</style></head><body>
@@ -182,7 +184,59 @@ def build(mmdc, pp):
                 '<style>@media print{.noprint{display:none}}</style>')
         s = f.read_text()
         f.write_text(s.replace("<body>", "<body>" + link, 1) if "<body>" in s else s)
+    build_single(order, titles, rendered)
     return order
+
+
+ARTIFACT_LINKS = [("Five Cs pitch", "https://claude.ai/artifact/42emfVBg5bXupybkM7CLyk"),
+                  ("Operating model canvas (A3)", "https://claude.ai/artifact/MhcAbgz1PAPXHPeD6vvnEw"),
+                  ("IR risk explainer", "https://claude.ai/artifact/YYfXfs3YxMdGdJMaMuWbwj")]
+
+
+def hid(p): return "home" if p == "index.md" else re.sub(r"^\d+-", "", p[:-3])
+
+
+def build_single(order, titles, rendered):
+    """One-file version with #hash routing, for hosts that serve a single page (claude.ai artifacts)."""
+    out = ROOT / "site-single"; out.mkdir(exist_ok=True)
+    def fix(h):
+        h = re.sub(r'href="([\w-]+)\.html(#[^"]*)?"', lambda m: f'href="#{hid(m.group(1) + ".md")}"' if (DOCS / (m.group(1) + ".md")).exists() else m.group(0), h)
+        h = h.replace('href="index.html"', 'href="#home"')
+        def img(m):
+            f = DOCS / m.group(1)
+            return f'<div class="dg">{f.read_text()}</div>' if f.exists() and f.suffix == ".svg" else m.group(0)
+        h = re.sub(r'<img alt="[^"]*" src="([^"]+\.svg)"\s*/?>', img, h)
+        for t_, href in EXTRAS:
+            url = dict(ARTIFACT_LINKS).get(t_)
+            h = h.replace(f'href="{href}"', f'href="{url}" target="_blank" rel="noopener"' if url else 'href="#value-stream-maps"')
+        h = re.sub(r'href="(canvas|explainers|vsm|pitch)/[^"]*"', lambda m: 'href="%s"' % {"canvas": ARTIFACT_LINKS[1][1], "explainers": ARTIFACT_LINKS[2][1], "pitch": ARTIFACT_LINKS[0][1]}.get(m.group(1), "#value-stream-maps"), h)
+        return h
+    navs = []
+    for g, pages in GROUPS:
+        navs.append(f"<h4>{g}</h4>" + "".join(f'<a href="#{hid(p)}" data-p="{hid(p)}">{html.escape(titles[p])}</a>' for p in pages))
+    navs.append("<h4>Briefing pages</h4>" + "".join(f'<a href="{u}" target="_blank" rel="noopener">{t_}</a>' for t_, u in ARTIFACT_LINKS))
+    nav = "".join(navs)
+    secs = []
+    for n, (p, h) in enumerate(rendered):
+        h = re.sub(r'<div class="pager">.*?</div>', "", h, flags=re.S)
+        prev = order[n-1] if n else None; nxt = order[n+1] if n + 1 < len(order) else None
+        pager = '<div class="pager">' + (f'<a href="#{hid(prev)}"><small>Previous</small>{html.escape(titles[prev])}</a>' if prev else "") + \
+                (f'<a href="#{hid(nxt)}" style="text-align:right"><small>Next</small>{html.escape(titles[nxt])}</a>' if nxt else "") + "</div>"
+        secs.append(f'<section id="{hid(p)}" data-t="{html.escape(titles[p])}" hidden>{fix(h)}{pager}</section>')
+    js = """<script>{const S=[...document.querySelectorAll('main>section')],A=[...document.querySelectorAll('nav a[data-p]')],M=document.querySelector('details.menu');
+function show(){let id=location.hash.slice(1);let s=S.find(x=>x.id===id);if(!s){const el=id&&document.getElementById(id);s=el?el.closest('main>section'):null}s=s||S[0];
+S.forEach(x=>x.hidden=x!==s);A.forEach(a=>a.classList.toggle('on',a.dataset.p===s.id));document.title=s.dataset.t+' · Greenfield SOC';if(M)M.open=false;
+const el=id&&id!==s.id?document.getElementById(id):null;if(el)el.scrollIntoView();else window.scrollTo(0,0)}
+addEventListener('hashchange',show);show()}</script>"""
+    page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenfield SOC operating model</title>
+<meta name="claude:search" content="A multi-section reference website for a greenfield in-house security operations centre design: operating models, headcount by level, costs, workflows, value stream maps, infrastructure and chargeback. Readers move between sections from a side menu or phone menu. Clean white pages with teal accents, serif headings and scrollable tables.">
+{FONTS}<style>{CSS}</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="#home">Greenfield SOC</a><a class="pitch" href="{ARTIFACT_LINKS[0][1]}" target="_blank" rel="noopener">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav>{nav}</nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav>{nav}</nav></aside><main>{''.join(secs)}
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div>{js}</body></html>"""
+    (out / "index.html").write_text(page)
 
 
 if __name__ == "__main__":
