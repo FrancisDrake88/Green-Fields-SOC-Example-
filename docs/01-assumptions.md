@@ -24,6 +24,8 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | A10 | Classification | Confirmed (aspiration) | Top-level US government work: a **path to TS/SCI and SAP**; no existing SCIFs assumed | Phased SCIF and clearance plan ([design](09-government-and-ot.md)) |
 | A11 | Engineering and BU partnering | Confirmed scope; reading assumed | The organisation builds and runs its own SOC environment, deploys sensors and EDR, and runs ingestion pipelines. "Steward projects of a non-cyber nature from the BUs" is read as **embedded BU security partners (BISO pattern) and project security engineers** who give security-by-design and assurance on BU-led IT, OT, construction and R&D projects | +~50 FTE at the sufficient tier |
 | A12 | Estimated parameters | Estimated | Non-US footprint, FCL, isolated sites, transfers and more: see the [estimates table](08-open-questions.md) | Logged per item |
+| A13 | Accreditation | Confirmed | Internal ATO/ATC sign-off (RMF); package preparation for government AOs | ~25 FTE ([accreditation](13-accreditation.md)) |
+| A14 | Options | Confirmed | Develop A and B; C rejected | [Comparison](20-comparison.md) |
 | A8 | Budget | Confirmed | Cost each model at **poor / sufficient / platinum** tiers | [Budget tiers](06-budget-tiers.md) |
 | A9 | US-listed public company | Assumed | SEC 8-K Item 1.05 applies | Disclosure process |
 

@@ -53,6 +53,8 @@ MITRE §4.1–4.2 advises hiring for aptitude and growing staff internally. L1 i
 | Data pipeline engineer | Security Engineering | Data Analysis; Software Development | L2–L4 | Log routing, parsing, schema (OCSF/ECS), streaming, cost control | — |
 | BU security partner (BISO) | BU partnering | Cybersecurity Policy and Planning; Executive Cybersecurity Leadership | L4–L5 | Business translation, risk, programme governance | CISSP, CISM |
 | Project security engineer | BU partnering | Secure Project Management; Cybersecurity Architecture | L2–L4 | Security-by-design, requirements, assurance in project gates | — |
+| Security control assessor | Accreditation | Security Control Assessment | L2–L4 | RMF, SP 800-53A testing, independent of designers | CGRC, CISA |
+| Accreditation lead / AO adviser | Accreditation | Authorizing Official / Designating Representative support | L4–L5 | Risk recommendation, POA&M governance | CGRC, CISSP |
 | SOC governance / metrics analyst | Governance | Program Management | L2–L3 | Metrics, reporting, audit evidence | — |
 | SOC trainer / exercise lead | Governance | Cybersecurity Curriculum Development / Instruction | L3 | Cyber range, tabletops | — |
 | BU liaison | Governance | Cybersecurity Policy and Planning | L3–L4 | Business context, risk translation | — |

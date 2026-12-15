@@ -32,6 +32,7 @@ FUNCS = [  # key, label, poor multiplier, platinum multiplier
     ("iam", "IAM operations (IGA, PAM, access reviews)", 0.8, 1.2),
     ("net", "Network security operations (firewall, proxy, WAF)", 0.8, 1.2),
     ("bisp", "BU security partners and project security engineers", 0.5, 1.5),
+    ("acc", "Security accreditation (ATO/ATC assessment and sign-off)", 0.7, 1.3),
 ]
 
 # Sufficient-tier FTE by unit, in FUNCS order.
@@ -39,9 +40,9 @@ MODELS = {
     "A": {
         "name": "Centralised, US multi-site",
         "units": {
-            "Core": [13, 11, 40, 30, 6, 11, 13, 13, 24, 19, 8, 3, 31, 24, 18, 14, 0, 30, 35, 25, 20],
-            "Government cell": [2, 2, 20, 12, 2, 3, 4, 3, 3, 3, 3, 1, 4, 4, 3, 3, 0, 10, 4, 3, 4],
-            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 6, 2, 28, 3, 2, 6, 6],
+            "Core": [13, 11, 40, 30, 6, 11, 13, 13, 24, 19, 8, 3, 31, 24, 18, 14, 0, 30, 35, 25, 20, 14],
+            "Government cell": [2, 2, 20, 12, 2, 3, 4, 3, 3, 3, 3, 1, 4, 4, 3, 3, 0, 10, 4, 3, 4, 9],
+            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 6, 2, 28, 3, 2, 6, 6, 2],
         },
         "cleared": ["Government cell"],
         "tech_factor": 1.00, "floors_sites": 3,
@@ -49,9 +50,9 @@ MODELS = {
     "B": {
         "name": "Hierarchical hub and spoke",
         "units": {
-            "Global SOC": [12, 10, 40, 30, 6, 10, 12, 12, 22, 18, 8, 3, 30, 22, 18, 14, 0, 30, 35, 25, 20],
-            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 5, 3, 3, 0, 10, 4, 3, 4],
-            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 3, 6, 2, 30, 3, 2, 6, 6],
+            "Global SOC": [12, 10, 40, 30, 6, 10, 12, 12, 22, 18, 8, 3, 30, 22, 18, 14, 0, 30, 35, 25, 20, 14],
+            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 5, 3, 3, 0, 10, 4, 3, 4, 9],
+            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 3, 6, 2, 30, 3, 2, 6, 6, 2],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.05, "floors_sites": 4,
@@ -59,11 +60,11 @@ MODELS = {
     "C": {
         "name": "Coordinating + federated BU SOCs",
         "units": {
-            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 8, 6, 4, 10, 3, 2, 4, 6, 2, 4, 0, 14, 20, 10, 4],
-            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 6, 8, 14, 3, 5, 1, 18, 12, 12, 8, 0, 8, 15, 10, 10],
-            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 5, 3, 3, 0, 10, 4, 3, 4],
-            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 6, 8, 3, 32, 4, 3, 8, 8],
-            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 3, 3, 2, 0, 3, 3, 3, 4],
+            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 8, 6, 4, 10, 3, 2, 4, 6, 2, 4, 0, 14, 20, 10, 4, 6],
+            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 6, 8, 14, 3, 5, 1, 18, 12, 12, 8, 0, 8, 15, 10, 10, 6],
+            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 5, 3, 3, 0, 10, 4, 3, 4, 9],
+            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 6, 8, 3, 32, 4, 3, 8, 8, 3],
+            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 3, 3, 2, 0, 3, 3, 3, 4, 1],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.25, "floors_sites": 6,
@@ -127,22 +128,24 @@ def cost(model, tier):
 
 
 def unit_table(model):
-    units = fte(model, "Sufficient")
-    names = list(units)
-    lines = ["| Function | " + " | ".join(names) + " | Total |",
-             "|---|" + "---|" * (len(names) + 1)]
-    for i, (_, label, _, _) in enumerate(FUNCS):
-        row = [units[n][i] for n in names]
-        if sum(row) == 0:
-            continue
-        lines.append(f"| {label} | " + " | ".join(str(x) if x else "-" for x in row) + f" | {sum(row)} |")
-    tot = [sum(units[n]) for n in names]
-    lines.append("| **Total** | " + " | ".join(f"**{t}**" for t in tot) + f" | **{sum(tot)}** |")
-    tl = ["", "| Tier | FTE | Of which cleared | Run cost $M/yr |", "|---|---|---|---|"]
-    for t in TIERS:
-        c = cost(model, t)
-        tl.append(f"| {t} | {c['fte']} | {c['cleared']} | {c['total']:.0f} |")
-    return "\n".join(lines + tl)
+    out = []
+    for tier in TIERS:
+        units = fte(model, tier)
+        names = list(units)
+        c = cost(model, tier)
+        out += [f"### {tier} tier: {c['fte']} FTE, about ${c['total']:.0f}M/yr", "",
+                "| Function | " + " | ".join(names) + " | Total |",
+                "|---|" + "---|" * (len(names) + 1)]
+        for i, (_, label, _, _) in enumerate(FUNCS):
+            row = [units[n][i] for n in names]
+            if sum(row) == 0:
+                continue
+            out.append(f"| {label} | " + " | ".join(str(x) if x else "-" for x in row) + f" | {sum(row)} |")
+        tot = [sum(units[n]) for n in names]
+        out.append("| **Total** | " + " | ".join(f"**{x}**" for x in tot) + f" | **{sum(tot)}** |")
+        out += ["", f"Run cost ($M/yr): people {c['people']:.0f} (of which {c['cleared']} cleared staff), training {c['training']:.1f}, "
+                f"technology {c['tech']:.0f}, facilities and SCIFs {c['fac']:.1f}. **Total {c['total']:.0f}.**", ""]
+    return "\n".join(out).rstrip()
 
 
 def summary_table():

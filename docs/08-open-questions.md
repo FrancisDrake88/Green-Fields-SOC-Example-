@@ -42,6 +42,6 @@ These are sized to the enterprise and treated as working assumptions. Correct an
 
 | # | Decision | Default until told otherwise |
 |---|---|---|
-| D1 | Scorecard weights in [comparison](20-comparison.md) | As shown |
-| D2 | Model choice: B (recommended) or A | B |
-| D3 | Is the "BU security partner" reading of "steward non-cyber BU projects" right? | Yes |
+| D1 | Scorecard weights | **Answered: no A vs B choice.** Criteria are kept only as an explanatory profile ([how they differ](20-comparison.md)) |
+| D2 | Model choice | **Answered: both A and B in full at all three tiers; C rejected** |
+| D3 | BU security partner reading | **Answered: yes, plus the accreditation function** ([accreditation](13-accreditation.md)) |

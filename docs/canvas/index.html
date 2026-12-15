@@ -55,7 +55,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
 <header>
  <div>
   <h1>Security Operations Centre: operating model canvas</h1>
-  <p>Target state, draft v0.3 (15 Dec 2026). Recommended: Model B, hierarchical, sufficient tier. Greenfield, fully in-house SOC for a US multinational, 100k+ employees: R&amp;D, construction, training and government programmes. Format: Campbell, Gutierrez &amp; Lancelott, <i>Operating Model Canvas</i> (POLISM + value proposition).</p>
+  <p>Target state, draft v0.4 (15 Dec 2026). Two models developed in full at three cost tiers: A centralised, B hierarchical. Greenfield, fully in-house SOC for a US multinational, 100k+ employees: R&amp;D, construction, training and government programmes. Format: Campbell, Gutierrez &amp; Lancelott, <i>Operating Model Canvas</i> (POLISM + value proposition).</p>
  </div>
  <p class="as"><b>Confirmed:</b> 350k+ endpoints, 50k+ servers, 20k+ cloud accounts; all IT shared, with unknown shadow IT and OT; DoD and civilian work, classified in several BUs; ITAR across BUs; large OT estate (BMS on every site, fuel); 80% of staff in the US (West Coast, Texas, Florida, Washington, Northeast); the SOC owns all cyber security functions, including GRC, IAM operations and firewall operations; ~100 major OT sites plus ~100 BMS-only sites, some isolated with their own power and water treatment; aiming for TS/SCI and SAP work. <b>Assumed:</b> US-listed (SEC 8-K Item 1.05); no existing SCIFs.</p>
 </header>
@@ -96,7 +96,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
 <section class="org">
  <h2>Organisation <small>people and structure</small></h2>
  <div class="tree">
-  <div class="top">SOC Director (reports to CISO; written charter, MITRE S2). Model B: Global SOC + Government SOC + OT/Construction SOC</div>
+  <div class="top">SOC Director (reports to CISO; written charter, MITRE S2). Model A: one SOC with Government and OT cells. Model B: Global SOC + Government SOC + OT/Construction SOC.</div>
   <div>Cyber Defence Ops: 24x7 triage, IR, forensics, malware</div>
   <div>Threat Intel &amp; Hunting</div>
   <div>Detection &amp; Analytics Engineering, data science</div>
@@ -104,12 +104,12 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
   <div>Security Engineering: SOC platform, sensors and EDR, data pipelines</div>
   <div>Vulnerability, Exposure &amp; Asset Discovery</div>
   <div>Security Services: GRC, IAM ops, network security ops</div>
-  <div>BU security partners: BISO per BU, project security engineers</div>
+  <div>BU security partners and Accreditation (ATO/ATC sign-off)</div>
   <div class="sp">Government SOC: cleared, path to TS/SCI and SAP</div>
   <div class="sp">OT/Construction SOC: ~200 sites, including power and water</div>
  </div>
  <ul>
-  <li>Model B: about <b>405 / 589 / 799 FTE</b> at the poor, sufficient and platinum tiers, costing about <b>$124M / $204M / $312M a year</b> to run (estimate).</li>
+  <li>Headcount (poor / sufficient / platinum): <b>Model A 417 / 603 / 814 FTE</b>, about $123M / $203M / $310M a year; <b>Model B 422 / 614 / 832 FTE</b>, about $127M / $210M / $321M a year (estimates).</li>
   <li>Roles follow NICE Framework work roles (NIST SP 800-181r1). Career bands L1 Associate to L5 Head.</li>
   <li>IAM and firewall admins have no access to SOC tools (separation of duties). Insider-threat analysts are kept separate (MITRE S3.3.3).</li>
   <li>SOC governance, metrics, training and communications have their own team (MITRE Table 1).</li>
@@ -161,7 +161,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
  <h2>Management system <small>planning, performance, risk, people</small></h2>
  <div class="cols">
  <ul>
-  <li><b>Governance.</b> SOC charter; CISO-chaired security operations council monthly; quarterly BU risk reviews.</li>
+  <li><b>Governance.</b> SOC charter; CISO-chaired council monthly; quarterly BU risk reviews; internal AO signs ATO/ATC.</li>
   <li><b>Planning.</b> Annual threat-informed plan, 3-year roadmap, zero-based budget.</li>
   <li><b>Performance.</b> MTTD, MTTR, ATT&amp;CK coverage, escalation accuracy, telemetry health, analyst load (MITRE S10.3).</li>
   <li><b>Crisis.</b> Severity matrix linked to enterprise crisis management and the SEC disclosure committee.</li>

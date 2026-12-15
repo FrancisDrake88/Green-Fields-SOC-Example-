@@ -21,6 +21,7 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 | Classified level | Secret, 1 closed area or SCIF (NoVA) | TS, then TS/SCI; 2 SCIFs (NoVA, Texas) | TS/SCI + SAP-ready; 3 SCIFs (adds West Coast) |
 | OT sites monitored | ~50 major | ~100 major + ~100 BMS | All, with redundant links to isolated sites |
 | BU security partners | 1 BISO per BU; reviews of major projects only | BISO per BU + project security engineers in every major project | Embedded engineer per large programme |
+| Accreditation (ATO/ATC) | Government ATOs first; internal ATC backlog accepted | All ATOs and ATCs on cycle | Continuous ATO with automated evidence |
 | GRC, IAM ops, network security ops | Compliance minimum; manual access reviews | Automated IGA, PAM everywhere; policy-as-code firewalls | Continuous control monitoring |
 | Risk accepted | Slow detection of advanced actors; OT blind spots; key-person risk | Residual OT and shadow-IT gaps | Lowest |
 | CMMC / DCSA fit | Pass is achievable but fragile | Comfortable | Comfortable, with margin |
@@ -30,23 +31,23 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 400 | 120 | 578 | 197 | 781 | 300 |
-| B: Hierarchical hub and spoke | 405 | 124 | 589 | 204 | 799 | 312 |
-| C: Coordinating + federated BU SOCs | 441 | 140 | 636 | 228 | 861 | 347 |
+| A: Centralised, US multi-site | 417 | 123 | 603 | 203 | 814 | 310 |
+| B: Hierarchical hub and spoke | 422 | 127 | 614 | 210 | 832 | 321 |
+| C: Coordinating + federated BU SOCs | 458 | 143 | 661 | 234 | 894 | 356 |
 
 ## Breakdown by model and tier
 
 | Model | Tier | FTE | Cleared | People | Training | Technology | Facilities and SCIF | Total |
 |---|---|---|---|---|---|---|---|---|
-| A | Poor | 400 | 66 | 76 | 2.4 | 39 | 3.0 | **120** |
-| A | Sufficient | 578 | 93 | 125 | 6.9 | 60 | 4.8 | **197** |
-| A | Platinum | 781 | 126 | 192 | 14.1 | 87 | 6.9 | **300** |
-| B | Poor | 405 | 72 | 77 | 2.4 | 41 | 3.6 | **124** |
-| B | Sufficient | 589 | 104 | 128 | 7.1 | 63 | 5.6 | **204** |
-| B | Platinum | 799 | 142 | 198 | 14.4 | 91 | 8.0 | **312** |
-| C | Poor | 441 | 72 | 84 | 2.6 | 48 | 4.8 | **140** |
-| C | Sufficient | 636 | 104 | 138 | 7.6 | 75 | 7.2 | **228** |
-| C | Platinum | 861 | 142 | 212 | 15.5 | 109 | 10.2 | **347** |
+| A | Poor | 417 | 72 | 79 | 2.5 | 39 | 3.0 | **123** |
+| A | Sufficient | 603 | 102 | 131 | 7.2 | 60 | 4.8 | **203** |
+| A | Platinum | 814 | 138 | 201 | 14.7 | 87 | 6.9 | **310** |
+| B | Poor | 422 | 78 | 80 | 2.5 | 41 | 3.6 | **127** |
+| B | Sufficient | 614 | 113 | 134 | 7.4 | 63 | 5.6 | **210** |
+| B | Platinum | 832 | 154 | 206 | 15.0 | 91 | 8.0 | **321** |
+| C | Poor | 458 | 78 | 87 | 2.7 | 48 | 4.8 | **143** |
+| C | Sufficient | 661 | 113 | 144 | 7.9 | 75 | 7.2 | **234** |
+| C | Platinum | 894 | 154 | 221 | 16.1 | 109 | 10.2 | **356** |
 
 ## Key parameters
 

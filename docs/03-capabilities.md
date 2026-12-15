@@ -56,6 +56,7 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | C37 | Governance, risk and compliance | GV.OC, GV.RM, GV.PO | A | CMMC, NISPOM, FedRAMP/agency ATOs; ISSM/ISSO for classified systems; audit evidence |
 | C38 | IAM operations | PR.AA | A | Joiner-mover-leaver, IGA, PAM and access reviews for 100k+ users and 20k+ cloud accounts |
 | C40 | BU security partnering and project assurance | GV.RR, GV.SC, PR.PS | I | BISO per BU; security-by-design reviews and assurance on BU-led IT, OT, construction and R&D projects; security requirements in project gates |
+| C41 | Security accreditation (ATO/ATC) | GV.RM, ID.RA, GV.OV | A | Independent assessment; internal AO sign-off; packages for DCSA, agency and IC AOs ([details](13-accreditation.md)) |
 | C39 | Network security operations | PR.IR, PR.PS | A | Firewall, proxy and WAF rule operations, including OT firewalls at sites |
 
 ATT&CK coverage is measured against the Enterprise and ICS matrices. Coverage priorities are set by CTI, not by matrix completeness.

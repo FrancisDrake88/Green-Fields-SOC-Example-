@@ -24,3 +24,6 @@ nav_order: 40
 17. NIST. *Guide to Operational Technology (OT) Security*. SP 800-82 Rev. 3, Sep 2023. <https://doi.org/10.6028/NIST.SP.800-82r3>
 18. ISA/IEC 62443 series, *Security for industrial automation and control systems*. <https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards>
 19. EPA. America's Water Infrastructure Act §2013 risk and resilience assessments. <https://www.epa.gov/waterresilience/awia-section-2013>
+20. NIST. *Risk Management Framework for Information Systems and Organizations*. SP 800-37 Rev. 2, Dec 2018. <https://doi.org/10.6028/NIST.SP.800-37r2>
+21. NIST. *Security and Privacy Controls for Information Systems and Organizations*. SP 800-53 Rev. 5. <https://doi.org/10.6028/NIST.SP.800-53r5>
+22. DCSA. *Assessment and Authorization Process Manual (DAAPM)*. <https://www.dcsa.mil/Industrial-Security/National-Industrial-Security-Program-Oversight/NISP-Authorization-Office-NAO/>

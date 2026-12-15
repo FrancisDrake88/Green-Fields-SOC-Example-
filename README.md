@@ -2,7 +2,7 @@
 
 Design work for a fully in-house Security Operations Centre (SOC) at a US multinational with 100k+ employees, spanning R&D, construction, training and government programmes.
 
-Status: **draft v0.3**, updated with two rounds of answers. Numbers are informed estimates pending the open questions in [`docs/08-open-questions.md`](docs/08-open-questions.md).
+Status: **draft v0.4**. Models A and B both developed in full at poor / sufficient / platinum; C rejected. Numbers are informed estimates pending the open questions in [`docs/08-open-questions.md`](docs/08-open-questions.md).
 
 ## Contents
 
@@ -18,8 +18,9 @@ Status: **draft v0.3**, updated with two rounds of answers. Numbers are informed
 | [`docs/09-government-and-ot.md`](docs/09-government-and-ot.md) | Classified path to TS/SCI and SAP; OT and isolated utility sites |
 | [`docs/10-model-a-centralised.md`](docs/10-model-a-centralised.md) | Model A: large centralised, US multi-site |
 | [`docs/11-model-b-hierarchical.md`](docs/11-model-b-hierarchical.md) | Model B: hierarchical hub and spoke |
-| [`docs/12-model-c-federated.md`](docs/12-model-c-federated.md) | Model C: coordinating SOC with federated BU SOCs |
-| [`docs/20-comparison.md`](docs/20-comparison.md) | Side-by-side comparison and recommendation |
+| [`docs/12-model-c-federated.md`](docs/12-model-c-federated.md) | Model C: coordinating SOC with federated BU SOCs (rejected) |
+| [`docs/13-accreditation.md`](docs/13-accreditation.md) | ATO/ATC accreditation function |
+| [`docs/20-comparison.md`](docs/20-comparison.md) | How A and B differ; characteristics profile |
 | [`docs/08-open-questions.md`](docs/08-open-questions.md) | Questions to close |
 | [`docs/references.md`](docs/references.md) | Sources |
 | [`model/soc_model.py`](model/soc_model.py) | Parametric headcount and cost model; run `python3 model/soc_model.py` to regenerate the tables |
