@@ -52,4 +52,9 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | C35 | Training and exercises | PR.AT | A | Tabletop exercises with executives and BUs (MITRE §11.8) |
 | C36 | Process improvement | ID.IM | A | Post-incident reviews and maturity assessment |
 
+**Scope extensions (outside MITRE Table 1, confirmed in v0.3)** |||||
+| C37 | Governance, risk and compliance | GV.OC, GV.RM, GV.PO | A | CMMC, NISPOM, FedRAMP/agency ATOs; ISSM/ISSO for classified systems; audit evidence |
+| C38 | IAM operations | PR.AA | A | Joiner-mover-leaver, IGA, PAM and access reviews for 100k+ users and 20k+ cloud accounts |
+| C39 | Network security operations | PR.IR, PR.PS | A | Firewall, proxy and WAF rule operations, including OT firewalls at sites |
+
 ATT&CK coverage is measured against the Enterprise and ICS matrices. Coverage priorities are set by CTI, not by matrix completeness.

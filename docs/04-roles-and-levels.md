@@ -45,6 +45,10 @@ MITRE §4.1–4.2 advises hiring for aptitude and growing staff internally. L1 i
 | Pen tester | VM / Offensive | Vulnerability Analysis | L2–L4 | Web, application, cloud and OT testing | OSCP, GPEN |
 | Insider threat analyst | Insider | Insider Threat Analysis | L2–L4 | UEBA, HR/Legal process, privacy | — |
 | Deception engineer | Expanded ops | Defensive Cybersecurity | L3 | Decoy design | — |
+| GRC analyst | GRC | Cybersecurity Policy and Planning; Security Control Assessment | L2–L4 | NIST 800-171/800-53, CMMC, evidence management | CISA, CGRC |
+| ISSM / ISSO | GRC (Government) | Systems Security Management | L3–L4 | DCSA DAAPM, ICD 503, JSIG | CGRC, Security+ (DoD 8140) |
+| IAM engineer / administrator | IAM ops | Identity and Access Management | L1–L4 | IGA, PAM, directory, federation | Vendor certifications |
+| Network security engineer | Network security ops | Network Operations; Cybersecurity Architecture | L2–L4 | Firewall, proxy, WAF, segmentation, OT firewalls | Vendor certifications, GICSP |
 | SOC governance / metrics analyst | Governance | Program Management | L2–L3 | Metrics, reporting, audit evidence | — |
 | SOC trainer / exercise lead | Governance | Cybersecurity Curriculum Development / Instruction | L3 | Cyber range, tabletops | — |
 | BU liaison | Governance | Cybersecurity Policy and Planning | L3–L4 | Business context, risk translation | — |
@@ -55,6 +59,13 @@ MITRE §4.1–4.2 advises hiring for aptitude and growing staff internally. L1 i
 - **Government unit (~80 FTE at the sufficient tier): all cleared.** The classified pool needs clearances at the level of the programmes it supports. The CUI pool needs US persons and favourable suitability checks. Sponsorship takes months, so hire cleared people first and sponsor in parallel.
 - Cross-train on NIST SP 800-171 r2 evidence, DFARS 7012 reporting, and NISPOM (32 CFR 117) reporting to DCSA.
 - OT staff need site-safety induction and familiarity with BMS and fuel systems.
+
+## Separation of duties
+
+Now that GRC, IAM administration and firewall operations sit in the same organisation as the SOC:
+- IAM and network-security administrators have **no administrative access to the SOC enclave**, SIEM or EDR consoles, and the SOC monitors their privileged actions like anyone else's (MITRE §3.3.4, §8.6).
+- GRC reports on SOC performance independently, and the annual maturity assessment stays external to the line (MITRE §10.2).
+- In Model B these functions sit in a **Security Services** division under the Director, not in the watch floors.
 
 ## Staffing rules used
 

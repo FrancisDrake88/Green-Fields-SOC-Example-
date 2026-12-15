@@ -5,7 +5,7 @@ nav_order: 2
 
 # Assumptions and drivers
 
-v0.2 (15 Dec 2026): updated with Andrew's answers. "Confirmed" means stated by Andrew. "Assumed" is still a guess and is tracked in [open questions](08-open-questions.md).
+v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" means stated by Andrew. "Assumed" is still a guess and is tracked in [open questions](08-open-questions.md).
 
 ## Organisation
 
@@ -15,12 +15,13 @@ v0.2 (15 Dec 2026): updated with Andrew's answers. "Confirmed" means stated by A
 | A2 | IT estate | Confirmed | **All corporate IT shared** across BUs; **unknown shadow IT and OT** | Favours central models; asset discovery is a Day-1 capability |
 | A3 | Government work | Confirmed | **DoD and civilian agencies; classified work** on some projects in several BUs | Cleared staff, SCIF(s), two watch pools in the Government unit |
 | A4 | Export control | Confirmed | **ITAR data present across BUs**, not only in Government | US-persons-only SOC for most scope; offshore hubs dropped |
-| A5 | OT | Confirmed | **Large OT estate**: BMS on every site, fuel systems and more; many unknowns | Dedicated OT unit; passive discovery first |
+| A5 | OT | Confirmed | **50–100 major OT sites + ~100 BMS-only sites**; some isolated with their own power and water treatment | Dedicated OT unit; disconnected-monitoring pattern ([design](09-government-and-ot.md)) |
 | A6 | Staff locations | Confirmed | **80% US**, split roughly evenly across West Coast, Texas, Florida, Washington and Northeast | US multi-site SOC |
-| A6a | "Washington" | Assumed | Washington, DC / Northern Virginia, since it fits the DoD and classified work | Government SOC and primary SCIF in NoVA |
+| A6a | "Washington" | Confirmed | Washington, DC / Northern Virginia | Government SOC and primary SCIF in NoVA |
 | A6b | Remaining 20% | Assumed | Outside the US, location unknown | Forward IR presence only |
 | A7 | Scope | Confirmed | **All cyber security functions** in the SOC, i.e. all of MITRE Table 1 including VM, pen test and insider threat | Full function set |
-| A7a | GRC, IAM administration, firewall rule operations | Assumed | Outside the SOC; the SOC engineers and monitors the controls | Headcount |
+| A7a | GRC, IAM administration, firewall rule operations | Confirmed | **Inside** the organisation (about +100 FTE at the sufficient tier) | Separation of duties needed (see [roles](04-roles-and-levels.md)) |
+| A10 | Classification | Confirmed (aspiration) | Top-level US government work: a **path to TS/SCI and SAP**; no existing SCIFs assumed | Phased SCIF and clearance plan ([design](09-government-and-ot.md)) |
 | A8 | Budget | Confirmed | Cost each model at **poor / sufficient / platinum** tiers | [Budget tiers](06-budget-tiers.md) |
 | A9 | US-listed public company | Assumed | SEC 8-K Item 1.05 applies | Disclosure process |
 
@@ -32,12 +33,21 @@ v0.2 (15 Dec 2026): updated with Andrew's answers. "Confirmed" means stated by A
 | DFARS 252.204-7012 | Report cyber incidents affecting covered defense information to DoD within **72 hours**; keep images for 90 days; submit malware to DC3 | DFARS 252.204-7012(c)–(e) |
 | NISPOM | Cleared contractor obligations: insider threat programme, reporting to DCSA, classified information system authorisation under the DCSA process | 32 CFR Part 117 |
 | Civilian agency contracts | Agency-specific clauses. For contractor-operated federal systems: NIST SP 800-53 controls, an agency ATO, and incident reporting on agency timelines | FISMA; contract clauses |
+| ICD 705 / ICD 503 / JSIG | SCIF construction and accreditation; IC system authorisation; SAP systems | ODNI; DoD |
+| NIST SP 800-82r3, ISA/IEC 62443 | OT security practice for power, water and BMS | NIST; ISA |
+| SDWA §1433 (AWIA 2018) | Risk and resilience assessment if a site is a community water system (likely not; confirm) | 42 U.S.C. 300i-2 |
 | ITAR | Only US persons may access export-controlled technical data | 22 CFR 120–130 |
 | SEC | Form 8-K Item 1.05 within 4 business days of a materiality determination; 10-K Item 1C | 17 CFR 229.106; Release 33-11216 |
 | CIRCIA | 72-hour incident and 24-hour ransom-payment reporting for covered entities; final rule pending | 6 U.S.C. 681b |
 | FedRAMP | Cloud services holding CUI need FedRAMP Moderate or an equivalent authorisation | DFARS 7012(b)(2)(ii)(D) |
 
-## What the answers changed
+## What the v0.3 answers changed
+
+1. **Scope now includes GRC, IAM operations and network security operations:** about +100 FTE and +$8M/yr tooling at the sufficient tier. The organisation is now a cyber security operations function with the SOC at its core.
+2. **Classified path to TS/SCI and SAP** in four gated phases. The cleared premium rises to 30% at the platinum tier.
+3. **OT sized:** ~200 monitored sites; isolated utility sites need store-and-forward monitoring and trained local responders.
+
+## What the v0.2 answers changed
 
 1. **Size roughly doubled.** Sufficient-tier headcount is now about 390 to 450, up from 200 to 230.
 2. **Offshore follow-the-sun is out.** ITAR across BUs means nearly all scope needs US persons. 24x7 runs from US sites in three time zones.

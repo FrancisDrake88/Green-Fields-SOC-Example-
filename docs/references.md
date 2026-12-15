@@ -20,3 +20,7 @@ nav_order: 40
 13. Hunton Andrews Kurth. *CISA plans to finalize cyber incident reporting regulations in September 2026*. <https://www.hunton.com/privacy-and-cybersecurity-law-blog/cisa-plans-to-finalize-cyber-incident-reporting-regulations-in-september-2026>
 14. BLS. *Occupational Outlook Handbook: Information Security Analysts* (median pay $129,180, May 2025). <https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm>
 15. National Industrial Security Program Operating Manual (NISPOM), 32 CFR Part 117. <https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-D/part-117>
+16. ODNI. *ICD 705, Sensitive Compartmented Information Facilities*, and Technical Specifications. <https://www.dni.gov/files/Governance/IC-Tech-Specs-for-Const-and-Mgmt-of-SCIFs-v1.5.1.pdf>
+17. NIST. *Guide to Operational Technology (OT) Security*. SP 800-82 Rev. 3, Sep 2023. <https://doi.org/10.6028/NIST.SP.800-82r3>
+18. ISA/IEC 62443 series, *Security for industrial automation and control systems*. <https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards>
+19. EPA. America's Water Infrastructure Act §2013 risk and resilience assessments. <https://www.epa.gov/waterresilience/awia-section-2013>

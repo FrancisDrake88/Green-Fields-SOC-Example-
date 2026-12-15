@@ -2,19 +2,20 @@
 
 Design work for a fully in-house Security Operations Centre (SOC) at a US multinational with 100k+ employees, spanning R&D, construction, training and government programmes.
 
-Status: **draft v0.2**, updated with first answers. Numbers are informed estimates pending the open questions in [`docs/08-open-questions.md`](docs/08-open-questions.md).
+Status: **draft v0.3**, updated with two rounds of answers. Numbers are informed estimates pending the open questions in [`docs/08-open-questions.md`](docs/08-open-questions.md).
 
 ## Contents
 
 | Path | What |
 |---|---|
-| [`docs/canvas/`](docs/canvas/index.html) | One-page Operating Model Canvas, A3 landscape (print from browser) |
+| [`docs/canvas/`](docs/canvas/index.html) | One-page Operating Model Canvas, A3 landscape; print-ready [PDF](docs/canvas/soc-operating-model-canvas-A3.pdf) |
 | [`docs/01-assumptions.md`](docs/01-assumptions.md) | Working assumptions and regulatory drivers |
 | [`docs/02-model-selection.md`](docs/02-model-selection.md) | Why these three SOC models |
 | [`docs/03-capabilities.md`](docs/03-capabilities.md) | Capability requirements (MITRE Table 1, NIST CSF 2.0) |
 | [`docs/04-roles-and-levels.md`](docs/04-roles-and-levels.md) | Role catalogue, NICE mapping, seniority bands |
 | [`docs/05-technology.md`](docs/05-technology.md) | Reference technology stack |
 | [`docs/06-budget-tiers.md`](docs/06-budget-tiers.md) | Poor / sufficient / platinum headcount and run cost |
+| [`docs/09-government-and-ot.md`](docs/09-government-and-ot.md) | Classified path to TS/SCI and SAP; OT and isolated utility sites |
 | [`docs/10-model-a-centralised.md`](docs/10-model-a-centralised.md) | Model A: large centralised, US multi-site |
 | [`docs/11-model-b-hierarchical.md`](docs/11-model-b-hierarchical.md) | Model B: hierarchical hub and spoke |
 | [`docs/12-model-c-federated.md`](docs/12-model-c-federated.md) | Model C: coordinating SOC with federated BU SOCs |

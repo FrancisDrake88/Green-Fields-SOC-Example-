@@ -26,6 +26,9 @@ FUNCS = [  # key, label, poor multiplier, platinum multiplier
     ("vm", "Vulnerability, exposure and asset discovery", 0.7, 1.3),
     ("plat", "Platform engineering", 0.8, 1.25),
     ("ot", "OT engineering and site support", 0.6, 1.6),
+    ("grc", "GRC, compliance and ISSM/ISSO", 0.7, 1.3),
+    ("iam", "IAM operations (IGA, PAM, access reviews)", 0.8, 1.2),
+    ("net", "Network security operations (firewall, proxy, WAF)", 0.8, 1.2),
 ]
 
 # Sufficient-tier FTE by unit, in FUNCS order.
@@ -33,9 +36,9 @@ MODELS = {
     "A": {
         "name": "Centralised, US multi-site",
         "units": {
-            "Core SOC": [11, 11, 40, 30, 6, 11, 13, 13, 24, 19, 8, 3, 31, 44, 0],
-            "Government cell": [2, 2, 20, 12, 2, 3, 4, 3, 3, 3, 3, 1, 4, 6, 0],
-            "OT cell": [1, 1, 15, 10, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 18],
+            "Core": [13, 11, 40, 30, 6, 11, 13, 13, 24, 19, 8, 3, 31, 44, 0, 30, 35, 25],
+            "Government cell": [2, 2, 20, 12, 2, 3, 4, 3, 3, 3, 3, 1, 4, 6, 0, 10, 4, 3],
+            "OT cell": [1, 1, 15, 12, 1, 0, 1, 1, 2, 2, 0, 0, 5, 3, 28, 3, 2, 6],
         },
         "cleared": ["Government cell"],
         "tech_factor": 1.00, "floors_sites": 3,
@@ -43,9 +46,9 @@ MODELS = {
     "B": {
         "name": "Hierarchical hub and spoke",
         "units": {
-            "Global SOC": [10, 10, 40, 30, 6, 10, 12, 12, 22, 18, 8, 3, 30, 40, 0],
-            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 8, 0],
-            "OT/Construction SOC": [3, 2, 15, 10, 1, 0, 2, 2, 4, 3, 0, 0, 6, 6, 20],
+            "Global SOC": [12, 10, 40, 30, 6, 10, 12, 12, 22, 18, 8, 3, 30, 40, 0, 30, 35, 25],
+            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 8, 0, 10, 4, 3],
+            "OT/Construction SOC": [3, 2, 15, 12, 1, 0, 2, 2, 4, 3, 0, 0, 6, 6, 30, 3, 2, 6],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.05, "floors_sites": 4,
@@ -53,11 +56,11 @@ MODELS = {
     "C": {
         "name": "Coordinating + federated BU SOCs",
         "units": {
-            "Coordinating SOC": [8, 8, 6, 8, 4, 6, 8, 6, 4, 10, 3, 2, 4, 8, 0],
-            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 6, 8, 14, 3, 5, 1, 18, 22, 0],
-            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 8, 0],
-            "Construction SOC": [4, 3, 20, 12, 1, 0, 3, 3, 6, 3, 1, 0, 12, 12, 22],
-            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 6, 0],
+            "Coordinating SOC": [10, 8, 6, 8, 4, 6, 8, 6, 4, 10, 3, 2, 4, 8, 0, 14, 20, 10],
+            "Corporate & R&D SOC": [5, 4, 30, 20, 2, 3, 6, 8, 14, 3, 5, 1, 18, 22, 0, 8, 15, 10],
+            "Government SOC": [4, 4, 20, 12, 2, 4, 5, 4, 4, 4, 3, 1, 5, 8, 0, 10, 4, 3],
+            "Construction SOC": [4, 3, 20, 14, 1, 0, 3, 3, 6, 3, 1, 0, 12, 12, 32, 4, 3, 8],
+            "Training SOC": [3, 2, 10, 6, 1, 0, 2, 2, 3, 1, 1, 0, 5, 6, 0, 3, 3, 3],
         },
         "cleared": ["Government SOC"],
         "tech_factor": 1.25, "floors_sites": 6,
@@ -74,7 +77,7 @@ TIERS = ["Poor", "Sufficient", "Platinum"]
 # Fully loaded cost per FTE, USD. Basis: BLS median for information security analysts $129,180 (May 2025),
 # uplifted for seniority mix and metro location, then x1.35 for benefits and overhead.
 LOADED_FTE = {"Poor": 185_000, "Sufficient": 210_000, "Platinum": 235_000}
-CLEARED_PREMIUM = 0.20          # extra cost for cleared staff
+CLEARED_PREMIUM = {"Poor": 0.15, "Sufficient": 0.20, "Platinum": 0.30}  # Secret / TS / TS/SCI-heavy
 TRAINING_PER_FTE = {"Poor": 6_000, "Sufficient": 12_000, "Platinum": 18_000}
 
 # Technology run cost, USD millions per year, before the model's tech_factor.
@@ -82,11 +85,12 @@ TECH = {
     #                        Poor  Suff  Plat
     "Data platform (SIEM/lake)": (3.8, 6.0, 9.0),     # 25 / 40 / 60 TB/day at ~$150k per TB/day/yr
     "EDR/XDR (400k endpoints+servers)": (18.0, 22.0, 28.0),  # $45 / $55 / $70 per asset
-    "NDR + OT monitoring": (3.0, 9.0, 15.0),           # 100 / 300 / 500 sites at ~$30k
+    "NDR + OT monitoring": (4.0, 10.0, 16.0),          # poor: 50 major sites; suff: 100 major @~$60k + 100 BMS @~$15k; plat: higher spec, satellite backhaul
+    "IAM, GRC and network security management tooling": (5.0, 8.0, 12.0),  # IGA, PAM, GRC platform, firewall policy mgmt; excludes firewall hardware
     "Other tooling (SOAR, TIP, CNAPP, ITDR, VM, EASM, BAS, UEBA, deception)": (8.0, 14.0, 22.0),
 }
 SCIFS = {"Poor": 1, "Sufficient": 2, "Platinum": 3}
-SCIF_COST_M = 1.0              # per SCIF per year, build amortised over 10 yrs plus operations
+SCIF_COST_M = 1.2              # per SCIF per year: ICD 705 build amortised over 10 yrs plus accreditation and operations
 FLOOR_COST_M = {"Poor": 0.6, "Sufficient": 0.8, "Platinum": 1.1}  # per ops site per year
 
 
@@ -110,7 +114,7 @@ def cost(model, tier):
     units = fte(model, tier)
     total = sum(sum(v) for v in units.values())
     cleared = sum(sum(units[u]) for u in m["cleared"])
-    people = (total * LOADED_FTE[tier] + cleared * LOADED_FTE[tier] * CLEARED_PREMIUM) / 1e6
+    people = (total * LOADED_FTE[tier] + cleared * LOADED_FTE[tier] * CLEARED_PREMIUM[tier]) / 1e6
     training = total * TRAINING_PER_FTE[tier] / 1e6
     ti = TIERS.index(tier)
     tech = sum(v[ti] for v in TECH.values()) * m["tech_factor"]
@@ -162,7 +166,7 @@ def tier_page():
     s += ["", "## Key parameters", "",
           "| Parameter | Poor | Sufficient | Platinum | Basis |", "|---|---|---|---|---|",
           f"| Loaded cost per FTE | ${LOADED_FTE['Poor']:,} | ${LOADED_FTE['Sufficient']:,} | ${LOADED_FTE['Platinum']:,} | BLS median $129,180 (May 2025), seniority and metro uplift, x1.35 overhead |",
-          f"| Cleared-staff premium | {CLEARED_PREMIUM:.0%} | {CLEARED_PREMIUM:.0%} | {CLEARED_PREMIUM:.0%} | Estimate |",
+          f"| Cleared-staff premium | {CLEARED_PREMIUM['Poor']:.0%} | {CLEARED_PREMIUM['Sufficient']:.0%} | {CLEARED_PREMIUM['Platinum']:.0%} | Estimate; rises with TS/SCI share |",
           f"| SCIFs | {SCIFS['Poor']} | {SCIFS['Sufficient']} | {SCIFS['Platinum']} | ${SCIF_COST_M}M/yr each, amortised |"]
     for name, v in TECH.items():
         s.append(f"| {name} ($M/yr) | {v[0]} | {v[1]} | {v[2]} | See comment in script |")

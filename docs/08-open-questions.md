@@ -18,16 +18,21 @@ nav_order: 30
 | O5 | SOC scope | All cyber security functions |
 | P1 | Budget | Cost at poor / sufficient / platinum |
 
+| Q1 | Washington | DC/NoVA |
+| Q3 | GRC, IAM admin, firewall ops in scope | Yes |
+| Q4 | Classification | Top-level US government work is the aspiration (path to TS/SCI, SAP) |
+| Q5 | OT sites | 50–100 major + ~100 BMS-only; some isolated with power and water treatment |
+
 ## Still open
 
 | # | Question | Current guess | Affects |
 |---|---|---|---|
-| Q1 | Is "Washington" DC/NoVA or Washington State? | DC/NoVA | Government SOC and SCIF site |
-| Q2 | Where are the other 20% of staff (countries)? | Spread across EMEA/APAC | Forward IR, GDPR, local law |
-| Q3 | Does "all cyber security functions" include GRC, IAM administration and firewall rule operations? | No: the SOC engineers and monitors, but does not administer | ~40–80 FTE swing |
-| Q4 | Highest classification level and roughly how many classified systems or programmes? Are any SCIFs already available? | Secret; existing facilities unknown | SCIF count, cleared headcount |
-| Q5 | Number of sites with OT (BMS/fuel), and is client-owned OT in scope? | ~300 sites; own OT only | OT tier costs |
+| Q2 | Where are the other 20% of staff (countries)? | Spread across EMEA/APAC | Forward IR, GDPR |
 | Q6 | Is the company US-listed (SEC rules)? | Yes | Disclosure process |
-| Q7 | Any civilian agency systems run on the agency's behalf (contractor-operated federal systems)? | Some | NIST 800-53 / ATO scope |
-| Q8 | Is there a preferred tier, or a budget ceiling? | Sufficient | Recommendation |
+| Q7 | Any civilian agency systems run on the agency's behalf? | Some | NIST 800-53 / ATO scope |
+| Q8 | Preferred tier or budget ceiling? | Sufficient | Recommendation |
+| Q9 | Current facility clearance (FCL) level, and is there a government sponsor for TS/SCI today? | Secret FCL; no TS/SCI sponsor yet | Classified phasing |
+| Q10 | How many isolated sites, and what backhaul do they have (satellite, cellular, none)? | 10–20; satellite | OT monitoring pattern |
+| Q11 | Does any site's water system supply the public, or does any generation connect to the grid? | No | AWIA, NERC CIP |
+| Q12 | How many IAM and firewall staff exist today, to transfer in rather than hire? | None assumed | Hiring plan, cost |
 | D1 | Confirm the scorecard weights in [comparison](20-comparison.md) | As shown | Recommendation |
