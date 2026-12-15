@@ -20,7 +20,7 @@ nav_order: 30
 
 | Q1 | Washington | DC/NoVA |
 | Q3 | GRC, IAM admin, firewall ops in scope | Yes |
-| Q4 | Classification | Top-level US government work is the aspiration (path to TS/SCI, SAP) |
+| Q4 | Classification | Superseded: **50 existing SCIFs across the full profile, clustered around DC** (Andrew, 15 Dec) |
 | Q5 | OT sites | 50–100 major + ~100 BMS-only; some isolated with power and water treatment |
 
 ## Estimated (Andrew, 15 Dec: "throw numbers at it")
@@ -33,7 +33,7 @@ These are sized to the enterprise and treated as working assumptions. Correct an
 | Q6 | US-listed? | Yes | Size and federal contracting profile | SEC 8-K Item 1.05 process |
 | Q7 | Contractor-operated federal systems? | ~15 systems, NIST 800-53 Moderate, agency ATOs | Civilian agency work at this scale usually includes some hosted systems | Covered by Government GRC (10 FTE) |
 | Q8 | Preferred tier | Sufficient | Matches the risk profile (CUI, classified, OT) | Base case |
-| Q9 | Facility clearance and TS/SCI sponsor | Secret FCL held; a few TS programmes worked at customer sites; no TS/SCI sponsor yet, one expected within 24 months | "Classified on some projects" today, TS/SCI as an aspiration | Classified phases 1–2 in plan; phase 3 gated |
+| Q9 | Facility clearance and TS/SCI sponsor | Superseded: TS FCL with SCI and SAP accesses implied by 50 SCIFs. | "Classified on some projects" today, TS/SCI as an aspiration | Classified phases 1–2 in plan; phase 3 gated |
 | Q10 | Isolated sites and backhaul | 75 major OT sites, of which 15 isolated: 10 on LEO satellite, 5 cellular-only; 3 effectively air-gapped (manual collection monthly) | ~20% of major sites remote; LEO satellite now standard for remote sites | Store-and-forward pattern; ~$0.5M/yr backhaul inside OT tooling line |
 | Q11 | Public water or grid-connected generation? | No community water systems; generation islanded (not part of the bulk electric system) | Site systems serve the site only | AWIA §2013 and NERC CIP not applicable; follow IEC 62443 / SP 800-82r3 |
 | Q12 | IAM and firewall staff to transfer in | IT today holds ~25 IAM and ~20 network-security staff; ~60% transfer (21 IAM, 15 network) | Typical IT security admin ratio at 100k users | External hiring falls by ~36 FTE; run cost unchanged |

@@ -26,18 +26,19 @@ nav_order: 9
 - **Security control assessors are independent** of the BU security partners and engineers who design the systems (SP 800-37 r2, Task A-1, assessor independence).
 - GRC owns the control baseline; Accreditation owns assessment and the AO recommendation.
 
-## Sizing (estimates, per the standing instruction)
+## Sizing (estimates, v0.5)
 
 | Workload | Volume / yr | Effort each | FTE |
 |---|---|---|---|
-| Government ATOs and reauthorisations (15 civilian + ~40 classified systems, 3-year cycle) | ~18 | 0.4 FTE-yr | 7.3 |
-| Continuous monitoring of authorised government systems | 55 systems | 0.05 | 2.8 |
+| Classified system ATOs and reauthorisations (~150 systems in 50 SCIFs, 3-year cycle) | ~50 | 0.25 FTE-yr (ISSM prepares; this team assesses and coordinates with DCSA, IC and programme AOs) | 12.5 |
+| Civilian federal system ATOs (~15, 3-year cycle) | ~5 | 0.4 | 2.0 |
+| Continuous monitoring of government systems | ~165 systems | 0.03 | 5.0 |
 | Internal ATCs (new BU, OT, construction-site and project connections) | ~150 | 0.05 | 7.5 |
 | Internal ATOs for high-impact systems (~60, 3-year cycle) | ~20 | 0.2 | 4.0 |
 | Head, AO secretariat, tooling and metrics | — | — | 3.0 |
-| **Total (sufficient tier)** | | | **~25** |
+| **Total (sufficient tier)** | | | **~34** |
 
-Allocation: 14 in the enterprise unit, 9 in Government (cleared), 2 in OT. Poor tier ×0.7 (backlog accepted); platinum ×1.3 (continuous ATO, automated evidence).
+Allocation: 12 in the enterprise unit, 20 in Government (cleared), 2 in OT. Poor tier ×0.7 (backlog accepted); platinum ×1.3 (continuous ATO, automated evidence).
 
 ## Process
 

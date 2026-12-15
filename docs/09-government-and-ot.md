@@ -7,22 +7,30 @@ nav_order: 8
 
 Applies to all models. In Model B it is delivered by the Government SOC and the OT/Construction SOC.
 
-## Classified: phased path to TS/SCI and SAP
+## Classified: 50 existing SCIFs (v0.5)
 
-Assumes a **Secret facility clearance today**, a few TS programmes worked at customer sites, **no SCIFs of its own**, and a goal to support **top-level US government work** (TS/SCI and SAP). Each step needs a government sponsor: SCIFs and SCI access are accredited against contracts, not built speculatively.
+**Given (Andrew, 15 Dec 2026):** 50 existing SCIFs across the full profile (collateral Secret/TS, TS/SCI, SAP), clustered around DC. The phased build path in v0.4 is withdrawn: facilities and accesses already exist. The SOC's job is to bring the classified estate under consistent monitoring, response and accreditation.
 
-| Phase | Level | Facilities | Systems authorisation | Workforce | Gate |
-|---|---|---|---|---|---|
-| 1 (0–12 m) | Secret (collateral) | Closed area / secure room in NoVA | DCSA, under the DAAPM process (32 CFR 117) | ISSM, ISSOs, Secret-cleared watch | Facility clearance (FCL) at Secret and a DD 254 on the contract |
-| 2 (12–24 m) | Top Secret | NoVA SCIF built to ICD 705 (Tech Spec) | DCSA / customer AO | TS-cleared watch and IR | TS FCL; sponsoring contract |
-| 3 (24–36 m) | TS/SCI | SCIF accredited by the cognisant security authority; second SCIF in Texas for continuity | ICD 503 for IC systems, under the customer | SCI-indoctrinated cadre with polygraph where the programme requires it | Sponsoring IC/DoD contract |
-| 4 (36 m+) | SAP | SAPF (SAP facility) as required | JSIG | Programme-briefed staff only | Per-programme approval |
+### Estimated estate
 
-**SOC implications**
-- Classified systems are monitored **inside** their accredited boundary with standalone tooling. The SOC cannot pull classified logs into the enterprise SIEM.
-- Incident handling on classified systems follows the customer's and DCSA's procedures. The ISSM is accountable; the Government SOC provides the cleared analysts.
-- The NISPOM requires an insider threat programme (32 CFR 117.7(d)). The SOC's insider threat function supports the Insider Threat Program Senior Official (ITPSO).
-- Clearances: TS takes months and SCI with polygraph longer. Hire cleared staff first and use the platinum tier's 30% premium as the planning case for TS/SCI-heavy teams.
+| Cluster | SCIFs | Classified systems (~3 per SCIF) | SOC presence |
+|---|---|---|---|
+| DC / NoVA / MD | ~30 | ~90 | Classified ops centre (all tiers) |
+| Texas | 6 | ~18 | Continuity and second ops position (sufficient and above) |
+| West Coast | 5 | ~15 | Third SOC SCIF (platinum) |
+| Florida | 4 | ~12 | Forward cleared analyst |
+| Northeast | 3 | ~9 | Forward cleared analyst |
+| Other | 2 | ~6 | Remote via ISSO |
+| **Total** | **50** | **~150** | |
+
+### Operating pattern
+
+- **Hub in the DC cluster.** A classified operations centre in an existing SCIF runs the classified watch: 25 FTE at the sufficient tier, about 2–3 seats 24x7.
+- **Collection.** Logs come over approved classified WANs where they exist; audit-log review by local ISSOs where they do not (DAAPM audit requirements). Tooling is standalone per accreditation boundary, and nothing crosses domains without approval.
+- **Response.** Cleared IR (16 FTE) is deployable to any cluster. Programme security officers and customer procedures govern each incident; the SOC supplies analysts and evidence.
+- **Accreditation.** ~150 classified systems on a 3-year cycle, plus ConMon, so Government accreditation rises to 20 FTE and ISSM/ISSO to 25 FTE ([accreditation](13-accreditation.md)).
+- **Insider threat.** NISPOM insider threat programme (32 CFR 117.7(d)) at this scale: 5 cleared analysts working with the ITPSO.
+- **Workforce.** Mostly TS/SCI; the cleared premium is set at 25 / 30 / 35% by tier.
 
 ## OT and utility sites
 

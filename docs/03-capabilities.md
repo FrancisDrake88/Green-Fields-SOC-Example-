@@ -10,7 +10,7 @@ The catalogue is MITRE Table 1 (SOC functional categories). Each capability maps
 | # | Capability (MITRE Table 1) | CSF 2.0 | Target | Requirement summary |
 |---|---|---|---|---|
 | **Incident triage, analysis and response** |||||
-| C1 | Real-time alert monitoring and triage | DE.AE, DE.CM | A | 24x7, US persons; SOAR enrichment on 100% of alerts; separate classified watch inside SCIF |
+| C1 | Real-time alert monitoring and triage | DE.AE, DE.CM | A | 24x7, US persons; SOAR enrichment on 100% of alerts; separate classified watch in the DC SCIF cluster covering ~150 systems in 50 SCIFs |
 | C2 | Incident reporting acceptance | DE.AE-06, RS.MA | A | Phone, portal and email intake from staff, BUs, government customers and third parties |
 | C3 | Incident analysis and investigation | RS.AN | A | Scope, root cause and confidence statements; ATT&CK-tagged |
 | C4 | Containment, eradication and recovery | RS.MI, RC.RP | A | Pre-authorised containment actions in the charter (MITRE §2.1) |

@@ -5,7 +5,7 @@ nav_order: 7
 
 # Budget tiers: poor, sufficient, platinum
 
-Every model is costed at three tiers. The figures are **steady-state annual run cost**. Capital build (SCIF construction, ops floors, initial deployment and data migration) is excluded: allow roughly 30 to 50% of one year's run cost over the first two years (estimate).
+Every model is costed at three tiers. The figures are **steady-state annual run cost**. Capital build (ops floors, initial deployment and data migration; no SCIF construction since 50 SCIFs exist) is excluded: allow roughly 30 to 50% of one year's run cost over the first two years (estimate).
 
 ## What each tier buys
 
@@ -18,48 +18,49 @@ Every model is costed at three tiers. The figures are **steady-state annual run 
 | CTI and hunting | Consumes feeds; ad hoc hunts | Own PIRs; hunt programme | Dedicated adversary-tracking cells; classified CTI |
 | Offensive | Annual third-party-style pen tests run in-house | Red + purple team; BAS | Full-time adversary emulation per BU; OT red team |
 | Deception, data science | None | Targeted | Enterprise-wide |
-| Classified level | Secret, 1 closed area or SCIF (NoVA) | TS, then TS/SCI; 2 SCIFs (NoVA, Texas) | TS/SCI + SAP-ready; 3 SCIFs (adds West Coast) |
+| Classified monitoring (50 existing SCIFs) | SOC classified ops centre in 1 DC-cluster SCIF; other SCIFs rely on local ISSO audit review sent to the SOC weekly | SOC presence in 2 SCIFs (DC cluster + Texas); classified WAN collection from all SCIFs where approved; cleared forward analysts per cluster | 3 SOC SCIFs (adds West Coast); near-real-time collection from all SCIFs; SAP-dedicated cell |
 | OT sites monitored | ~50 major | ~100 major + ~100 BMS | All, with redundant links to isolated sites |
 | BU security partners | 1 BISO per BU; reviews of major projects only | BISO per BU + project security engineers in every major project | Embedded engineer per large programme |
 | Accreditation (ATO/ATC) | Government ATOs first; internal ATC backlog accepted | All ATOs and ATCs on cycle | Continuous ATO with automated evidence |
 | GRC, IAM ops, network security ops | Compliance minimum; manual access reviews | Automated IGA, PAM everywhere; policy-as-code firewalls | Continuous control monitoring |
 | Risk accepted | Slow detection of advanced actors; OT blind spots; key-person risk | Residual OT and shadow-IT gaps | Lowest |
-| CMMC / DCSA fit | Pass is achievable but fragile | Comfortable | Comfortable, with margin |
+| CMMC / DCSA fit | Pass is achievable but fragile; ISSO coverage thin across 50 SCIFs | Comfortable | Comfortable, with margin |
 
 <!-- BEGIN:tiers -->
 ## Summary (run cost, USD millions per year, steady state)
 
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 417 | 123 | 603 | 203 | 814 | 310 |
-| B: Hierarchical hub and spoke | 422 | 127 | 614 | 210 | 832 | 321 |
-| C: Coordinating + federated BU SOCs | 458 | 143 | 661 | 234 | 894 | 356 |
+| A: Centralised, US multi-site | 440 | 132 | 638 | 218 | 858 | 330 |
+| B: Hierarchical hub and spoke | 445 | 136 | 649 | 225 | 876 | 342 |
+| C: Coordinating + federated BU SOCs | 483 | 152 | 698 | 250 | 940 | 379 |
 
 ## Breakdown by model and tier
 
 | Model | Tier | FTE | Cleared | People | Training | Technology | Facilities and SCIF | Total |
 |---|---|---|---|---|---|---|---|---|
-| A | Poor | 417 | 72 | 79 | 2.5 | 39 | 3.0 | **123** |
-| A | Sufficient | 603 | 102 | 131 | 7.2 | 60 | 4.8 | **203** |
-| A | Platinum | 814 | 138 | 201 | 14.7 | 87 | 6.9 | **310** |
-| B | Poor | 422 | 78 | 80 | 2.5 | 41 | 3.6 | **127** |
-| B | Sufficient | 614 | 113 | 134 | 7.4 | 63 | 5.6 | **210** |
-| B | Platinum | 832 | 154 | 206 | 15.0 | 91 | 8.0 | **321** |
-| C | Poor | 458 | 78 | 87 | 2.7 | 48 | 4.8 | **143** |
-| C | Sufficient | 661 | 113 | 144 | 7.9 | 75 | 7.2 | **234** |
-| C | Platinum | 894 | 154 | 221 | 16.1 | 109 | 10.2 | **356** |
+| A | Poor | 440 | 97 | 86 | 2.6 | 41 | 2.4 | **132** |
+| A | Sufficient | 638 | 139 | 143 | 7.7 | 64 | 3.6 | **218** |
+| A | Platinum | 858 | 184 | 217 | 15.4 | 93 | 5.1 | **330** |
+| B | Poor | 445 | 103 | 87 | 2.7 | 43 | 3.0 | **136** |
+| B | Sufficient | 649 | 150 | 146 | 7.8 | 67 | 4.4 | **225** |
+| B | Platinum | 876 | 200 | 222 | 15.8 | 98 | 6.2 | **342** |
+| C | Poor | 483 | 103 | 94 | 2.9 | 51 | 4.2 | **152** |
+| C | Sufficient | 698 | 150 | 156 | 8.4 | 80 | 6.0 | **250** |
+| C | Platinum | 940 | 200 | 237 | 16.9 | 116 | 8.4 | **379** |
 
 ## Key parameters
 
 | Parameter | Poor | Sufficient | Platinum | Basis |
 |---|---|---|---|---|
 | Loaded cost per FTE | $185,000 | $210,000 | $235,000 | BLS median $129,180 (May 2025), seniority and metro uplift, x1.35 overhead |
-| Cleared-staff premium | 15% | 20% | 30% | Estimate; rises with TS/SCI share |
-| SCIFs | 1 | 2 | 3 | $1.2M/yr each, amortised |
+| Cleared-staff premium | 25% | 30% | 35% | Estimate; rises with TS/SCI share |
+| SCIFs | 1 | 2 | 3 | $0.6M/yr each, amortised |
 | Data platform (SIEM/lake) ($M/yr) | 3.8 | 6.0 | 9.0 | See comment in script |
 | EDR/XDR (400k endpoints+servers) ($M/yr) | 18.0 | 22.0 | 28.0 | See comment in script |
 | NDR + OT monitoring ($M/yr) | 4.0 | 10.0 | 16.0 | See comment in script |
 | IAM, GRC and network security management tooling ($M/yr) | 5.0 | 8.0 | 12.0 | See comment in script |
+| Classified enclave monitoring tooling (~150 systems in 50 SCIFs) ($M/yr) | 2.0 | 4.0 | 6.0 | See comment in script |
 | Other tooling (SOAR, TIP, CNAPP, ITDR, VM, EASM, BAS, UEBA, deception) ($M/yr) | 8.0 | 14.0 | 22.0 | See comment in script |
 | Tech multiplier by model | A 1.00 | B 1.05 | C 1.25 | Extra instances and tenants |
 <!-- END:tiers -->

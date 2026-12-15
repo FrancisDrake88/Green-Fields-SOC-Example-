@@ -55,9 +55,9 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
 <header>
  <div>
   <h1>Security Operations Centre: operating model canvas</h1>
-  <p>Target state, draft v0.4 (15 Dec 2026). Two models developed in full at three cost tiers: A centralised, B hierarchical. Greenfield, fully in-house SOC for a US multinational, 100k+ employees: R&amp;D, construction, training and government programmes. Format: Campbell, Gutierrez &amp; Lancelott, <i>Operating Model Canvas</i> (POLISM + value proposition).</p>
+  <p>Target state, draft v0.5 (15 Dec 2026). Two models developed in full at three cost tiers: A centralised, B hierarchical. Greenfield, fully in-house SOC for a US multinational, 100k+ employees: R&amp;D, construction, training and government programmes. Format: Campbell, Gutierrez &amp; Lancelott, <i>Operating Model Canvas</i> (POLISM + value proposition).</p>
  </div>
- <p class="as"><b>Confirmed:</b> 350k+ endpoints, 50k+ servers, 20k+ cloud accounts; all IT shared, with unknown shadow IT and OT; DoD and civilian work, classified in several BUs; ITAR across BUs; large OT estate (BMS on every site, fuel); 80% of staff in the US (West Coast, Texas, Florida, Washington, Northeast); the SOC owns all cyber security functions, including GRC, IAM operations and firewall operations; ~100 major OT sites plus ~100 BMS-only sites, some isolated with their own power and water treatment; aiming for TS/SCI and SAP work. <b>Assumed:</b> US-listed (SEC 8-K Item 1.05); no existing SCIFs.</p>
+ <p class="as"><b>Confirmed:</b> 350k+ endpoints, 50k+ servers, 20k+ cloud accounts; all IT shared, with unknown shadow IT and OT; DoD and civilian work, classified in several BUs; ITAR across BUs; large OT estate (BMS on every site, fuel); 80% of staff in the US (West Coast, Texas, Florida, Washington, Northeast); the SOC owns all cyber security functions, including GRC, IAM operations and firewall operations; ~100 major OT sites plus ~100 BMS-only sites, some isolated with their own power and water treatment; 50 existing SCIFs across the full profile (Secret to TS/SCI and SAP), clustered around DC. <b>Assumed:</b> US-listed (SEC 8-K Item 1.05); ~150 classified systems.</p>
 </header>
 
 <div class="grid">
@@ -81,7 +81,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
  <div class="cols">
  <ul>
   <li><b>Texas.</b> Primary 24x7 ops floor; platform; OT hub; SCIF #2.</li>
-  <li><b>NoVA / DC.</b> Government SOC: Secret closed area, then an ICD 705 SCIF for TS/SCI. Runs the CUI and classified watches.</li>
+  <li><b>DC cluster (~30 of 50 SCIFs).</b> Government SOC and classified ops centre in an existing SCIF. Runs the CUI and classified watches.</li>
   <li><b>West Coast.</b> Second floor covering 14:00 to 24:00 ET; R&amp;D and cloud context.</li>
  </ul>
  <ul>
@@ -90,7 +90,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
   
  </ul>
  </div>
- <p class="ref">Tool: locations footprint. SCIF count by tier: poor 1, sufficient 2, platinum 3.</p>
+ <p class="ref">Tool: locations footprint. SOC-occupied SCIFs by tier: 1 / 2 / 3 of the 50 existing.</p>
 </section>
 
 <section class="org">
@@ -105,11 +105,11 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
   <div>Vulnerability, Exposure &amp; Asset Discovery</div>
   <div>Security Services: GRC, IAM ops, network security ops</div>
   <div>BU security partners and Accreditation (ATO/ATC sign-off)</div>
-  <div class="sp">Government SOC: cleared, path to TS/SCI and SAP</div>
+  <div class="sp">Government SOC: TS/SCI-cleared; ~150 systems in 50 SCIFs</div>
   <div class="sp">OT/Construction SOC: ~200 sites, including power and water</div>
  </div>
  <ul>
-  <li>Headcount (poor / sufficient / platinum): <b>Model A 417 / 603 / 814 FTE</b>, about $123M / $203M / $310M a year; <b>Model B 422 / 614 / 832 FTE</b>, about $127M / $210M / $321M a year (estimates).</li>
+  <li>Headcount (poor / sufficient / platinum): <b>Model A 440 / 638 / 858 FTE</b>, about $132M / $218M / $330M a year; <b>Model B 445 / 649 / 876 FTE</b>, about $136M / $225M / $342M a year (estimates).</li>
   <li>Roles follow NICE Framework work roles (NIST SP 800-181r1). Career bands L1 Associate to L5 Head.</li>
   <li>IAM and firewall admins have no access to SOC tools (separation of duties). Insider-threat analysts are kept separate (MITRE S3.3.3).</li>
   <li>SOC governance, metrics, training and communications have their own team (MITRE Table 1).</li>
@@ -181,7 +181,7 @@ footer{margin-top:8px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wr
  <h3>Beneficiaries</h3>
  <ul><li>Board, CEO, SEC disclosure committee</li><li>CISO, CIO, General Counsel</li><li>BU presidents: R&amp;D, Construction, Training, Government</li><li>Government customers and contracting officers</li><li>Employees, partners, insurers</li></ul>
  <h3>What they get</h3>
- <ul><li>One accountable 24x7 defence function</li><li>Protection for intellectual property and export-controlled data</li><li>Contract and clearance eligibility, up to TS/SCI</li><li>Safe OT: BMS, fuel, on-site power and water</li><li>No unknown assets: shadow IT and OT brought under management</li><li>Facts for disclosure decisions within hours, not days</li></ul>
+ <ul><li>One accountable 24x7 defence function</li><li>Protection for intellectual property and export-controlled data</li><li>Clearance and accreditation kept across 50 SCIFs</li><li>Safe OT: BMS, fuel, on-site power and water</li><li>No unknown assets: shadow IT and OT brought under management</li><li>Facts for disclosure decisions within hours, not days</li></ul>
  <h3>Targets (placeholders)</h3>
  <ul><li>Critical incidents: detect in under 1 hour, contain in under 4 hours</li><li>Telemetry coverage of crown jewels: 100%</li><li>ATT&amp;CK coverage of priority techniques: 70% or more</li><li>Regulatory reports filed on time: 100%</li></ul>
  <p class="ref">Mapped to NIST CSF 2.0: Govern, Detect, Respond, Recover.</p>

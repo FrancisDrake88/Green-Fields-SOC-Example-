@@ -21,7 +21,7 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | A6b | Remaining 20% | Assumed | Outside the US, location unknown | Forward IR presence only |
 | A7 | Scope | Confirmed | **All cyber security functions** in the SOC, i.e. all of MITRE Table 1 including VM, pen test and insider threat | Full function set |
 | A7a | GRC, IAM administration, firewall rule operations | Confirmed | **Inside** the organisation (about +100 FTE at the sufficient tier) | Separation of duties needed (see [roles](04-roles-and-levels.md)) |
-| A10 | Classification | Confirmed (aspiration) | Top-level US government work: a **path to TS/SCI and SAP**; no existing SCIFs assumed | Phased SCIF and clearance plan ([design](09-government-and-ot.md)) |
+| A10 | Classification | Confirmed | **50 existing SCIFs across the full profile** (collateral Secret/TS, TS/SCI, SAP), **clustered around DC**. Estimated split: ~30 DC/NoVA/MD, 6 Texas, 5 West Coast, 4 Florida, 3 Northeast, 2 other; ~150 classified systems (~3 per SCIF) | No SCIF builds; large cleared Government unit; classified monitoring federated across SCIFs ([design](09-government-and-ot.md)) |
 | A11 | Engineering and BU partnering | Confirmed scope; reading assumed | The organisation builds and runs its own SOC environment, deploys sensors and EDR, and runs ingestion pipelines. "Steward projects of a non-cyber nature from the BUs" is read as **embedded BU security partners (BISO pattern) and project security engineers** who give security-by-design and assurance on BU-led IT, OT, construction and R&D projects | +~50 FTE at the sufficient tier |
 | A12 | Estimated parameters | Estimated | Non-US footprint, FCL, isolated sites, transfers and more: see the [estimates table](08-open-questions.md) | Logged per item |
 | A13 | Accreditation | Confirmed | Internal ATO/ATC sign-off (RMF); package preparation for government AOs | ~25 FTE ([accreditation](13-accreditation.md)) |
@@ -37,7 +37,7 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | DFARS 252.204-7012 | Report cyber incidents affecting covered defense information to DoD within **72 hours**; keep images for 90 days; submit malware to DC3 | DFARS 252.204-7012(c)–(e) |
 | NISPOM | Cleared contractor obligations: insider threat programme, reporting to DCSA, classified information system authorisation under the DCSA process | 32 CFR Part 117 |
 | Civilian agency contracts | Agency-specific clauses. For contractor-operated federal systems: NIST SP 800-53 controls, an agency ATO, and incident reporting on agency timelines | FISMA; contract clauses |
-| ICD 705 / ICD 503 / JSIG | SCIF construction and accreditation; IC system authorisation; SAP systems | ODNI; DoD |
+| ICD 705 / ICD 503 / JSIG | SCIF accreditation upkeep; IC system authorisation; SAP systems | ODNI; DoD |
 | NIST SP 800-82r3, ISA/IEC 62443 | OT security practice for power, water and BMS | NIST; ISA |
 | SDWA §1433 (AWIA 2018) | Risk and resilience assessment if a site is a community water system (likely not; confirm) | 42 U.S.C. 300i-2 |
 | ITAR | Only US persons may access export-controlled technical data | 22 CFR 120–130 |
@@ -45,11 +45,17 @@ v0.3 (15 Dec 2026): updated with Andrew's second set of answers. "Confirmed" mea
 | CIRCIA | 72-hour incident and 24-hour ransom-payment reporting for covered entities; final rule pending | 6 U.S.C. 681b |
 | FedRAMP | Cloud services holding CUI need FedRAMP Moderate or an equivalent authorisation | DFARS 7012(b)(2)(ii)(D) |
 
+## What v0.5 changed (50 existing SCIFs)
+
+1. **No SCIF construction.** The SOC occupies space in existing DC-area SCIFs; SCIF cost falls to $0.6M/yr each for allocation and upkeep.
+2. **The Government unit grows to ~140–150 FTE** at the sufficient tier: ~150 classified systems need more ISSM/ISSO (25), accreditation (20), classified watch (25) and cleared IR (16).
+3. **Cleared premium is now 25–35%** because the workforce is TS/SCI-heavy.
+
 ## What the v0.3 answers changed
 
 0. **Security Engineering split into three teams** (SOC platform; sensor and EDR deployment; data ingestion and pipelines), plus **BU security partners** embedded in BU projects.
 1. **Scope now includes GRC, IAM operations and network security operations:** about +100 FTE and +$8M/yr tooling at the sufficient tier. The organisation is now a cyber security operations function with the SOC at its core.
-2. **Classified path to TS/SCI and SAP** in four gated phases. The cleared premium rises to 30% at the platinum tier.
+2. ~~Classified path to TS/SCI and SAP in four gated phases.~~ Superseded in v0.5: 50 SCIFs already exist.
 3. **OT sized:** ~200 monitored sites; isolated utility sites need store-and-forward monitoring and trained local responders.
 
 ## What the v0.2 answers changed

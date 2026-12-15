@@ -5,13 +5,13 @@ nav_order: 1
 
 # Greenfield SOC operating model
 
-Draft v0.4, 15 December 2026. **Models A and B are both developed in full at three cost tiers; C is rejected.** Adds the accreditation (ATO/ATC) function. Updated with Andrew's answers on scale, IT estate, government work up to TS/SCI, OT and utility sites, US locations, full cyber scope, and budget tiers. Remaining guesses are in [open questions](08-open-questions.md).
+Draft v0.5, 15 December 2026. Assumes 50 existing SCIFs across the full classification profile, clustered around DC. **Models A and B are both developed in full at three cost tiers; C is rejected.** Adds the accreditation (ATO/ATC) function. Updated with Andrew's answers on scale, IT estate, government work up to TS/SCI, OT and utility sites, US locations, full cyber scope, and budget tiers. Remaining guesses are in [open questions](08-open-questions.md).
 
 ## Bottom line
 
 - **Two models, each developed in full at three cost tiers** (poor, sufficient, platinum):
-  - **[Model A, centralised](10-model-a-centralised.md):** one SOC organisation with cleared Government and OT cells. 417 / 603 / 814 FTE.
-  - **[Model B, hierarchical](11-model-b-hierarchical.md):** a Global SOC with a cleared Government SOC (path to TS/SCI) and an OT/Construction SOC under it. 422 / 614 / 832 FTE.
+  - **[Model A, centralised](10-model-a-centralised.md):** one SOC organisation with cleared Government and OT cells. 440 / 638 / 858 FTE.
+  - **[Model B, hierarchical](11-model-b-hierarchical.md):** a Global SOC with a cleared Government SOC (across 50 existing SCIFs) and an OT/Construction SOC under it. 445 / 649 / 876 FTE.
 - **Tier drives cost far more than model.** Within a tier, A and B differ by about 3%. See the table below and [how they differ](20-comparison.md).
 - **Model C, federated, is rejected.** IT is shared, it costs the most, and it has the weakest authority.
 - **US-only SOC** because of ITAR across the BUs. 24x7 from Texas, NoVA and the West Coast.
@@ -21,9 +21,9 @@ Draft v0.4, 15 December 2026. **Models A and B are both developed in full at thr
 <!-- BEGIN:summary -->
 | Model | Poor FTE | Poor $M/yr | Sufficient FTE | Sufficient $M/yr | Platinum FTE | Platinum $M/yr |
 |---|---|---|---|---|---|---|
-| A: Centralised, US multi-site | 417 | 123 | 603 | 203 | 814 | 310 |
-| B: Hierarchical hub and spoke | 422 | 127 | 614 | 210 | 832 | 321 |
-| C: Coordinating + federated BU SOCs | 458 | 143 | 661 | 234 | 894 | 356 |
+| A: Centralised, US multi-site | 440 | 132 | 638 | 218 | 858 | 330 |
+| B: Hierarchical hub and spoke | 445 | 136 | 649 | 225 | 876 | 342 |
+| C: Coordinating + federated BU SOCs | 483 | 152 | 698 | 250 | 940 | 379 |
 <!-- END:summary -->
 
 All figures are estimates from the parametric model in `model/soc_model.py`. See [budget tiers](06-budget-tiers.md) for what each tier buys.
