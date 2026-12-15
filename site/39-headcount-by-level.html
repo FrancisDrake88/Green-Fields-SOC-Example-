@@ -1,0 +1,1674 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Headcount by level · Greenfield SOC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111416);--fg:light-dark(#1b1f22,#e8eaeb);--mute:light-dark(#5d666c,#9aa3a8);
+--line:light-dark(#e3e0d8,#2a3034);--card:light-dark(#fff,#181c1f);--acc:light-dark(#0b5d63,#5fc4c9);--acc2:light-dark(#e6f1f1,#14292b)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px}
+.brand{font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--fg);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+details.menu>summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 12px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu[open]>summary{background:var(--acc2)}
+.drawer{position:fixed;left:0;right:0;top:56px;bottom:0;overflow:auto;background:var(--bg);padding:8px 16px 40px;border-top:1px solid var(--line)}
+.layout{max-width:1100px;margin:0 auto;display:block;padding:0 16px}
+.side{display:none}
+nav h4{margin:18px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px}
+nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{min-width:0;padding:24px 0 64px}
+main h1{font:700 clamp(28px,7vw,40px)/1.15 "Libre Caslon Text",Georgia,serif;margin:8px 0 16px;text-wrap:balance}
+main h2{font:700 clamp(21px,5vw,26px)/1.25 "Libre Caslon Text",Georgia,serif;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+main h3{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--acc2);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+th,td{min-width:8.5em}
+code{font-size:.9em;background:var(--acc2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:10px}
+pre code{background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+.dg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:12px 0 18px}
+.dg svg{min-width:640px}
+.dg-hint{font-size:12px;color:var(--mute);margin:-12px 0 16px}
+blockquote{margin:14px 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pager{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);background:var(--card)}
+.pager small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--acc)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px;margin-top:32px}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:250px 1fr;gap:40px}
+ .side{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:10px 0 40px}
+ details.menu{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.side,.pager{display:none}.layout{display:block}}
+</style></head><body>
+<div class="bar"><div class="in"><a class="brand" href="index.html">Greenfield SOC</a><a class="pitch" href="pitch/index.html">Pitch</a>
+<details class="menu"><summary>Menu</summary><div class="drawer"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="39-headcount-by-level.html" class="on">Headcount by level</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></div></details></div></div>
+<div class="layout"><aside class="side"><nav><h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="01-assumptions.html">Assumptions and drivers</a>
+<a href="02-model-selection.html">Model selection</a>
+<a href="08-open-questions.html">Open questions</a>
+<h4>Design</h4>
+<a href="03-capabilities.html">Capability requirements</a>
+<a href="04-roles-and-levels.html">Roles and levels</a>
+<a href="39-headcount-by-level.html" class="on">Headcount by level</a>
+<a href="05-technology.html">Technology and systems</a>
+<a href="06-budget-tiers.html">Budget tiers</a>
+<a href="09-government-and-ot.html">Classified and OT design</a>
+<a href="13-accreditation.html">Accreditation (ATO/ATC)</a>
+<h4>Models</h4>
+<a href="10-model-a-centralised.html">Model A: Centralised</a>
+<a href="11-model-b-hierarchical.html">Model B: Hierarchical</a>
+<a href="12-model-c-federated.html">Model C: Federated</a>
+<a href="20-comparison.html">Comparison</a>
+<h4>Operating detail</h4>
+<a href="30-functional-view.html">Functional view</a>
+<a href="31-workflow-ingestion.html">Workflow: ingestion</a>
+<a href="32-workflow-monitoring.html">Workflow: 24x7 monitoring</a>
+<a href="33-workflow-incident-response.html">Workflow: incident response</a>
+<a href="34-workflow-bu-project.html">Workflow: new BU project</a>
+<a href="35-tech-map.html">Tech map</a>
+<a href="36-value-stream-maps.html">Value stream maps</a>
+<a href="37-soc-infrastructure.html">SOC infrastructure (3 data centres)</a>
+<h4>Funding</h4>
+<a href="38-chargeback.html">Chargeback option</a>
+<h4>Reference</h4>
+<a href="references.html">References</a>
+<h4>Briefing pages</h4>
+<a href="pitch/index.html">Five Cs pitch</a>
+<a href="canvas/index.html">Operating model canvas (A3)</a>
+<a href="explainers/ir-risk/index.html">IR risk explainer</a>
+<a href="vsm/index.html">Value stream maps (A3)</a></nav></aside><main><h1 id="headcount-by-level-associate-analyst-to-ciso">Headcount by level: associate analyst to CISO</h1>
+<p>Every function, every level, with a one-line description of each role. Both models at all three tiers. Generated by <code>model/levels.py</code>; totals tie exactly to the cost model. The level splits are planning estimates.</p>
+<p><strong>Method</strong></p>
+<ul>
+<li>The cost model's leadership FTE become the executive layer: the CISO, 4 Executive Directors and the Directors.</li>
+<li>Managers come out of each function's own headcount at a span of about 1:9. A function of 30 or more gets a senior manager, and one of 70 or more gets two.</li>
+<li>Individual contributors are split across L1–L4 by function. Triage is bottom-heavy (45% associates). IR, hunting, offensive and BU partnering are top-heavy because they need experienced people.</li>
+<li>Model B has three more executive-layer roles than A: a Director for each of the Government and OT/Construction subordinate SOCs, and a cleared Deputy Director for Government security services.</li>
+</ul>
+<h2 id="levels">Levels</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Title pattern</th>
+<th>Experience</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CISO</td>
+<td>Chief Information Security Officer</td>
+<td>20+ yrs</td>
+<td>Accountable to the CEO and board for cyber risk, strategy and budget.</td>
+</tr>
+<tr>
+<td>ED</td>
+<td>Executive Director</td>
+<td>15+ yrs</td>
+<td>Runs a division of 100–300 staff; member of the CISO leadership team.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Director</td>
+<td>12+ yrs</td>
+<td>Runs a function or subordinate SOC of 30–100 staff through managers.</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Senior manager</td>
+<td>10+ yrs</td>
+<td>Owns one large function end to end: budget, hiring, metrics.</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Manager</td>
+<td>8+ yrs</td>
+<td>Leads a team of about 9: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Lead / principal</td>
+<td>8+ yrs</td>
+<td>Technical authority for a domain; designs and sets standards.</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Senior</td>
+<td>5–8 yrs</td>
+<td>Handles complex work independently; mentors; owns a domain.</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Analyst / engineer</td>
+<td>2–5 yrs</td>
+<td>Independent investigation and build work.</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Associate</td>
+<td>0–2 yrs</td>
+<td>Runbook work under supervision; main graduate intake.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pyramid-all-levels-both-models-three-tiers">Pyramid: all levels, both models, three tiers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>A Poor</th>
+<th>A Sufficient</th>
+<th>A Platinum</th>
+<th>B Poor</th>
+<th>B Sufficient</th>
+<th>B Platinum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CISO</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Executive Director</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Director (incl. deputy, chief of staff)</td>
+<td>8</td>
+<td>11</td>
+<td>14</td>
+<td>10</td>
+<td>14</td>
+<td>18</td>
+</tr>
+<tr>
+<td>M2 Senior manager</td>
+<td>4</td>
+<td>10</td>
+<td>17</td>
+<td>4</td>
+<td>12</td>
+<td>17</td>
+</tr>
+<tr>
+<td>M1 Manager</td>
+<td>47</td>
+<td>62</td>
+<td>83</td>
+<td>47</td>
+<td>63</td>
+<td>84</td>
+</tr>
+<tr>
+<td>L4 Lead / principal</td>
+<td>71</td>
+<td>108</td>
+<td>151</td>
+<td>70</td>
+<td>109</td>
+<td>155</td>
+</tr>
+<tr>
+<td>L3 Senior</td>
+<td>118</td>
+<td>183</td>
+<td>247</td>
+<td>119</td>
+<td>183</td>
+<td>252</td>
+</tr>
+<tr>
+<td>L2 Analyst / engineer</td>
+<td>138</td>
+<td>194</td>
+<td>257</td>
+<td>141</td>
+<td>197</td>
+<td>261</td>
+</tr>
+<tr>
+<td>L1 Associate</td>
+<td>65</td>
+<td>83</td>
+<td>104</td>
+<td>65</td>
+<td>84</td>
+<td>104</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>456</td>
+<td>656</td>
+<td>878</td>
+<td>461</td>
+<td>667</td>
+<td>896</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="executive-layer-sufficient-tier">Executive layer (sufficient tier)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Model A</th>
+<th>Model B</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CISO</td>
+<td>1</td>
+<td>1</td>
+<td>Accountable to the CEO and board for cyber risk; owns strategy, budget and appetite.</td>
+</tr>
+<tr>
+<td>Executive Director, Cyber Defence (SOC Director)</td>
+<td>1</td>
+<td>1</td>
+<td>Runs the SOC: watch, IR, intelligence, hunting, offensive and exposure, OT and Government cells.</td>
+</tr>
+<tr>
+<td>Executive Director, Security Engineering</td>
+<td>1</td>
+<td>1</td>
+<td>Builds and runs the SOC platform, sensors, pipelines and 3-site infrastructure.</td>
+</tr>
+<tr>
+<td>Executive Director, Governance, Risk and Accreditation</td>
+<td>1</td>
+<td>1</td>
+<td>Owns GRC, compliance and the independent ATO/ATC function.</td>
+</tr>
+<tr>
+<td>Executive Director, Security Services</td>
+<td>1</td>
+<td>1</td>
+<td>Runs IAM, network security operations and the BU partner network.</td>
+</tr>
+<tr>
+<td>Director, SOC Operations</td>
+<td>1</td>
+<td>—</td>
+<td>24x7 watch, IR, major incidents and forensics across all three cells.</td>
+</tr>
+<tr>
+<td>Director, Threat and Detection</td>
+<td>1</td>
+<td>1</td>
+<td>CTI, hunting, detection engineering, insider threat and deception.</td>
+</tr>
+<tr>
+<td>Director, Offensive and Exposure</td>
+<td>1</td>
+<td>1</td>
+<td>Red team, pen testing and vulnerability and exposure management.</td>
+</tr>
+<tr>
+<td>Director, Platform and Data</td>
+<td>1</td>
+<td>1</td>
+<td>SOC tooling, SOAR and data pipelines.</td>
+</tr>
+<tr>
+<td>Director, Sensors and Infrastructure</td>
+<td>1</td>
+<td>1</td>
+<td>EDR/sensor coverage and the 3-DC SOC estate.</td>
+</tr>
+<tr>
+<td>Director, GRC and Compliance</td>
+<td>1</td>
+<td>1</td>
+<td>Controls, ISSOs, CMMC/NISPOM/SEC compliance.</td>
+</tr>
+<tr>
+<td>Director, Accreditation</td>
+<td>1</td>
+<td>1</td>
+<td>Independent assessment and ATO/ATC recommendations; reports outside the engineering line.</td>
+</tr>
+<tr>
+<td>Director, Identity</td>
+<td>1</td>
+<td>1</td>
+<td>IGA, PAM and directory operations.</td>
+</tr>
+<tr>
+<td>Director, Network Security</td>
+<td>1</td>
+<td>1</td>
+<td>Firewall, proxy, WAF and segmentation operations.</td>
+</tr>
+<tr>
+<td>Director, BU Partnering</td>
+<td>1</td>
+<td>1</td>
+<td>BISOs and project security engineers across the BUs.</td>
+</tr>
+<tr>
+<td>Chief of Staff to the CISO</td>
+<td>1</td>
+<td>1</td>
+<td>Runs the CISO office: planning, budget cycle, board papers.</td>
+</tr>
+<tr>
+<td>Director, Global SOC Operations</td>
+<td>—</td>
+<td>1</td>
+<td>Enterprise 24x7 watch, IR, major incidents and forensics.</td>
+</tr>
+<tr>
+<td>Director, Government SOC (cleared)</td>
+<td>—</td>
+<td>1</td>
+<td>Subordinate SOC for DoD and civilian programmes: CUI and classified watch, IR, ISSM line.</td>
+</tr>
+<tr>
+<td>Deputy Director, Government Security Services (cleared)</td>
+<td>—</td>
+<td>1</td>
+<td>Cleared GRC, accreditation and enclave engineering inside the Government SOC.</td>
+</tr>
+<tr>
+<td>Director, OT/Construction SOC</td>
+<td>—</td>
+<td>1</td>
+<td>Subordinate SOC for BMS, fuel, utilities and job sites; OT IR fly-away teams.</td>
+</tr>
+<tr>
+<td><strong>Total (sufficient tier)</strong></td>
+<td><strong>16</strong></td>
+<td><strong>19</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>At the poor tier, Director roles are merged: 8 in A, 10 in B. At platinum they are added: 14 in A, 18 in B. The CISO and 4 EDs stay fixed.</p>
+<h2 id="full-functional-breakdown-sufficient-tier">Full functional breakdown (sufficient tier)</h2>
+<p>Each function shows its total in brackets as Model A / Model B. A and B are the headcount at each level. In Model B, the Government SOC and OT/Construction SOC staff in each function report to their unit Director, not to the functional Director.</p>
+<h3 id="cyber-defence">Cyber Defence</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Level</th>
+<th>Title</th>
+<th>A</th>
+<th>B</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Triage (24x7 watch)</strong> (80 / 80)</td>
+<td>M2</td>
+<td>Senior manager, triage</td>
+<td>2</td>
+<td>2</td>
+<td>Owns triage end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, triage analysts</td>
+<td>8</td>
+<td>8</td>
+<td>Leads a team of about 9 triage analysts: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead triage analyst</td>
+<td>3</td>
+<td>3</td>
+<td>Watch officer: owns triage quality and the runbook library across all shifts.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior triage analyst</td>
+<td>10</td>
+<td>10</td>
+<td>Shift lead: runs the floor, sets priorities, makes the escalation call, owns handover.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Triage analyst</td>
+<td>25</td>
+<td>25</td>
+<td>Investigates escalated alerts end to end and opens incidents; trains associates.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate triage analyst</td>
+<td>32</td>
+<td>32</td>
+<td>Works the alert queue on shift from runbooks: enrich, close false positives, escalate the rest.</td>
+</tr>
+<tr>
+<td><strong>Incident response (T2-T3)</strong> (58 / 58)</td>
+<td>M2</td>
+<td>Senior manager, incident response</td>
+<td>1</td>
+<td>1</td>
+<td>Owns incident response end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, incident responders</td>
+<td>6</td>
+<td>6</td>
+<td>Leads a team of about 9 incident responders: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead incident responder</td>
+<td>13</td>
+<td>13</td>
+<td>Principal responder: leads Sev1 technical response and designs IR playbooks.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior incident responder</td>
+<td>20</td>
+<td>20</td>
+<td>Leads Sev2 investigations across endpoint, cloud and identity; writes the technical report.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Incident responder</td>
+<td>18</td>
+<td>18</td>
+<td>Contains and scopes T2 incidents: host isolation, account resets, evidence capture.</td>
+</tr>
+<tr>
+<td><strong>Major incident management</strong> (9 / 9)</td>
+<td>M1</td>
+<td>Manager, major incident managers</td>
+<td>1</td>
+<td>1</td>
+<td>Leads a team of about 9 major incident managers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead major incident manager</td>
+<td>6</td>
+<td>6</td>
+<td>Commands Sev1 incidents: exec briefings, legal and regulator interface, decision log.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior major incident manager</td>
+<td>2</td>
+<td>2</td>
+<td>Runs the bridge for Sev2 incidents: actions, comms, regulatory clocks.</td>
+</tr>
+<tr>
+<td><strong>Forensics and malware</strong> (14 / 14)</td>
+<td>M1</td>
+<td>Manager, forensic / malware analysts</td>
+<td>1</td>
+<td>1</td>
+<td>Leads a team of about 9 forensic / malware analysts: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead forensic / malware analyst</td>
+<td>3</td>
+<td>3</td>
+<td>Reverse engineer and expert witness; sets forensic standards.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior forensic / malware analyst</td>
+<td>6</td>
+<td>6</td>
+<td>Runs deep forensics and malware triage; produces IOCs for detection.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Forensic / malware analyst</td>
+<td>4</td>
+<td>4</td>
+<td>Acquires and processes disk, memory and cloud evidence with chain of custody.</td>
+</tr>
+<tr>
+<td><strong>Threat intelligence contextualisation (collection outsourced)</strong> (12 / 13)</td>
+<td>M1</td>
+<td>Manager, threat intelligence analysts</td>
+<td>1</td>
+<td>1</td>
+<td>Leads a team of about 9 threat intelligence analysts: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead threat intelligence analyst</td>
+<td>3</td>
+<td>3</td>
+<td>Sets intelligence requirements, manages the Mandiant contract output, briefs the CISO.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior threat intelligence analyst</td>
+<td>5</td>
+<td>5</td>
+<td>Tracks the actors that target our sectors; writes intel for hunts, detections and executives.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Threat intelligence analyst</td>
+<td>3</td>
+<td>4</td>
+<td>Turns Mandiant and community feeds into enterprise-relevant indicators and alerts.</td>
+</tr>
+<tr>
+<td><strong>Threat hunting</strong> (19 / 20)</td>
+<td>M1</td>
+<td>Manager, threat hunters</td>
+<td>2</td>
+<td>2</td>
+<td>Leads a team of about 9 threat hunters: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead threat hunter</td>
+<td>4</td>
+<td>4</td>
+<td>Leads campaign-level hunts and the hunt programme roadmap.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior threat hunter</td>
+<td>9</td>
+<td>9</td>
+<td>Designs hunts from CTI and ATT&amp;CK gaps; converts finds into detections.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Threat hunter</td>
+<td>4</td>
+<td>5</td>
+<td>Runs hypothesis-led hunts from the hunt backlog; documents findings.</td>
+</tr>
+<tr>
+<td><strong>Detection engineering and data science</strong> (29 / 30)</td>
+<td>M2</td>
+<td>Senior manager, detection engineering and data science</td>
+<td>0</td>
+<td>1</td>
+<td>Owns detection engineering and data science end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, detection engineers</td>
+<td>3</td>
+<td>3</td>
+<td>Leads a team of about 9 detection engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead detection engineer</td>
+<td>5</td>
+<td>5</td>
+<td>Detection architect or data scientist: analytics strategy, ML models, coverage metrics.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior detection engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Owns detection coverage for a domain (endpoint, identity, cloud, OT) against ATT&amp;CK.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Detection engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Writes and ships detections as code from CTI, hunts and incidents.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate detection engineer</td>
+<td>3</td>
+<td>3</td>
+<td>Tests and tunes existing rules; maintains the detection test harness.</td>
+</tr>
+<tr>
+<td><strong>Offensive and assurance (red, purple, BAS)</strong> (24 / 25)</td>
+<td>M1</td>
+<td>Manager, offensive security engineers</td>
+<td>2</td>
+<td>2</td>
+<td>Leads a team of about 9 offensive security engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead offensive security engineer</td>
+<td>7</td>
+<td>7</td>
+<td>Red team lead: designs campaigns, rules of engagement and safety for OT tests.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior offensive security engineer</td>
+<td>10</td>
+<td>10</td>
+<td>Red team operator: runs adversary emulation and purple-team exercises.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Offensive security engineer</td>
+<td>5</td>
+<td>6</td>
+<td>Runs pen tests and breach-and-attack simulation against defined scopes.</td>
+</tr>
+<tr>
+<td><strong>Insider threat</strong> (13 / 13)</td>
+<td>M1</td>
+<td>Manager, insider threat analysts</td>
+<td>1</td>
+<td>1</td>
+<td>Leads a team of about 9 insider threat analysts: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead insider threat analyst</td>
+<td>2</td>
+<td>2</td>
+<td>Insider threat programme lead: policy, cleared-workforce reporting, case governance.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior insider threat analyst</td>
+<td>6</td>
+<td>6</td>
+<td>Investigates insider cases with HR, Legal and Security; prepares NISPOM reports.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Insider threat analyst</td>
+<td>4</td>
+<td>4</td>
+<td>Reviews UEBA and DLP alerts within privacy rules and escalates cases.</td>
+</tr>
+<tr>
+<td><strong>Deception</strong> (4 / 4)</td>
+<td>L4</td>
+<td>Lead deception engineer</td>
+<td>1</td>
+<td>1</td>
+<td>Designs the deception strategy and links alerts to the watch.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior deception engineer</td>
+<td>3</td>
+<td>3</td>
+<td>Builds and maintains decoys, honeytokens and canary accounts.</td>
+</tr>
+<tr>
+<td><strong>Vulnerability, exposure and asset discovery</strong> (40 / 41)</td>
+<td>M2</td>
+<td>Senior manager, vulnerability, exposure and asset discovery</td>
+<td>1</td>
+<td>1</td>
+<td>Owns vulnerability, exposure and asset discovery end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, vulnerability and exposure analysts</td>
+<td>4</td>
+<td>4</td>
+<td>Leads a team of about 9 vulnerability and exposure analysts: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead vulnerability and exposure analyst</td>
+<td>3</td>
+<td>4</td>
+<td>Exposure management lead: attack surface strategy and exception governance.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior vulnerability and exposure analyst</td>
+<td>7</td>
+<td>7</td>
+<td>Owns exposure for a domain (external, cloud, OT, shadow IT) and its metrics.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Vulnerability and exposure analyst</td>
+<td>14</td>
+<td>14</td>
+<td>Prioritises findings (CVSS, EPSS, KEV) and chases remediation with IT and BUs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate vulnerability and exposure analyst</td>
+<td>11</td>
+<td>11</td>
+<td>Runs scans and asset discovery; raises tickets to owners.</td>
+</tr>
+<tr>
+<td><strong>OT engineering and site support</strong> (28 / 30)</td>
+<td>M2</td>
+<td>Senior manager, ot engineering and site support</td>
+<td>0</td>
+<td>1</td>
+<td>Owns ot engineering and site support end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, ot security engineers</td>
+<td>3</td>
+<td>3</td>
+<td>Leads a team of about 9 ot security engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead ot security engineer</td>
+<td>5</td>
+<td>5</td>
+<td>OT security architect: ISA/IEC 62443 zones, safety interface, OT IR playbooks.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior ot security engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Owns OT security for a site class (utilities, BMS, fuel, construction).</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>OT security engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Investigates OT alerts with site operators; supports isolated-site visits.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate ot security engineer</td>
+<td>2</td>
+<td>3</td>
+<td>Maintains OT sensors and asset inventory at sites; site-safety inducted.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="security-engineering">Security Engineering</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Level</th>
+<th>Title</th>
+<th>A</th>
+<th>B</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Platform engineering (SOC environment and tooling)</strong> (31 / 30)</td>
+<td>M2</td>
+<td>Senior manager, platform engineering</td>
+<td>1</td>
+<td>1</td>
+<td>Owns platform engineering end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, platform engineers</td>
+<td>3</td>
+<td>3</td>
+<td>Leads a team of about 9 platform engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead platform engineer</td>
+<td>5</td>
+<td>5</td>
+<td>SOC architect: platform design, enclave security, capacity and roadmap.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior platform engineer</td>
+<td>8</td>
+<td>8</td>
+<td>Owns a platform component (data platform, SOAR, case management) end to end.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Platform engineer</td>
+<td>11</td>
+<td>10</td>
+<td>Builds and runs SOC tooling, integrations and SOAR playbooks.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate platform engineer</td>
+<td>3</td>
+<td>3</td>
+<td>Operates SIEM/SOAR health checks, upgrades and access requests.</td>
+</tr>
+<tr>
+<td><strong>Sensor and EDR deployment engineering</strong> (27 / 27)</td>
+<td>M1</td>
+<td>Manager, sensor / edr engineers</td>
+<td>3</td>
+<td>3</td>
+<td>Leads a team of about 9 sensor / edr engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead sensor / edr engineer</td>
+<td>2</td>
+<td>2</td>
+<td>Sensor architecture lead: coverage strategy and vendor management.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior sensor / edr engineer</td>
+<td>5</td>
+<td>5</td>
+<td>Owns coverage for an estate segment, including OT passive sensors.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Sensor / EDR engineer</td>
+<td>10</td>
+<td>10</td>
+<td>Rolls out sensors at sites and in cloud; tunes agent policy and health.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate sensor / edr engineer</td>
+<td>7</td>
+<td>7</td>
+<td>Deploys and fixes EDR agents and sensors; works the coverage-gap queue.</td>
+</tr>
+<tr>
+<td><strong>Data ingestion and pipeline engineering</strong> (19 / 19)</td>
+<td>M1</td>
+<td>Manager, data pipeline engineers</td>
+<td>2</td>
+<td>2</td>
+<td>Leads a team of about 9 data pipeline engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead data pipeline engineer</td>
+<td>3</td>
+<td>3</td>
+<td>Data architect: schema, retention tiers and the ingestion roadmap.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior data pipeline engineer</td>
+<td>5</td>
+<td>5</td>
+<td>Owns pipeline routing, cost control and data quality for a domain.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Data pipeline engineer</td>
+<td>7</td>
+<td>7</td>
+<td>Onboards log sources: collection, parsing, normalisation to OCSF.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate data pipeline engineer</td>
+<td>2</td>
+<td>2</td>
+<td>Monitors pipeline health and fixes parsing failures.</td>
+</tr>
+<tr>
+<td><strong>SOC infrastructure (virtualisation, storage, network, 3 data centres)</strong> (22 / 22)</td>
+<td>M1</td>
+<td>Manager, infrastructure engineers</td>
+<td>2</td>
+<td>2</td>
+<td>Leads a team of about 9 infrastructure engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead infrastructure engineer</td>
+<td>3</td>
+<td>3</td>
+<td>Infrastructure architect for the 3-site SOC estate.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior infrastructure engineer</td>
+<td>6</td>
+<td>6</td>
+<td>Owns a layer (compute, storage, WAN) including DR tests between sites.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Infrastructure engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Runs the virtualisation, storage and network layers for the SOC environment.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate infrastructure engineer</td>
+<td>2</td>
+<td>2</td>
+<td>Racks, patches and monitors SOC hardware across the three data centres.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="governance-risk-and-accreditation">Governance, Risk and Accreditation</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Level</th>
+<th>Title</th>
+<th>A</th>
+<th>B</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GRC, compliance and ISSM/ISSO</strong> (58 / 58)</td>
+<td>M2</td>
+<td>Senior manager, grc, compliance and issm/isso</td>
+<td>1</td>
+<td>1</td>
+<td>Owns grc, compliance and issm/isso end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, grc analyst / issos</td>
+<td>6</td>
+<td>6</td>
+<td>Leads a team of about 9 grc analyst / issos: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead grc analyst / isso</td>
+<td>10</td>
+<td>10</td>
+<td>Compliance lead for a regime (CMMC, NISPOM, SEC, ITAR) and audit interface.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior grc analyst / isso</td>
+<td>18</td>
+<td>18</td>
+<td>ISSO/ISSM for a portfolio of systems; owns POA&amp;Ms and continuous monitoring.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>GRC analyst / ISSO</td>
+<td>18</td>
+<td>18</td>
+<td>Runs control testing and compliance reporting (800-171, CMMC, SOX ITGC).</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate grc analyst / isso</td>
+<td>5</td>
+<td>5</td>
+<td>Collects control evidence and maintains the control library.</td>
+</tr>
+<tr>
+<td><strong>Security accreditation (ATO/ATC assessment and sign-off)</strong> (34 / 34)</td>
+<td>M2</td>
+<td>Senior manager, security accreditation</td>
+<td>1</td>
+<td>1</td>
+<td>Owns security accreditation end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, security control assessors</td>
+<td>3</td>
+<td>3</td>
+<td>Leads a team of about 9 security control assessors: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead security control assessor</td>
+<td>6</td>
+<td>6</td>
+<td>Accreditation lead / AO adviser: recommends ATO/ATC decisions and owns the RMF process.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior security control assessor</td>
+<td>12</td>
+<td>12</td>
+<td>Leads assessments for Full-tier and government systems; writes the risk recommendation.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Security control assessor</td>
+<td>10</td>
+<td>10</td>
+<td>Tests controls per SP 800-53A, independent of the system's designers.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate security control assessor</td>
+<td>2</td>
+<td>2</td>
+<td>Prepares assessment packages and evidence requests.</td>
+</tr>
+<tr>
+<td><strong>Governance, metrics, training, comms, liaison</strong> (14 / 16)</td>
+<td>M1</td>
+<td>Manager, governance analysts</td>
+<td>1</td>
+<td>2</td>
+<td>Leads a team of about 9 governance analysts: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead governance analyst</td>
+<td>3</td>
+<td>3</td>
+<td>Head of SOC governance: strategy, operating model, maturity assessments.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior governance analyst</td>
+<td>5</td>
+<td>5</td>
+<td>Runs training, exercises and stakeholder liaison programmes.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Governance analyst</td>
+<td>5</td>
+<td>6</td>
+<td>Produces SOC metrics, board packs and audit evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="security-services">Security Services</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Level</th>
+<th>Title</th>
+<th>A</th>
+<th>B</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IAM operations (IGA, PAM, access reviews)</strong> (41 / 41)</td>
+<td>M2</td>
+<td>Senior manager, iam operations</td>
+<td>1</td>
+<td>1</td>
+<td>Owns iam operations end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, iam engineers</td>
+<td>4</td>
+<td>4</td>
+<td>Leads a team of about 9 iam engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead iam engineer</td>
+<td>4</td>
+<td>4</td>
+<td>Identity architect: zero-trust identity roadmap.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior iam engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Owns an identity service (PAM, federation, privileged access) end to end.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>IAM engineer</td>
+<td>14</td>
+<td>14</td>
+<td>Administers IGA, PAM and directory; builds role models.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate iam engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Processes access requests, joiner/mover/leaver and access reviews.</td>
+</tr>
+<tr>
+<td><strong>Network security operations (firewall, proxy, WAF)</strong> (34 / 34)</td>
+<td>M2</td>
+<td>Senior manager, network security operations</td>
+<td>1</td>
+<td>1</td>
+<td>Owns network security operations end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, network security engineers</td>
+<td>3</td>
+<td>3</td>
+<td>Leads a team of about 9 network security engineers: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead network security engineer</td>
+<td>4</td>
+<td>4</td>
+<td>Network security architect: segmentation strategy and OT conduits.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior network security engineer</td>
+<td>9</td>
+<td>9</td>
+<td>Owns a network security domain (data centre, cloud, OT boundary).</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>Network security engineer</td>
+<td>12</td>
+<td>12</td>
+<td>Runs firewalls, proxies, WAF and segmentation; reviews rule hygiene.</td>
+</tr>
+<tr>
+<td></td>
+<td>L1</td>
+<td>Associate network security engineer</td>
+<td>5</td>
+<td>5</td>
+<td>Implements firewall rule changes and proxy policy from approved tickets.</td>
+</tr>
+<tr>
+<td><strong>BU security partners and project security engineers</strong> (30 / 30)</td>
+<td>M2</td>
+<td>Senior manager, bu security partners and project security engineers</td>
+<td>1</td>
+<td>1</td>
+<td>Owns bu security partners and project security engineers end to end: budget, hiring, metrics, escalations.</td>
+</tr>
+<tr>
+<td></td>
+<td>M1</td>
+<td>Manager, bu security partners</td>
+<td>3</td>
+<td>3</td>
+<td>Leads a team of about 9 bu security partners: rota, quality, coaching, SLAs.</td>
+</tr>
+<tr>
+<td></td>
+<td>L4</td>
+<td>Lead bu security partner</td>
+<td>13</td>
+<td>13</td>
+<td>BISO: senior partner to a BU executive; owns the BU's security risk and roadmap.</td>
+</tr>
+<tr>
+<td></td>
+<td>L3</td>
+<td>Senior bu security partner</td>
+<td>10</td>
+<td>10</td>
+<td>Senior project security architect for Standard and Full-tier projects.</td>
+</tr>
+<tr>
+<td></td>
+<td>L2</td>
+<td>BU security partner</td>
+<td>3</td>
+<td>3</td>
+<td>Project security engineer: puts security requirements into project gates.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="poor-and-platinum-tiers-by-function">Poor and platinum tiers by function</h2>
+<h4 id="model-a">Model A</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Poor: L1/L2/L3/L4/M1/M2</th>
+<th>Sufficient: L1/L2/L3/L4/M1/M2</th>
+<th>Platinum: L1/L2/L3/L4/M1/M2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triage (24x7 watch)</td>
+<td>27/21/9/3/7/1 (= 68)</td>
+<td>32/25/10/3/8/2 (= 80)</td>
+<td>41/32/14/5/10/2 (= 104)</td>
+</tr>
+<tr>
+<td>Incident response (T2-T3)</td>
+<td>0/12/14/9/4/1 (= 40)</td>
+<td>0/18/20/13/6/1 (= 58)</td>
+<td>0/23/27/17/7/2 (= 76)</td>
+</tr>
+<tr>
+<td>Major incident management</td>
+<td>0/0/2/3/1/0 (= 6)</td>
+<td>0/0/2/6/1/0 (= 9)</td>
+<td>0/0/3/8/1/0 (= 12)</td>
+</tr>
+<tr>
+<td>Forensics and malware</td>
+<td>0/2/3/2/1/0 (= 8)</td>
+<td>0/4/6/3/1/0 (= 14)</td>
+<td>0/5/8/4/2/0 (= 19)</td>
+</tr>
+<tr>
+<td>Threat intelligence contextualisation (collection outsourced)</td>
+<td>0/2/2/1/1/0 (= 6)</td>
+<td>0/3/5/3/1/0 (= 12)</td>
+<td>0/5/7/4/2/0 (= 18)</td>
+</tr>
+<tr>
+<td>Threat hunting</td>
+<td>0/1/3/1/1/0 (= 6)</td>
+<td>0/4/9/4/2/0 (= 19)</td>
+<td>0/7/13/7/3/1 (= 31)</td>
+</tr>
+<tr>
+<td>Detection engineering and data science</td>
+<td>2/6/6/4/2/0 (= 20)</td>
+<td>3/9/9/5/3/0 (= 29)</td>
+<td>4/13/12/7/4/1 (= 41)</td>
+</tr>
+<tr>
+<td>Offensive and assurance (red, purple, BAS)</td>
+<td>0/2/4/3/1/0 (= 10)</td>
+<td>0/5/10/7/2/0 (= 24)</td>
+<td>0/8/15/10/4/1 (= 38)</td>
+</tr>
+<tr>
+<td>Insider threat</td>
+<td>0/3/4/2/1/0 (= 10)</td>
+<td>0/4/6/2/1/0 (= 13)</td>
+<td>0/5/6/3/2/0 (= 16)</td>
+</tr>
+<tr>
+<td>Deception</td>
+<td>0/0/0/0/0/0 (= 0)</td>
+<td>0/0/3/1/0/0 (= 4)</td>
+<td>0/0/5/2/1/0 (= 8)</td>
+</tr>
+<tr>
+<td>Vulnerability, exposure and asset discovery</td>
+<td>8/10/5/3/3/0 (= 29)</td>
+<td>11/14/7/3/4/1 (= 40)</td>
+<td>14/18/9/4/5/1 (= 51)</td>
+</tr>
+<tr>
+<td>Platform engineering (SOC environment and tooling)</td>
+<td>2/9/7/4/2/0 (= 24)</td>
+<td>3/11/8/5/3/1 (= 31)</td>
+<td>3/14/10/7/4/1 (= 39)</td>
+</tr>
+<tr>
+<td>Sensor and EDR deployment engineering</td>
+<td>5/7/3/2/2/0 (= 19)</td>
+<td>7/10/5/2/3/0 (= 27)</td>
+<td>9/13/6/3/3/1 (= 35)</td>
+</tr>
+<tr>
+<td>Data ingestion and pipeline engineering</td>
+<td>1/5/4/3/2/0 (= 15)</td>
+<td>2/7/5/3/2/0 (= 19)</td>
+<td>2/9/7/5/2/0 (= 25)</td>
+</tr>
+<tr>
+<td>SOC infrastructure (virtualisation, storage, network, 3 data centres)</td>
+<td>2/7/4/2/2/0 (= 17)</td>
+<td>2/9/6/3/2/0 (= 22)</td>
+<td>2/11/7/4/3/0 (= 27)</td>
+</tr>
+<tr>
+<td>OT engineering and site support</td>
+<td>2/5/5/3/2/0 (= 17)</td>
+<td>2/9/9/5/3/0 (= 28)</td>
+<td>4/14/14/8/4/1 (= 45)</td>
+</tr>
+<tr>
+<td>GRC, compliance and ISSM/ISSO</td>
+<td>4/13/12/7/4/1 (= 41)</td>
+<td>5/18/18/10/6/1 (= 58)</td>
+<td>7/23/23/13/7/2 (= 75)</td>
+</tr>
+<tr>
+<td>Security accreditation (ATO/ATC assessment and sign-off)</td>
+<td>1/7/9/4/2/0 (= 23)</td>
+<td>2/10/12/6/3/1 (= 34)</td>
+<td>2/14/16/8/4/1 (= 45)</td>
+</tr>
+<tr>
+<td>Governance, metrics, training, comms, liaison</td>
+<td>0/3/3/2/1/0 (= 9)</td>
+<td>0/5/5/3/1/0 (= 14)</td>
+<td>0/7/7/3/2/0 (= 19)</td>
+</tr>
+<tr>
+<td>IAM operations (IGA, PAM, access reviews)</td>
+<td>7/12/7/3/3/1 (= 33)</td>
+<td>9/14/9/4/4/1 (= 41)</td>
+<td>11/17/11/4/5/1 (= 49)</td>
+</tr>
+<tr>
+<td>Network security operations (firewall, proxy, WAF)</td>
+<td>4/10/7/3/3/0 (= 27)</td>
+<td>5/12/9/4/3/1 (= 34)</td>
+<td>5/15/11/5/4/1 (= 41)</td>
+</tr>
+<tr>
+<td>BU security partners and project security engineers</td>
+<td>0/1/5/7/2/0 (= 15)</td>
+<td>0/3/10/13/3/1 (= 30)</td>
+<td>0/4/16/20/4/1 (= 45)</td>
+</tr>
+<tr>
+<td>Executive layer (CISO / ED / Director)</td>
+<td>1/4/8</td>
+<td>1/4/11</td>
+<td>1/4/14</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="model-b">Model B</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Poor: L1/L2/L3/L4/M1/M2</th>
+<th>Sufficient: L1/L2/L3/L4/M1/M2</th>
+<th>Platinum: L1/L2/L3/L4/M1/M2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triage (24x7 watch)</td>
+<td>27/21/9/3/7/1 (= 68)</td>
+<td>32/25/10/3/8/2 (= 80)</td>
+<td>41/32/14/5/10/2 (= 104)</td>
+</tr>
+<tr>
+<td>Incident response (T2-T3)</td>
+<td>0/12/14/9/4/1 (= 40)</td>
+<td>0/18/20/13/6/1 (= 58)</td>
+<td>0/23/27/17/7/2 (= 76)</td>
+</tr>
+<tr>
+<td>Major incident management</td>
+<td>0/0/2/3/1/0 (= 6)</td>
+<td>0/0/2/6/1/0 (= 9)</td>
+<td>0/0/3/8/1/0 (= 12)</td>
+</tr>
+<tr>
+<td>Forensics and malware</td>
+<td>0/2/3/1/1/0 (= 7)</td>
+<td>0/4/6/3/1/0 (= 14)</td>
+<td>0/5/8/5/2/0 (= 20)</td>
+</tr>
+<tr>
+<td>Threat intelligence contextualisation (collection outsourced)</td>
+<td>0/2/3/1/1/0 (= 7)</td>
+<td>0/4/5/3/1/0 (= 13)</td>
+<td>0/5/8/4/2/0 (= 19)</td>
+</tr>
+<tr>
+<td>Threat hunting</td>
+<td>0/2/3/1/1/0 (= 7)</td>
+<td>0/5/9/4/2/0 (= 20)</td>
+<td>0/7/13/7/3/1 (= 31)</td>
+</tr>
+<tr>
+<td>Detection engineering and data science</td>
+<td>2/7/6/4/2/0 (= 21)</td>
+<td>3/9/9/5/3/1 (= 30)</td>
+<td>4/13/13/8/4/1 (= 43)</td>
+</tr>
+<tr>
+<td>Offensive and assurance (red, purple, BAS)</td>
+<td>0/2/4/3/1/0 (= 10)</td>
+<td>0/6/10/7/2/0 (= 25)</td>
+<td>0/9/16/10/4/1 (= 40)</td>
+</tr>
+<tr>
+<td>Insider threat</td>
+<td>0/3/4/2/1/0 (= 10)</td>
+<td>0/4/6/2/1/0 (= 13)</td>
+<td>0/5/6/3/2/0 (= 16)</td>
+</tr>
+<tr>
+<td>Deception</td>
+<td>0/0/0/0/0/0 (= 0)</td>
+<td>0/0/3/1/0/0 (= 4)</td>
+<td>0/0/5/2/1/0 (= 8)</td>
+</tr>
+<tr>
+<td>Vulnerability, exposure and asset discovery</td>
+<td>8/10/5/3/3/0 (= 29)</td>
+<td>11/14/7/4/4/1 (= 41)</td>
+<td>14/19/9/5/5/1 (= 53)</td>
+</tr>
+<tr>
+<td>Platform engineering (SOC environment and tooling)</td>
+<td>2/9/7/4/2/0 (= 24)</td>
+<td>3/10/8/5/3/1 (= 30)</td>
+<td>3/13/10/7/4/1 (= 38)</td>
+</tr>
+<tr>
+<td>Sensor and EDR deployment engineering</td>
+<td>5/7/3/2/2/0 (= 19)</td>
+<td>7/10/5/2/3/0 (= 27)</td>
+<td>9/13/6/3/3/1 (= 35)</td>
+</tr>
+<tr>
+<td>Data ingestion and pipeline engineering</td>
+<td>1/5/4/3/2/0 (= 15)</td>
+<td>2/7/5/3/2/0 (= 19)</td>
+<td>2/9/7/5/2/0 (= 25)</td>
+</tr>
+<tr>
+<td>SOC infrastructure (virtualisation, storage, network, 3 data centres)</td>
+<td>2/7/4/2/2/0 (= 17)</td>
+<td>2/9/6/3/2/0 (= 22)</td>
+<td>2/11/7/4/3/0 (= 27)</td>
+</tr>
+<tr>
+<td>OT engineering and site support</td>
+<td>2/6/5/3/2/0 (= 18)</td>
+<td>3/9/9/5/3/1 (= 30)</td>
+<td>4/15/15/8/5/1 (= 48)</td>
+</tr>
+<tr>
+<td>GRC, compliance and ISSM/ISSO</td>
+<td>4/13/12/7/4/1 (= 41)</td>
+<td>5/18/18/10/6/1 (= 58)</td>
+<td>7/23/23/13/7/2 (= 75)</td>
+</tr>
+<tr>
+<td>Security accreditation (ATO/ATC assessment and sign-off)</td>
+<td>1/7/9/4/2/0 (= 23)</td>
+<td>2/10/12/6/3/1 (= 34)</td>
+<td>2/14/16/8/4/1 (= 45)</td>
+</tr>
+<tr>
+<td>Governance, metrics, training, comms, liaison</td>
+<td>0/3/3/2/1/0 (= 9)</td>
+<td>0/6/5/3/2/0 (= 16)</td>
+<td>0/9/8/4/2/0 (= 23)</td>
+</tr>
+<tr>
+<td>IAM operations (IGA, PAM, access reviews)</td>
+<td>7/12/7/3/3/1 (= 33)</td>
+<td>9/14/9/4/4/1 (= 41)</td>
+<td>11/17/11/4/5/1 (= 49)</td>
+</tr>
+<tr>
+<td>Network security operations (firewall, proxy, WAF)</td>
+<td>4/10/7/3/3/0 (= 27)</td>
+<td>5/12/9/4/3/1 (= 34)</td>
+<td>5/15/11/5/4/1 (= 41)</td>
+</tr>
+<tr>
+<td>BU security partners and project security engineers</td>
+<td>0/1/5/7/2/0 (= 15)</td>
+<td>0/3/10/13/3/1 (= 30)</td>
+<td>0/4/16/20/4/1 (= 45)</td>
+</tr>
+<tr>
+<td>Executive layer (CISO / ED / Director)</td>
+<td>1/4/10</td>
+<td>1/4/14</td>
+<td>1/4/18</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="04-roles-and-levels.html"><small>Previous</small>Roles and levels</a><a href="05-technology.html" style="text-align:right"><small>Next</small>Technology and systems</a></div>
+<footer>Draft for discussion. All figures are estimates unless sourced. Built from the project repository.</footer></main></div></body></html>

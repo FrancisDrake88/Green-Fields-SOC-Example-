@@ -57,4 +57,5 @@ Unknown quantities are estimated from the enterprise's size and logged in [`docs
 
 - `site/`: full phone-friendly website built from `docs/` (`python3 model/build_site.py --mmdc <path to mmdc>`). Open `site/index.html`.
 - `docs/pitch/index.html`: five Cs executive pitch (Context, Challenge, Choices, Cost, Commitment).
+- `docs/39-headcount-by-level.md`: headcount for every function at every level, associate to CISO, with one-line role descriptions (`model/levels.py`).
 - `model/project_demand.py`: FTE needed for new BU projects by volume, tier and complexity; writes into the chargeback page.

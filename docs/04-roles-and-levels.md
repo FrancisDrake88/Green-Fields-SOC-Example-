@@ -11,13 +11,15 @@ The role catalogue is common to all models. Work-role names follow the NICE Fram
 
 | Band | Title pattern | Experience | Scope | Target mix |
 |---|---|---|---|---|
-| L1 | Associate analyst / engineer | 0–2 yrs | Runbook execution; triage | 20–25% |
-| L2 | Analyst / engineer | 2–5 yrs | Independent investigation and build work | 35% |
-| L3 | Senior | 5–8 yrs | Complex cases; mentors; owns a domain | 25% |
-| L4 | Lead / principal | 8+ yrs | Technical authority; cross-team design | 10% |
-| L5 | Manager / head | Leadership | People, budget, stakeholders | 5–8% |
+| L1 | Associate analyst / engineer | 0–2 yrs | Runbook execution; triage | ~13% |
+| L2 | Analyst / engineer | 2–5 yrs | Independent investigation and build work | ~30% |
+| L3 | Senior | 5–8 yrs | Complex cases; mentors; owns a domain | ~28% |
+| L4 | Lead / principal | 8+ yrs | Technical authority; cross-team design | ~16% |
+| L5 | Manager / head | Leadership | People, budget, stakeholders | ~13% incl. Directors, EDs, CISO |
 
 MITRE §4.1–4.2 advises hiring for aptitude and growing staff internally. L1 is the main intake, and promotion to L2 is expected within 18–24 months. Rotation between ops, hunting and engineering supports retention (MITRE §4.3).
+
+Mix is from the [headcount by level](39-headcount-by-level.md) model at the sufficient tier. It is more senior than a pure SOC because BU partnering, accreditation, GRC and offensive work need experienced staff.
 
 ## Role catalogue
 
