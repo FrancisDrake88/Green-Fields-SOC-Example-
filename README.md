@@ -27,6 +27,7 @@ Status: **draft v0.5**. Models A and B both developed in full at poor / sufficie
 | [`docs/37-soc-infrastructure.md`](docs/37-soc-infrastructure.md) | On-prem SOC infrastructure: 3 data centres, virtualisation layer, cyber WAN |
 | [`docs/36-value-stream-maps.md`](docs/36-value-stream-maps.md) | Lean value stream maps for the four workflows ([A3 PDF](docs/vsm/soc-value-stream-maps-A3.pdf)) |
 | [`docs/explainers/ir-risk/`](docs/explainers/ir-risk/index.html) | C-suite explainer: incident response as risk reduction over time |
+| [`docs/38-chargeback.md`](docs/38-chargeback.md) | Chargeback option paper for BU projects; rate card from [`model/chargeback.py`](model/chargeback.py) |
 | [`docs/08-open-questions.md`](docs/08-open-questions.md) | Questions to close |
 | [`docs/references.md`](docs/references.md) | Sources |
 | [`model/vsm.py`](model/vsm.py) | Value stream map generator (SVG + A3 print page) |
