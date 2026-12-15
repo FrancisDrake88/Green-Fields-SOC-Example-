@@ -12,7 +12,7 @@ DOCS, OUT = ROOT / "docs", ROOT / "site"
 
 GROUPS = [
     ("Start", ["index.md", "01-assumptions.md", "02-model-selection.md", "08-open-questions.md"]),
-    ("Design", ["03-capabilities.md", "04-roles-and-levels.md", "39-headcount-by-level.md", "05-technology.md", "06-budget-tiers.md",
+    ("Design", ["03-capabilities.md", "04-roles-and-levels.md", "39-headcount-by-level.md", "05-technology.md", "42-attack-map.md", "06-budget-tiers.md",
                 "09-government-and-ot.md", "13-accreditation.md", "40-attack-surface-reduction.md", "41-ot-continuity-ci-fortify.md"]),
     ("Models", ["10-model-a-centralised.md", "11-model-b-hierarchical.md", "12-model-c-federated.md", "20-comparison.md"]),
     ("Operating detail", ["30-functional-view.md", "31-workflow-ingestion.md", "32-workflow-monitoring.md",
@@ -154,6 +154,8 @@ def build(mmdc, pp):
         h = markdown.markdown(text, extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists"], tab_length=2)
         for i, b in enumerate(blocks):
             h = h.replace(f"<p>MERMAIDBLOCK{i}</p>", b)
+        if "<p>ATTACKMAP</p>" in h:
+            h = h.replace("<p>ATTACKMAP</p>", (DOCS / "attack-map" / "fragment.html").read_text())
         h = re.sub(r'href="([^":#]+)\.md(#[^"]*)?"', lambda m: f'href="{out_name(m.group(1)+".md")}{m.group(2) or ""}"', h)
         h = h.replace('href="canvas/"', 'href="canvas/index.html"').replace('href="explainers/ir-risk/"', 'href="explainers/ir-risk/index.html"')
         h = re.sub(r"<table>", '<div class="tw"><table>', h).replace("</table>", "</table></div>")
@@ -184,6 +186,10 @@ def build(mmdc, pp):
                 '<style>@media print{.noprint{display:none}}</style>')
         s = f.read_text()
         f.write_text(s.replace("<body>", "<body>" + link, 1) if "<body>" in s else s)
+    frag = (DOCS / "attack-map" / "fragment.html").read_text()
+    (DOCS / "attack-map" / "index.html").write_text(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology map (ATT&CK) · Greenfield SOC</title>{FONTS}<style>{CSS}</style></head><body><div class="layout" style="display:block;max-width:1100px"><main><h1>Technology map against MITRE ATT&amp;CK</h1>{frag}</main></div></body></html>""")
+    shutil.copytree(DOCS / "attack-map", OUT / "attack-map")
     build_single(order, titles, rendered)
     return order
 

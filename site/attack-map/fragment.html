@@ -1,0 +1,175 @@
+<div id="am">
+<style>
+#am{--p:light-dark(#0b5d63,#5fc4c9);--d:light-dark(#b06a00,#f0b44c);--r:light-dark(#990f3d,#ff7a9e);--v:light-dark(#5d666c,#9aa3a8);margin:18px 0 28px}
+#am .bar2{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+#am button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;flex:none}
+#am button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+#am button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#am .lbl{font-size:13px;color:var(--mute);margin:10px 0 4px}
+#am .tac{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(122px,1fr);gap:6px;overflow-x:auto;padding-bottom:8px}
+#am .tac button{border-radius:10px;min-height:64px;padding:6px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.2}
+#am .tac button.on-path{border:2px solid var(--acc)}
+#am .dots{display:flex;gap:4px;font-size:12px;font-variant-numeric:tabular-nums}
+#am .dots i{font-style:normal;padding:0 5px;border-radius:5px;color:#fff}
+#am .P{background:var(--p)}#am .D{background:var(--d)}#am .R{background:var(--r)}#am .V{background:var(--v)}
+#am .steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+#am .steps button{border-radius:12px;min-width:180px;max-width:220px;min-height:76px;text-align:left;padding:8px 10px;white-space:normal;line-height:1.3;scroll-snap-align:start}
+#am .steps small{display:block;color:inherit;opacity:.8;font-size:12px}
+#am .wrap{position:relative;margin-top:10px}
+#am svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#am svg.edges path{fill:none;stroke:var(--line);stroke-width:1.2}
+#am svg.edges path.hot{stroke:var(--acc);stroke-width:2.2}
+#am .lane{position:relative;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px dashed var(--line)}
+#am .lane h5{margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:600}
+#am .blocks{display:flex;flex-wrap:wrap;gap:8px}
+#am .blk{position:relative;z-index:1;min-height:44px;max-width:200px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;line-height:1.25;text-align:left;cursor:pointer;color:var(--fg)}
+#am .blk .tg{display:flex;gap:3px;margin-top:4px}
+#am .info i,#am .blk .tg i{font-style:normal;font-size:11px;padding:0 5px;border-radius:4px;color:#fff}
+#am.focus .blk{opacity:.28}
+#am.focus .blk.hit{opacity:1;border-width:2px;border-color:var(--acc);box-shadow:0 2px 10px #0002}
+#am .blk.sel{outline:3px solid var(--acc);outline-offset:1px}
+#am .info{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+#am .info i{display:inline-block;margin-left:2px}
+#am .info h4{margin:0 0 6px;font-size:16px}
+#am .gap{margin-top:8px;padding:8px 10px;border-left:3px solid var(--r);background:light-dark(#fbeef2,#2a1820);font-size:14px}
+#am .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:8px 0}
+#am .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+@media(max-width:600px){#am .lane{grid-template-columns:1fr;gap:4px}#am .blk{max-width:none;flex:1 1 140px}}
+@media(prefers-reduced-motion:no-preference){#am .blk{transition:opacity .15s}}
+</style>
+<div class="legend"><span><i class="P"></i>Prevent</span><span><i class="D"></i>Detect</span><span><i class="R"></i>Respond</span><span><i class="V"></i>Validates</span><span>Lines: data and action flows</span></div>
+<div class="lbl">Attack paths (pick one, then step through it)</div>
+<div class="bar2" id="am-paths"></div>
+<div id="am-stepwrap" hidden><div class="lbl">Steps on this path: ATT&amp;CK tactic and technique</div><div class="steps" id="am-steps"></div></div>
+<div class="lbl">ATT&amp;CK tactics: coverage across the stack (tap a tactic)</div>
+<div class="tac" id="am-tac"></div>
+<div class="info" id="am-info"><h4>How to read this map</h4>Each block is a component of the SOC technology stack. Pick an attack path to walk it step by step, tap a tactic to see every block that prevents, detects or responds to it, or tap a block to see what it covers and what it feeds.</div>
+<div class="wrap" id="am-wrap"><svg class="edges" id="am-svg" aria-hidden="true"></svg><div id="am-lanes"></div></div>
+</div>
+<script>
+{
+const T=[["rec","Reconnaissance"],["res","Resource development"],["ia","Initial access"],["ex","Execution"],["per","Persistence"],["pe","Privilege escalation"],["de","Defense evasion"],["ca","Credential access"],["dis","Discovery"],["lm","Lateral movement"],["col","Collection"],["c2","Command and control"],["exf","Exfiltration"],["imp","Impact"],["icsI","ICS: inhibit response function"],["icsP","ICS: impair process control"]];
+const L=[["prev","Prevent and harden"],["sense","Sensors and sources"],["pipe","Pipeline and context"],["an","Analyse"],["resp","Respond"],["assure","Assure and expose"]];
+const ALL=T.map(t=>t[0]);
+const B=[
+["lasr","prev","LASR attack surface reduction","F08 Exposure and ASR","Removes attack paths layer by layer from attacker starting points.",{rec:"P",res:"P",ia:"P",ex:"P",per:"P",pe:"P",lm:"P",col:"P"}],
+["iam","prev","IdP, MFA (FIDO2), IGA","F15 IAM ops","Phishing-resistant sign-in, access reviews, account disable on demand.",{ia:"P",per:"P",pe:"P",ca:"PR",lm:"P"}],
+["pam","prev","PAM gateway, just-in-time admin","F15 IAM ops","One controlled path for admin and vendor access, with session recording.",{pe:"P",ca:"P",lm:"P",per:"D"}],
+["net","prev","Firewalls, proxy, WAF, segmentation","F16 Network security ops","Egress control, WAF on external apps, segmentation between zones.",{rec:"P",ia:"P",lm:"P",c2:"PR",exf:"P"}],
+["mail","prev","Email security","F15 / F01","Blocks and flags phishing and BEC; feeds detections.",{ia:"PD"}],
+["app","prev","App control and hardened baselines","F10 Sensors and EDR","Allow-listing, removed interpreters, minimal OS images.",{ex:"P",per:"P",pe:"P",de:"P"}],
+["otb","prev","OT boundary: DMZ, one-way gateway, isolation points","F12 OT unit","Purdue 3.5 DMZ and CI Fortify isolation points for vital sites.",{lm:"P",c2:"P",icsI:"PR",icsP:"PR"}],
+["bak","prev","Offline and immutable backups, OT gold images","F09 Platform / F12 OT","Recovery that ransomware and wipers can't reach; OT rebuild.",{imp:"R",icsI:"R",icsP:"R"}],
+["edr","sense","EDR / XDR (400k endpoints and servers)","F10 Sensors and EDR","Endpoint telemetry, device control and host isolation.",{ex:"DR",per:"D",pe:"D",de:"D",ca:"DR",dis:"D",lm:"DR",col:"D",exf:"PD",imp:"PDR"}],
+["ndr","sense","NDR, DNS and proxy logs","F10 / F11","Network visibility at egress, data centres and cloud.",{ia:"D",dis:"D",lm:"D",c2:"D",exf:"D"}],
+["cld","sense","Cloud logs and CNAPP (org-level, 20k accounts)","F10 / F08","Control-plane and workload telemetry; posture and image scanning.",{ia:"D",per:"D",pe:"D",de:"D",dis:"D",col:"D",exf:"PD",imp:"D"}],
+["idl","sense","Identity logs and ITDR","F10 / F15","Detects token theft, Kerberoasting, risky sign-ins.",{ia:"D",per:"D",pe:"D",de:"D",ca:"D",lm:"D"}],
+["otm","sense","Passive OT monitoring (75 major + BMS sites)","F12 OT unit","ICS asset discovery and anomaly detection; local kits for isolated running.",{dis:"D",lm:"D",imp:"D",icsI:"D",icsP:"D"}],
+["dlp","sense","DLP and CASB","F07 Insider / F10","Flags bulk export of CUI, ITAR and classified-adjacent data.",{col:"D",exf:"PD"}],
+["dec","sense","Deception and honeytokens","Deception (F04 hunting)","High-fidelity tripwires; trip agentic attackers fast.",{dis:"D",ca:"D",lm:"D",col:"D"}],
+["pipe","pipe","Log pipeline (OCSF), store-and-forward","F11 Pipelines","Routes, filters and normalises; logs leave the host before they can be cleared.",{de:"D"}],
+["inv","pipe","Asset inventory (single source of truth)","F08 Exposure","Owner, criticality, data class and unit for every alert.",{}],
+["siem","an","SIEM / data lake (3 partitions)","F09 Platform","Correlation, search and retention for enterprise, CUI and OT data.",{ia:"D",ex:"D",per:"D",pe:"D",de:"D",ca:"D",dis:"D",lm:"D",col:"D",c2:"D",exf:"D",imp:"D"}],
+["ueba","an","UEBA","F07 Insider / F05","Behaviour baselines: insiders, living off the land, agentic speed.",{ca:"D",dis:"D",lm:"D",col:"D",exf:"D"}],
+["tip","an","TIP with Mandiant intelligence","F03 CTI","Actor tracking and IOCs fused with internal telemetry.",{rec:"D",res:"D",ia:"D",c2:"D"}],
+["det","an","Detection-as-code library","F05 Detection","Versioned, tested detections mapped to ATT&CK techniques.",{}],
+["soar","resp","SOAR (automated containment)","F09 Platform / F02 IR","Machine-speed containment: isolate host, disable account, block indicator.",{ia:"R",ex:"R",ca:"R",lm:"R",c2:"R",exf:"R",imp:"R"}],
+["case","resp","Case management and regulatory clocks","F02 IR / F14 GRC","System of record; DFARS 72 h, SEC 8-K, SOCI clocks.",{exf:"R",imp:"R"}],
+["fm","resp","Forensics and malware lab","F02 IR","Imaging, memory and reverse engineering; evidence chain.",{ex:"R",per:"R",de:"R"}],
+["oob","resp","Out-of-band comms","F02 IR","Crisis comms that don't depend on the compromised estate.",{imp:"R"}],
+["vm","assure","Vuln scanning, EASM","F08 Exposure","Sees what an external agent sees; KEV-first remediation.",{rec:"PD",ia:"P",pe:"P"}],
+["bas","assure","BAS and red team","F06 Offensive","Validates that detections fire on each path.",Object.fromEntries(ALL.map(k=>[k,"V"]))]
+];
+const E=[["edr","pipe"],["ndr","pipe"],["cld","pipe"],["idl","pipe"],["otm","otb"],["otb","pipe"],["dlp","pipe"],["dec","siem"],["mail","pipe"],["net","pipe"],["pam","pipe"],["iam","idl"],["inv","pipe"],["vm","inv"],["pipe","siem"],["siem","ueba"],["tip","siem"],["tip","det"],["det","siem"],["bas","det"],["siem","soar"],["ueba","soar"],["soar","case"],["case","fm"],["case","oob"],["soar","edr"],["soar","iam"],["soar","net"],["vm","lasr"],["lasr","net"],["lasr","app"],["lasr","pam"],["case","bak"]];
+const A="https://attack.mitre.org/techniques/";
+const P=[
+["volt","State actor into OT (Volt Typhoon)",[
+ ["rec","T1595","Active scanning of edge devices",{vm:"D",lasr:"P",tip:"D"}],
+ ["ia","T1190","Exploit public-facing VPN or firewall",{net:"P",vm:"P",ndr:"D",siem:"D"},"Edge appliances can't run EDR. Detection depends on their logs reaching the SIEM and on NDR; firmware integrity checks for edge devices are not in the stack."],
+ ["ca","T1003.003","Dump NTDS.dit with ntdsutil",{edr:"DR",idl:"D",pam:"P"}],
+ ["dis","T1082","System discovery with built-in tools (living off the land)",{edr:"D",ueba:"D",siem:"D"},"Living off the land blends with admin work. This step relies on threat hunting (F04) over UEBA baselines and is the lowest-confidence detection on the path."],
+ ["de","T1070.001","Clear Windows event logs",{pipe:"D",siem:"D"}],
+ ["lm","T1021.001","RDP with valid accounts to an IT/OT jump host",{iam:"P",pam:"P",idl:"D",ueba:"D"}],
+ ["icsI","T0816","Device restart or shutdown in OT",{otb:"PR",otm:"D",bak:"R",soar:"R"},"Response at this point means the CI Fortify isolation decision with the site operator and a rebuild from offline gold images."]]],
+["ransom","Ransomware via phishing",[
+ ["ia","T1566.001","Spearphishing attachment",{mail:"PD",lasr:"P"}],
+ ["ex","T1204.002","User opens malicious file",{app:"P",edr:"DR"}],
+ ["c2","T1071.001","C2 over web protocols",{net:"PR",ndr:"D",tip:"D"}],
+ ["ca","T1558.003","Kerberoasting",{idl:"D",pam:"P",dec:"D"}],
+ ["lm","T1021.002","SMB admin shares",{edr:"DR",ndr:"D",soar:"R"}],
+ ["exf","T1567.002","Exfiltrate to cloud storage",{net:"P",ndr:"D",dlp:"D",case:"R"}],
+ ["imp","T1490","Inhibit system recovery",{bak:"R",edr:"D"},"If backups are reachable from the domain, this step wins. Offline and immutable copies are the control."],
+ ["imp","T1486","Data encrypted for impact",{edr:"PDR",soar:"R",bak:"R",oob:"R",case:"R"}]]],
+["cloud","Cloud identity token theft",[
+ ["ia","T1566.002","Phishing link to an adversary-in-the-middle page",{mail:"D",iam:"P"}],
+ ["ca","T1539","Steal web session cookie",{iam:"P",idl:"D"}],
+ ["per","T1098.001","Add cloud credentials to an app",{cld:"D",idl:"D"}],
+ ["dis","T1580","Cloud infrastructure discovery",{cld:"D",ueba:"D"}],
+ ["col","T1530","Data from cloud storage",{cld:"D",dlp:"D"}],
+ ["exf","T1537","Transfer data to another cloud account",{cld:"PD",soar:"R",iam:"R"},"Across 20k cloud accounts, detection only works if org-level logging is enforced (assumption A1)."]]],
+["supply","Supply chain through a build runner",[
+ ["ia","T1195.002","Compromise the software supply chain",{lasr:"P",vm:"D"},"Gap: software composition analysis and code signing sit with BU partners and AppSec, not in the SOC stack."],
+ ["ca","T1552.001","Credentials in CI files and variables",{lasr:"P",cld:"D"}],
+ ["per","T1525","Implant an internal container image",{cld:"D",app:"P"}],
+ ["lm","T1078.004","Use cloud accounts into production",{idl:"D",pam:"P",soar:"R"}],
+ ["imp","T1565","Data manipulation reaching customers",{case:"R",oob:"R"},"Downstream customer impact is handled through case management, Legal and customer notification; prevention sits upstream."]]],
+["agent","Agentic external exploitation (ARTEX-style)",[
+ ["rec","T1593","Search open and archived sources",{lasr:"P",tip:"D",vm:"D"}],
+ ["ia","T1190","Exploit a forgotten staging app or old API",{vm:"PD",net:"P",lasr:"P"}],
+ ["ex","T1059","Command interpreter on the server",{app:"P",edr:"D"}],
+ ["dis","T1083","File and directory discovery at machine speed",{ueba:"D",dec:"D",siem:"D"}],
+ ["col","T1213","Data from wikis and code repositories",{dlp:"D",lasr:"P"}],
+ ["exf","T1041","Exfiltration over C2",{net:"P",ndr:"D",soar:"R"},"Machine speed: human triage is too slow. Automated containment (SOAR) and deception are the only controls fast enough."]]],
+["insider","Cleared insider exfiltrating CUI",[
+ ["col","T1005","Collect data from the local system",{ueba:"D",dlp:"D"},"Gap: classified systems are monitored per SCIF through local ISSO audit, not in real time."],
+ ["exf","T1052.001","Exfiltrate over USB",{edr:"PD",dlp:"D"}],
+ ["exf","T1567","Exfiltrate over a web service",{net:"P",dlp:"D",case:"R"}]]]
+];
+const $=s=>document.getElementById(s),root=$("am");
+const blk=Object.fromEntries(B.map(b=>[b[0],b]));
+const tname=Object.fromEntries(T);
+let path=null,step=null,tac=null,sel=null;
+$("am-lanes").innerHTML=L.map(([k,n])=>`<div class="lane"><h5>${n}</h5><div class="blocks">${B.filter(b=>b[1]===k).map(b=>`<button class="blk" id="am-b-${b[0]}" data-b="${b[0]}">${b[2]}<span class="tg"></span></button>`).join("")}</div></div>`).join("");
+const cnt=k=>{const c={P:0,D:0,R:0};B.forEach(b=>{const r=b[5][k]||"";for(const x of "PDR")if(r.includes(x))c[x]++});return c};
+$("am-tac").innerHTML=T.map(([k,n])=>{const c=cnt(k);return `<button data-t="${k}" aria-pressed="false"><span>${n}</span><span class="dots"><i class="P">${c.P}</i><i class="D">${c.D}</i><i class="R">${c.R}</i></span></button>`}).join("");
+$("am-paths").innerHTML=P.map(p=>`<button data-p="${p[0]}" aria-pressed="false">${p[1]}</button>`).join("");
+function roles(){if(path&&step!==null){return P.find(p=>p[0]===path)[2][step][3]}if(tac){const o={};B.forEach(b=>{if(b[5][tac])o[b[0]]=b[5][tac]});return o}return null}
+function tags(r){return [...r].map(x=>`<i class="${x}">${{P:"P",D:"D",R:"R",V:"✓"}[x]}</i>`).join("")}
+function render(){
+ const r=roles();root.classList.toggle("focus",!!r);
+ B.forEach(b=>{const el=$("am-b-"+b[0]);const h=r&&r[b[0]];el.classList.toggle("hit",!!h);el.classList.toggle("sel",sel===b[0]);el.querySelector(".tg").innerHTML=h?tags(h):""});
+ document.querySelectorAll("#am-paths button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.p===path));
+ const p=path&&P.find(x=>x[0]===path);
+ $("am-stepwrap").hidden=!p;
+ if(p)$("am-steps").innerHTML=p[2].map((s,i)=>`<button data-s="${i}" aria-pressed="${i===step}"><small>${i+1}. ${tname[s[0]]}</small>${s[1]} ${s[2]}</button>`).join("");
+ document.querySelectorAll("#am-tac button").forEach(x=>{x.setAttribute("aria-pressed",x.dataset.t===tac);x.classList.toggle("on-path",!!p&&p[2].some(s=>s[0]===x.dataset.t))});
+ let h="";
+ if(sel){const b=blk[sel];const cov=Object.entries(b[5]).filter(([k,v])=>v!=="V").map(([k,v])=>`${tname[k]} (${v})`).join(", ");
+  const out=E.filter(e=>e[0]===sel).map(e=>blk[e[1]][2]),inn=E.filter(e=>e[1]===sel).map(e=>blk[e[0]][2]);
+  h=`<h4>${b[2]}</h4><p>${b[4]}</p><p><b>Owner:</b> ${b[3]}</p><p><b>ATT&amp;CK coverage:</b> ${b[0]==="bas"?"Validates detections across all tactics":(cov||"Supports other blocks (enrichment or detection content)")}</p>${inn.length?`<p><b>Fed by:</b> ${inn.join(", ")}</p>`:""}${out.length?`<p><b>Feeds or acts on:</b> ${out.join(", ")}</p>`:""}`}
+ else if(p&&step!==null){const s=p[2][step];const parts=s[1].split(".");
+  h=`<h4>Step ${step+1}: ${tname[s[0]]}, <a href="${A}${parts[0]}/${parts[1]?parts[1]+"/":""}" target="_blank" rel="noopener">${s[1]}</a> ${s[2]}</h4><p>${Object.entries(s[3]).map(([k,v])=>`<b>${blk[k][2]}</b> ${tags(v)}`).join(" · ")}</p>${s[4]?`<div class="gap"><b>Gap or weak point:</b> ${s[4]}</div>`:""}`}
+ else if(p){const gaps=p[2].filter(s=>s[4]).length;h=`<h4>${p[1]}</h4><p>${p[2].length} steps. Tap a step to see which blocks prevent (P), detect (D) or respond (R). ${gaps} step${gaps===1?"":"s"} carry a gap or weak point.</p>`}
+ else if(tac){const c=cnt(tac);h=`<h4>${tname[tac]}</h4><p>${c.P} blocks prevent, ${c.D} detect and ${c.R} respond. BAS and red team validate the detections.</p>${c.D<2?`<div class="gap"><b>Thin detection:</b> fewer than two detecting blocks.</div>`:""}`}
+ if(h)$("am-info").innerHTML=h;
+ draw();
+}
+function draw(){
+ const w=$("am-wrap"),svg=$("am-svg");if(!w.offsetWidth)return;
+ const o=w.getBoundingClientRect(),r=roles();
+ svg.innerHTML=E.map(([a,b])=>{const A1=$("am-b-"+a).getBoundingClientRect(),B1=$("am-b-"+b).getBoundingClientRect();
+  const x1=A1.left+A1.width/2-o.left,y1=A1.top+A1.height/2-o.top,x2=B1.left+B1.width/2-o.left,y2=B1.top+B1.height/2-o.top,my=(y1+y2)/2;
+  const hot=(r&&(r[a]||r[b]))||(sel&&(sel===a||sel===b));
+  return `<path class="${hot?"hot":""}" d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}"/>`}).join("");
+}
+root.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.p){path=path===t.dataset.p?null:t.dataset.p;step=path?0:null;tac=null;sel=null}
+ else if(t.dataset.s!==undefined){step=+t.dataset.s;sel=null}
+ else if(t.dataset.t){tac=tac===t.dataset.t?null:t.dataset.t;path=null;step=null;sel=null}
+ else if(t.dataset.b){sel=sel===t.dataset.b?null:t.dataset.b}
+ render()});
+const amRO=new ResizeObserver(()=>draw());amRO.observe($("am-wrap"));
+addEventListener("hashchange",()=>setTimeout(draw,50));
+render();
+}
+</script>

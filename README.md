@@ -60,4 +60,5 @@ Unknown quantities are estimated from the enterprise's size and logged in [`docs
 - `docs/39-headcount-by-level.md`: headcount for every function at every level, associate to CISO, with one-line role descriptions (`model/levels.py`).
 - `docs/40-attack-surface-reduction.md`: LASR attack surface reduction programme (layers to owners, starting points, cadence, people, metrics).
 - `docs/41-ot-continuity-ci-fortify.md`: ASD CI Fortify applied to vital OT sites: 3-month isolation, rebuild, US and Australian cross-references.
+- `docs/42-attack-map.md` + `docs/attack-map/`: interactive technology block map against MITRE ATT&CK tactics and six attack paths (prevent / detect / respond, gaps).
 - `model/project_demand.py`: FTE needed for new BU projects by volume, tier and complexity; writes into the chargeback page.
